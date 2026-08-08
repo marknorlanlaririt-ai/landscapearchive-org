@@ -63,8 +63,27 @@
   "datasetBindings": [
     {
       "slot": "climate",
-      "label": "NOAA layers (indicative)",
+      "label": "NOAA / NCEI climate normals (indicative)",
+      "href": "https://www.ncei.noaa.gov/products/land-based-station/us-climate-normals",
       "note": "Starter pointer only — bind via published climate crosswalk; not a live US commercial hub. Do not treat landscapearchive.com as owned."
+    },
+    {
+      "slot": "projections",
+      "label": "NEX-GDDP / CMIP6 projections (indicative)",
+      "href": "https://www.nccs.nasa.gov/services/data-collections/land-based-products/nex-gddp-cmip6",
+      "note": "Illustrative projection slot for TLA-185 scenario fields — screening only."
+    },
+    {
+      "slot": "wildfire",
+      "label": "USFS Wildfire Hazard Potential (indicative)",
+      "href": "https://www.firelab.org/project/wildfire-hazard-potential",
+      "note": "Planning-grade wildfire pointer — not a live hub join."
+    },
+    {
+      "slot": "flood",
+      "label": "FEMA National Flood Hazard Layer (indicative)",
+      "href": "https://www.fema.gov/flood-maps",
+      "note": "Planning-grade flood pointer — method note required; not a live hub join."
     }
   ],
   "crosswalks": [

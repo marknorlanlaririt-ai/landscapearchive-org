@@ -26,9 +26,27 @@
     {
       "slot": "climate",
       "label": "ECCC / Canadian climate normals (indicative)",
+      "href": "https://climate.weather.gc.ca/climate_normals/index_e.html",
       "note": "Starter pointer only — bind via published climate crosswalk; not a live Canadian commercial hub."
+    },
+    {
+      "slot": "projections",
+      "label": "Canadian Centre for Climate Services (indicative)",
+      "href": "https://www.canada.ca/en/environment-climate-change/services/climate-change/canadian-centre-climate-services.html",
+      "note": "Illustrative projection slot for TLA-185 scenario fields — screening only."
+    },
+    {
+      "slot": "wildfire",
+      "label": "Canadian Forest Fire Weather Index (indicative)",
+      "href": "https://cwfis.cfs.nrcan.gc.ca/",
+      "note": "Planning-grade wildfire pointer — not a live hub join."
     }
   ],
-  "crosswalks": [],
+  "crosswalks": [
+    {
+      "label": "Canada CSSB / ISSB climate disclosure crosswalk",
+      "href": "/crosswalk/ca-cssb-climate"
+    }
+  ],
   "honesty": "Starter jurisdiction pack. Enables CA country + province/territory codes on TLA-185 project.jurisdiction. Does not open a CA Archive hub, CAD checkout, or Canadian trademark claims."
 }

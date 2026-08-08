@@ -223,7 +223,7 @@ export function buildFoundationGovernanceSections({
       paragraphs: [
         'Credibility builds in layers: (1) published open specification with RFC and validator; (2) de facto adoption in tools, procurement, and teaching; (3) formal standardisation (ISO, buildingSMART, OGC) only after independent governance and real-world use.',
         'ISO status and universal Australian dataset bindings remain future work. Other jurisdictions bind the same field IDs to local climate and geospatial products through published jurisdiction packs and crosswalks that keep the dictionary singular.',
-        'Jurisdiction packs (AU reference; UK and US starters) supply country and subnational enums for project.jurisdiction. They are Layer-2 adoption artifacts. The Archive commercial hub remains landscapearchive.com.au until additional hubs are published.',
+        'Jurisdiction packs (AU reference; UK, CA, US, NZ, SG, HK, and ZA starters) supply country and subnational enums for project.jurisdiction. They are Layer-2 adoption artifacts. The Archive commercial hub remains landscapearchive.com.au until additional hubs are published.',
         'Formal standardisation remains forward work subject to Council approval, national-body sponsorship, and budget.'
       ],
       facts: [
@@ -237,7 +237,7 @@ export function buildFoundationGovernanceSections({
         'Incorporate Foundation; recruit founding alliance members outside Australia',
         'Maintain public GitHub pack and 14-day RFC periods',
         'Pilot adoptions and standards-liaison introductions',
-        'Publish jurisdiction packs (AU, UK, US) and climate crosswalks (UK, EU, US available)'
+        'Publish jurisdiction packs (AU reference; UK, CA, US, NZ, SG, HK, ZA starters) and climate crosswalks (AASB S2, UK, EU, US, CA, NZ available)'
       ],
       actions: [
         { label: 'Adoption', href: '/adopt' },

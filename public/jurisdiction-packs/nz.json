@@ -29,9 +29,27 @@
     {
       "slot": "climate",
       "label": "NIWA climate layers (indicative)",
+      "href": "https://niwa.co.nz/climate-and-weather",
       "note": "Starter pointer only — bind via published climate crosswalk; not a live NZ commercial hub."
+    },
+    {
+      "slot": "projections",
+      "label": "NIWA climate projections (indicative)",
+      "href": "https://niwa.co.nz/climate/research-projects/climate-change-projections",
+      "note": "Illustrative projection slot for TLA-185 scenario fields — screening only."
+    },
+    {
+      "slot": "flood",
+      "label": "Regional council flood hazard (indicative)",
+      "href": "https://www.lgnz.co.nz/",
+      "note": "Planning-grade flood pointer via regional councils — method note required; not a live hub join."
     }
   ],
-  "crosswalks": [],
+  "crosswalks": [
+    {
+      "label": "New Zealand XRB climate disclosure crosswalk",
+      "href": "/crosswalk/nz-xrb-climate"
+    }
+  ],
   "honesty": "Starter jurisdiction pack. Enables NZ country + region codes on TLA-185 project.jurisdiction. Does not open a NZ Archive hub, NZD checkout, or NZ trademark claims. Planned domain placeholders are not ownership claims."
 }

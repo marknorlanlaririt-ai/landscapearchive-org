@@ -17,7 +17,20 @@
     {
       "slot": "climate",
       "label": "UK Met Office / UKCP18 (indicative)",
+      "href": "https://www.metoffice.gov.uk/research/approach/collaboration/ukcp",
       "note": "Starter pointer only — bind via published climate crosswalk; not a live UK commercial hub."
+    },
+    {
+      "slot": "projections",
+      "label": "UKCP18 climate projections (indicative)",
+      "href": "https://www.metoffice.gov.uk/research/approach/collaboration/ukcp/index",
+      "note": "Illustrative projection slot for TLA-185 scenario fields — screening only."
+    },
+    {
+      "slot": "flood",
+      "label": "Environment Agency flood risk (indicative)",
+      "href": "https://www.gov.uk/check-long-term-flood-risk",
+      "note": "Planning-grade flood pointer — method note required; not a live hub join."
     }
   ],
   "crosswalks": [
