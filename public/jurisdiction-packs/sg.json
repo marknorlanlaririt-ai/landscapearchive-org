@@ -14,7 +14,14 @@
     {
       "slot": "climate",
       "label": "MSS / regional climate layers (indicative)",
+      "href": "http://www.weather.gov.sg/climate-climate-of-singapore/",
       "note": "Starter pointer only — not a live Singapore commercial hub."
+    },
+    {
+      "slot": "projections",
+      "label": "Singapore climate projections (indicative)",
+      "href": "https://www.nccs.gov.sg/",
+      "note": "Illustrative projection slot — screening only; not a live hub join."
     }
   ],
   "crosswalks": [],

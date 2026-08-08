@@ -22,7 +22,20 @@
     {
       "slot": "climate",
       "label": "SAWS / regional climate layers (indicative)",
+      "href": "https://www.weathersa.co.za/",
       "note": "Starter pointer only — not a live South African commercial hub."
+    },
+    {
+      "slot": "projections",
+      "label": "CSAG / SA climate projections (indicative)",
+      "href": "https://www.csag.uct.ac.za/",
+      "note": "Illustrative projection slot — screening only; not a live hub join."
+    },
+    {
+      "slot": "wildfire",
+      "label": "AFIS / fire danger (indicative)",
+      "href": "https://www.afis.co.za/",
+      "note": "Planning-grade wildfire pointer — not a live hub join."
     }
   ],
   "crosswalks": [],
