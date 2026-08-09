@@ -62,6 +62,7 @@ export function buildFoundationHomeSections({
       id: 'mission-draft',
       heading: 'Mission',
       paragraphs: [
+        'The Landscape Archive Foundation exists to create a digital institute of landscape architecture.',
         'Draft public purpose: advance landscape architecture as an ecological, cultural, and digital discipline — protecting the human conditions of practice while publishing open grammar so living systems, design intent, and evidence can remain citable across time.',
         'Mark Norlan Laririt founded this work from studio and research practice: botanical and ecological knowledge given the same documentary care as the drawing; digital methods that can be tested and improved; and educational pathways in which students and practitioners learn to bind representation to claim. The Archive grew from wanting authorship, evidence, and living systems to travel together.',
         'Landscape architecture already works at the intersection of land science, design judgement, technology, and public accountability. The Foundation’s draft mission therefore holds several avenues at once: ecological literacy encoded in shared fields; digital testing and advancement of twin-ready interchange; educational programmes that treat metadata as part of design method; and a professional economy in which skilled labour, durable records, and open infrastructure can compound value for the discipline.',
