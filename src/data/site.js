@@ -29,10 +29,18 @@ export const FOUNDATION_SHORT_NAME = 'The Foundation'
  * la-frontend/src/config/brandPublic.js.
  */
 export const VAULT_LEGAL_NAME = 'The Landscape Vault Pty Ltd'
+/** ASIC company number (founder-confirmed / ABR-aligned 28 Jul 2026). */
+export const VAULT_ACN = '696 199 505'
+/** Australian Business Number — Active from 14 Mar 2026 (ABR founder-confirmed). */
+export const VAULT_ABN = '44 696 199 505'
+/** Registered office (shared with Archive). */
+export const VAULT_REGISTERED_OFFICE =
+  '4122 Ground Floor, 470 St Kilda Road, Melbourne VIC 3004'
 export const VAULT_DISPLAY_NAME = 'The Landscape Vault'
 export const VAULT_PUBLIC_SITE_URL = 'https://landscapevault.com'
 /** Flip to true only once landscapevault.com is live. */
-export const VAULT_PUBLIC_SITE_LIVE = true
+/** Flip true only after landscapevault.com DNS + Pages custom domain resolve. */
+export const VAULT_PUBLIC_SITE_LIVE = false
 
 /** On-site fallback while the Vault public site is not live (no dead link). */
 export const VAULT_FALLBACK_HREF = '/governance#three-entity-structure'
@@ -51,7 +59,11 @@ export function isVaultPublicSiteLive() {
  * Do not surface institute names in public footers/chrome.
  */
 export const LANDSCAPE_ARCHIVE_INDEPENDENCE_NOTICE =
-  'The Landscape Archive Pty Ltd is an independent commercial operator. We are not affiliated with, endorsed by, sponsored by, or representative of any professional institute, industry association, registration board, university, government agency, or standards body (including, for example, AILA, the Landscape Institute (UK), ASLA, IFLA, or government training regulators) unless and until we state that relationship expressly in writing signed by us and, where required, by that third party.'
+  'The Landscape Archive Pty Ltd is an independent commercial operator. We are not affiliated with, endorsed by, sponsored by, or representative of any professional institute, industry association, registration board, university, government agency, or standards body unless and until we state that relationship expressly in writing signed by us and, where required, by that third party.'
+
+/** Mirror la-frontend/src/config/brandPublic.js — Foundation relation + incorporation honesty. */
+export const LANDSCAPE_ARCHIVE_FOUNDATION_RELATION_NOTICE =
+  'The Landscape Archive Foundation is intended to be the separate steward of the open TLA-185 landscape metadata standard (not yet incorporated as an independent entity; stewarded and powered by The Landscape Vault in the interim), published at https://landscapearchive.org/. If and when The Landscape Archive Foundation is incorporated as an independent entity, it will remain a separate non-commercial steward of that open specification — incorporation does not make The Landscape Archive Pty Ltd or the Foundation an industry association or professional institute. Reference to that specification, participation in Foundation governance, or use of Foundation Approved conformance criteria does not create membership, accreditation, registration, or agency on our part unless expressly agreed in writing.'
 
 export const LANDSCAPE_ARCHIVE_GEOGRAPHIC_SCOPE_NOTICE =
   'Made in Australia. The open TLA-185 standard is international; landscapearchive.com.au is the live commercial hub; additional regional hubs are planned and not live until published. We do not claim ownership of landscapearchive.com.'
