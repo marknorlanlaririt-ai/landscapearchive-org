@@ -1,0 +1,16 @@
+{
+  "schema_id": "la.archive.softscape-lod.v1",
+  "schema_version": 1,
+  "pack_id": "lod-ex-lomandra-longifolia-concept-2026-08",
+  "created_at": "2026-08-13T00:00:00.000Z",
+  "lod": {
+    "gate": "concept",
+    "delivery_phase": "concept",
+    "completeness": "skeletal",
+    "coverage_note": "Symbolic LOD 100 massing only. Species is a candidate (lomandra-longifolia). Quantities in the source schedule are a range and are not fixed."
+  },
+  "tla185_refs": {
+    "record_id": "lomandra-longifolia",
+    "field_paths": ["metadata.lod", "botanicalAssets[].speciesKey"]
+  }
+}

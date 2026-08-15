@@ -12,6 +12,7 @@ import {
   TLA169_DISPLAY_ID,
   TLA169_FIELD_COUNT,
   TLA185_DISPLAY_ID,
+  TLA185_EXTENDS_FIELD_COUNT,
   TLA185_FIELD_COUNT,
   TLA185_VERSION,
   isOpenStandardGithubPubliclyAvailable
@@ -72,7 +73,7 @@ export function buildFoundationGovernanceSections({
       id: 'standard-stewardship',
       heading: 'Foundation stewardship',
       paragraphs: [
-        'The Landscape Archive Foundation’s public mandate begins with people: labour, liability, visibility, dignity, and care in landscape architecture — rooted in the founder’s lived history in the discipline.',
+        'The Landscape Archive Foundation’s public mandate is digital infrastructure for landscape architecture communities: a shared dictionary, Library-facing grammar, tools, jurisdiction packs, and evidence — rooted in the founder’s lived history in the discipline.',
         'Because the Foundation is not yet incorporated, one potential is that upon incorporation it helps steward a digital twin commons for landscape architecture: open grammar, twin-ready interchange, and Creative Commons inheritance as shared public infrastructure. Until then, the open specification remains published here under interim stewardship by The Landscape Vault Pty Ltd, with commercial operations through The Landscape Archive Pty Ltd.'
       ]
     },
@@ -81,11 +82,11 @@ export function buildFoundationGovernanceSections({
       id: 'truth-telling',
       heading: 'Truth-telling',
       paragraphs: [
-        'Landscape projects carry claims about species, climate, sustainability, cultural context, and visual provenance — and about who did the work and who bears the risk. Truth-telling means those claims can be stated, checked, and questioned without erasing the people behind them.',
+        'Landscape projects carry claims about species, climate, sustainability, cultural context, and visual provenance — and about who specified the work and who bears documented risk. Truth-telling means those claims can be stated, checked, and questioned in a shared vocabulary.',
         'The open vocabulary (taxon IDs, banded site context, evidence URIs, sensitivity classes, synthetic lineage) is published here under interim stewardship and is part of the Foundation’s digital twin potential at incorporation. Substantive verification remains with project teams and governing institutions.'
       ],
       bullets: [
-        'People — authorship, labour, and liability remain visible in the record',
+        'Authorship — who specified the work and who bears documented risk remains visible in the record',
         'Botanical — names, taxon IDs, growth form in exchange bundles',
         'Climate and sustainability — auditable fields with evidence and method notes',
         'Cultural — protocol-aware metadata with sensitivity-class routing',
@@ -97,12 +98,12 @@ export function buildFoundationGovernanceSections({
       id: 'three-entity-structure',
       heading: 'Entity and stewardship layers',
       paragraphs: [
-        'Commercial assets remain with the Vault and Archive. The Landscape Archive Foundation centres people and the profession, and may upon incorporation help steward a digital twin commons for open landscape metadata. EBDA and ELDX remain two further, separate institutional instruments.'
+        'Commercial assets remain with the Vault and Archive. The Landscape Archive Foundation provides digital infrastructure for landscape architecture communities, and may upon incorporation help steward a digital twin commons for open landscape metadata. EBDA and ELDX remain two further, separate institutional instruments.'
       ],
       facts: [
         { label: 'The Landscape Vault Pty Ltd', value: 'Private IP holding company. Proprietary IP: TLA Brain, 3D assets, databases, pipelines. Stewards and powers the Foundation until incorporation.' },
         { label: 'The Landscape Archive Pty Ltd', value: 'Commercial operator; Vault→Archive intra-group licence is counsel draft until executed privately (not claimed as executed). Products, subscriptions, sales, support. Live regional hub: landscapearchive.com.au (Australian data portal). Additional hubs planned — not live. Made in Australia; international customers welcome on published Terms. Independent of professional institutes and peak bodies unless stated in writing.' },
-        { label: 'The Landscape Archive Foundation', value: `Intended independent foundation (incorporation in preparation). Human and professional mission; potential steward of open ${TLA185_DISPLAY_ID} / ${TLA169_DISPLAY_ID} twin commons under CC BY-NC-ND 4.0.` },
+        { label: 'The Landscape Archive Foundation', value: `Intended independent foundation (incorporation in preparation). Digital infrastructure for landscape architecture communities; potential steward of open ${TLA185_DISPLAY_ID} / ${TLA169_DISPLAY_ID} twin commons under CC BY-NC-ND 4.0.` },
         { label: 'EBDA / ELDX', value: 'Two separate institutional asks: public-interest data authority gravity, and cross-border land/landscape exchange.' }
       ]
     },
@@ -218,11 +219,45 @@ export function buildFoundationGovernanceSections({
       ]
     },
     {
+      id: 'one-dictionary',
+      heading: 'One international dictionary',
+      paragraphs: [
+        `${TLA185_DISPLAY_ID} is one international dictionary. Australia is where it was first exercised, and where the commercial Hub is live. That is origin and fill.`,
+        'Other institutions do not get different field IDs. A UK, Canadian, or Singapore studio still uses the same published keys: species key, taxon ID, quantity, climate claim slots, LOD, cultural sensitivity. Inventing a parallel UK dictionary would be the thing the standard exists to stop.',
+        'What changes by place is the <strong>binding</strong>, not the slot. Jurisdiction packs and climate disclosure crosswalks point the same field IDs at local country codes, climate products, and reporting regimes.',
+        'A London studio does not get a new botanical name field. It fills the same botanical slots from UK flora and protocol, points climate screening at Met Office / UKCP18 instead of SILO / CCIA, and cites IFRS S2 instead of AASB S2. Same keys; local evidence. Teaching examples that use Australian taxa illustrate fill. The remap rule (empty stays empty; slogans are not claims) is not Australian.',
+        `${TLA169_DISPLAY_ID} is the earlier field count (${TLA169_FIELD_COUNT}); ${TLA185_DISPLAY_ID} extends it by ${TLA185_EXTENDS_FIELD_COUNT} fields to ${TLA185_FIELD_COUNT}. That is versioning, not geography.`,
+        'The Foundation’s path is independent stewardship of the grammar that other bodies can cite. It is not a replacement for national professional institutes. It holds the dictionary, the RFC, jurisdiction packs, and the line that local inspect ≠ Archive Seal ≠ Foundation Approved ≠ government approval. It does not hold nursery lists, municipal standing, cultural protocol, or professional sign off. Those stay with the local profession.',
+        'A new country or institute joining does not fork fields. It either binds existing slots in a jurisdiction pack or crosswalk, or proposes a missing term into the one dictionary. That is how the grammar stays singular instead of becoming eight private vocabularies.'
+      ],
+      facts: [
+        { label: 'Layer 1 · Dictionary', value: 'One public grammar (TLA-185 / TLA-169). Status: live' },
+        { label: 'Layer 2 · Jurisdiction pack', value: 'Local codes, dataset pointers, disclosure crosswalks. AU is the reference pack; others are starters' },
+        { label: 'Layer 3 · Formal standardisation', value: 'ISO, buildingSMART, OGC. Not started; needs an incorporated Foundation' },
+        { label: 'Australia', value: 'Reference fill and live commercial Hub (landscapearchive.com.au)' },
+        { label: 'Other packs', value: 'Starter bindings. Australia remains the live commercial Library fill' }
+      ],
+      bullets: [
+        'Do not invent parallel field names for a second country',
+        'Bind local flora, climate products, and procurement rules to published keys',
+        'Propose a missing term into the one dictionary rather than forking a national schema',
+        'Local inspect, Archive Seal, Foundation Approved, and government approval remain distinct'
+      ],
+      actions: [
+        { label: 'Adopt the standard', href: '/adopt#start-here' },
+        { label: 'Jurisdiction packs', href: '/jurisdiction-packs' },
+        { label: 'International adoption roadmap', href: '#international-adoption' },
+        { label: 'Propose a dictionary term', href: '/propose-term' },
+        { label: 'Open field dictionary', href: `${FEDERATION_SCHEMA_PORTAL_URL}/dictionary`, external: true },
+        { label: 'Licence & scope', href: '/licence' }
+      ]
+    },
+    {
       id: 'international-adoption',
       heading: 'International adoption',
       paragraphs: [
         'Credibility builds in layers: (1) published open specification with RFC and validator; (2) de facto adoption in tools, procurement, and teaching; (3) formal standardisation (ISO, buildingSMART, OGC) only after independent governance and real-world use.',
-        'ISO status and universal Australian dataset bindings remain future work. Other jurisdictions bind the same field IDs to local climate and geospatial products through published jurisdiction packs and crosswalks that keep the dictionary singular.',
+        `${TLA185_DISPLAY_ID} stays one dictionary. See <a href="#one-dictionary">One international dictionary</a>. ISO status and universal Australian dataset bindings remain future work. Other jurisdictions bind the same field IDs to local climate and geospatial products through published jurisdiction packs and crosswalks that keep the dictionary singular.`,
         'Jurisdiction packs (AU reference; UK, CA, US, NZ, SG, HK, and ZA starters) supply country and subnational enums for project.jurisdiction. They are Layer-2 adoption artifacts. The Archive commercial hub remains landscapearchive.com.au until additional hubs are published.',
         'Formal standardisation remains forward work subject to Council approval, national-body sponsorship, and budget.'
       ],
@@ -240,10 +275,11 @@ export function buildFoundationGovernanceSections({
         'Publish jurisdiction packs (AU reference; UK, CA, US, NZ, SG, HK, ZA starters) and climate crosswalks (AASB S2, UK, EU, US, CA, NZ available)'
       ],
       actions: [
+        { label: 'One dictionary', href: '#one-dictionary' },
         { label: 'Adoption', href: '/adopt' },
         { label: 'Digital twin potential', href: `#${DIGITAL_TWIN_FOUNDATION_SECTION_ID}` },
         { label: 'Landscape-native software initiative', href: `#${PLATFORM_ADOPTION_SECTION_ID}` },
-        { label: 'Jurisdiction packs', href: '/jurisdiction-packs/index.json' },
+        { label: 'Jurisdiction packs', href: '/jurisdiction-packs' },
         { label: 'UK IFRS S2', href: '/crosswalk/uk-ifrs-s2' },
         { label: 'AASB S2', href: '/crosswalk/aasb-s2' },
         { label: 'EU CSRD / ESRS E1', href: '/crosswalk/eu-csrd-esrs' },
@@ -308,8 +344,8 @@ export function buildFoundationGovernanceSections({
       id: 'cultural-pillars',
       heading: 'Cultural pillars',
       paragraphs: [
-        'Land, art, technology, and data frame why the Foundation exists. The Landscape Archive Foundation holds the human charter and may, upon incorporation, help steward a digital twin commons for the open metadata those pillars require.',
-        'Product organisations ship tools. The Foundation holds care for the people those tools serve — labour, liability, visibility, and dignity — while publishing twin-ready public grammar beside EBDA and ELDX.'
+        'Land, art, technology, and data frame why the Foundation exists. The Landscape Archive Foundation holds the open digital infrastructure those pillars require and may, upon incorporation, help steward a digital twin commons for that metadata.',
+        'Product organisations ship commercial tools. The Foundation publishes the shared dictionary, packs, and evidence grammar those tools can cite — twin-ready public infrastructure beside EBDA and ELDX.'
       ],
       facts: [
         { label: 'Land', value: 'Living systems, place, and practice.' },
@@ -349,7 +385,7 @@ export function buildFoundationGovernanceSections({
       id: 'pillar-open-infrastructure',
       heading: '3 · Open research infrastructure',
       paragraphs: [
-        `Universities and practitioners need a stable, citable reference independent of vendor access. The Foundation publishes the canonical specification, schema artefacts, and examples for ${TLA185_DISPLAY_ID} / ${TLA169_DISPLAY_ID}. Interactive self-serve validators remain paused while stewardship arrangements are clarified.`,
+        `Universities and practitioners need a stable, citable reference independent of vendor access. The Foundation publishes the canonical specification, schema artefacts, and examples for ${TLA185_DISPLAY_ID} / ${TLA169_DISPLAY_ID}. Public validator and Evidence Checker inspect files locally; they do not issue Archive Seal or Foundation Approved.`,
         'TLA Brain, high-fidelity assets, Studio+™, and populated libraries remain licensed commercial products. The Foundation layer holds the grammar of landscape project metadata.'
       ]
     },

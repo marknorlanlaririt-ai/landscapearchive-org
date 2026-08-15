@@ -2,15 +2,15 @@
 
 **Audience:** Foundation + Archive engineers  
 **Status:** wiring documented 2026-07-23 (Wave 2)  
-**Self-serve upload UI:** still **paused** (`FOUNDATION_SELF_SERVE_TOOLS_PAUSED = true`)  
-**Licence:** CC BY-NC-ND 4.0 KEEP settled — pause is stewardship / incorporation, not a CC tick.
+**Self-serve upload UI:** live (`FOUNDATION_SELF_SERVE_TOOLS_PAUSED = false`)  
+**Honesty:** local inspect ≠ Archive Seal / Foundation Approved / government approval.
 
 ## Layers (do not conflate)
 
 | Layer | Surface | What it does | What it is not |
 |-------|---------|--------------|----------------|
 | **TLA-EVID** | Draft orbit `la.archive.audit-pack.v1` | Open evidence *shape* | Seal, Foundation Approved |
-| **Evidence Checker** | `landscapearchive.org/evidence-checker` | Browser-local structure inspect (when un-paused) | Merchant Hub, Seal crypto |
+| **Evidence Checker** | `landscapearchive.org/evidence-checker` | Browser-local structure inspect | Merchant Hub, Seal crypto |
 | **TLA-Evidence.exe** | Desktop profession suite | Local validator for entitled / offline packs | Cloud Seal issue |
 | **Archive Seal** | Commercial Archive | Period-bound attestation | Open Foundation tool |
 

@@ -17,7 +17,6 @@ const SMOKE_UA = 'LandscapeArchive-OrgSmoke/1.0 (+https://landscapearchive.org)'
 const FORBIDDEN_OPS_PATTERNS = [
   /DocuSign/i,
   /Partner Center/i,
-  /Plant Workbench/i,
   /Vault DAM/i,
   /Control room/i,
   /Authenticode/i,
@@ -34,7 +33,23 @@ const FORBIDDEN_OPS_PATTERNS = [
 
 const WITHDRAWN_ARTICLE_PATHS = [
   '/articles/before-after-conformance-case-study',
-  '/articles/messy-metadata-sustainability-appendix-risk'
+  '/articles/messy-metadata-sustainability-appendix-risk',
+  '/articles/ai-data-infrastructure-and-landscape-architecture'
+]
+
+/** Draft orbit slugs — full page + golden JSON + schema smoke. */
+const ORBIT_SLUGS = [
+  'tla-syn',
+  'tla-evid',
+  'tla-ml',
+  'tla-sub',
+  'tla-life',
+  'tla-care',
+  'tla-soil',
+  'tla-hydro',
+  'tla-perf',
+  'tla-lod',
+  'tla-truth'
 ]
 
 function parseArgs(argv) {
@@ -233,9 +248,12 @@ async function main() {
     const hasStudioPilot = titles.some((t) => /Studio Pilot Kit/i.test(t))
     const hasIndustryPractice = titles.some((t) => /Industry\s*&\s*practice/i.test(t))
     const hasWithdrawn =
-      titles.some((t) => /before.?after.?conformance/i.test(t))
-      || titles.some((t) => /messy.?metadata/i.test(t))
-      || updates.some((u) => /before-after-conformance|messy-metadata/i.test(String(u?.href || '')))
+      titles.some((t) => /messy.?metadata.?sustainability/i.test(t))
+      || updates.some((u) =>
+        /\/articles\/(before-after-conformance-case-study|messy-metadata-sustainability-appendix-risk|ai-data-infrastructure-and-landscape-architecture)/i.test(
+          String(u?.href || '')
+        )
+      )
     const pass =
       !feed.error
       && feed.status === 200
@@ -252,6 +270,43 @@ async function main() {
         : pass
           ? `HTTP 200 · ${updates.length} items · Studio Pilot + Industry & practice present · withdrawn notes absent`
           : `HTTP ${feed.status || 0} · studioPilot=${hasStudioPilot} · industryPractice=${hasIndustryPractice} · withdrawnLeak=${hasWithdrawn} · count=${updates.length}`
+    })
+  }
+
+  // 4b. TLA-185 registry integrity (dictionary fingerprints — not Archive Seal)
+  {
+    const page = await probe(`${base}/registry-integrity`)
+    const looksLikeIntegrity =
+      /dictionary integrity|contentSha256|SHA-256|not Archive Seal/i.test(page.bodyText)
+    const pass = !page.error && page.status === 200 && looksLikeIntegrity
+    checks.push({
+      id: 'registry-integrity-page',
+      label: 'GET /registry-integrity',
+      pass,
+      detail: page.error
+        ? page.error
+        : pass
+          ? `HTTP ${page.status}`
+          : `Expected registry integrity page, got HTTP ${page.status || 0}`
+    })
+
+    const manifest = await probe(`${base}/foundation-wing/tla185-fields.integrity.json`, {
+      accept: 'application/json'
+    })
+    const snapshots = Array.isArray(manifest.json?.snapshots) ? manifest.json.snapshots : []
+    const preview = snapshots.find((row) => row?.id === 'tla185-fields-preview')
+    const digestOk = typeof preview?.contentSha256 === 'string' && /^[0-9a-f]{64}$/i.test(preview.contentSha256)
+    const kindOk = manifest.json?.kind === 'tla185-dictionary-integrity'
+    const manifestPass = !manifest.error && manifest.status === 200 && kindOk && digestOk
+    checks.push({
+      id: 'registry-integrity-json',
+      label: 'GET /foundation-wing/tla185-fields.integrity.json',
+      pass: manifestPass,
+      detail: manifest.error
+        ? manifest.error
+        : manifestPass
+          ? `HTTP 200 · kind ok · preview digest ${String(preview.contentSha256).slice(0, 12)}…`
+          : `HTTP ${manifest.status || 0} · kind=${manifest.json?.kind || '(none)'} · digestOk=${digestOk}`
     })
   }
 
@@ -311,11 +366,11 @@ async function main() {
     }
   }
 
-  // 7. Draft standards orbits (Phase-1 HTML — not normative)
+  // 7. Draft standards orbits (Phase-1 HTML — consultation shapes)
   {
     const index = await probe(`${base}/standards`)
     const hasDraft =
-      /Draft\s*[—\-]\s*not normative|TLA-SYN|TLA-EVID|TLA-ML/i.test(index.bodyText)
+      /Draft consultation shape|Draft ask|TLA-SYN|TLA-EVID|TLA-ML|TLA-Sub|TLA-Life|TLA-Care|TLA-Soil|TLA-Hydro|TLA-Perf|TLA-LOD|TLA-Truth/i.test(index.bodyText)
     const pass = !index.error && index.status === 200 && hasDraft
     checks.push({
       id: 'standards-index',
@@ -328,9 +383,9 @@ async function main() {
           : `Expected draft orbits index, got HTTP ${index.status || 0}`
     })
   }
-  for (const slug of ['tla-syn', 'tla-evid', 'tla-ml']) {
+  for (const slug of ORBIT_SLUGS) {
     const page = await probe(`${base}/standards/${slug}`)
-    const hasBanner = /Draft\s*[—\-]\s*not normative/i.test(page.bodyText)
+    const hasBanner = /Draft consultation shape|Draft ask/i.test(page.bodyText)
     const hasSchema = /la\.archive\./i.test(page.bodyText)
     const pass = !page.error && page.status === 200 && hasBanner && hasSchema
     checks.push({
@@ -380,7 +435,160 @@ async function main() {
     })
   }
 
-  // 8. Foundation Approved vs Archive Seal honesty page
+  // 8. Jurisdiction pack HTML catalogue (JSON remains at /jurisdiction-packs/{id}.json)
+  {
+    const index = await probe(`${base}/jurisdiction-packs`)
+    const looksLikeCatalogue =
+      /Jurisdiction packs/i.test(index.bodyText)
+      && /United Kingdom|Australia/i.test(index.bodyText)
+      && /one (international )?dictionary|not a second grammar/i.test(index.bodyText)
+    const pass = !index.error && index.status === 200 && looksLikeCatalogue
+    checks.push({
+      id: 'jurisdiction-packs-index',
+      label: 'GET /jurisdiction-packs',
+      pass,
+      detail: index.error
+        ? index.error
+        : pass
+          ? 'HTTP 200 · HTML catalogue'
+          : `Expected jurisdiction pack catalogue, got HTTP ${index.status || 0}`
+    })
+    const uk = await probe(`${base}/jurisdiction-packs/uk`)
+    const ukPass =
+      !uk.error && uk.status === 200 && /United Kingdom/i.test(uk.bodyText) && /starter/i.test(uk.bodyText)
+    checks.push({
+      id: 'jurisdiction-pack-uk',
+      label: 'GET /jurisdiction-packs/uk',
+      pass: ukPass,
+      detail: uk.error
+        ? uk.error
+        : ukPass
+          ? 'HTTP 200 · UK pack HTML'
+          : `Expected UK jurisdiction pack page, got HTTP ${uk.status || 0}`
+    })
+    const json = await probe(`${base}/jurisdiction-packs/uk.json`)
+    const jsonPass = !json.error && json.status === 200 && /"packId"\s*:\s*"uk"/.test(json.bodyText)
+    checks.push({
+      id: 'jurisdiction-pack-uk-json',
+      label: 'GET /jurisdiction-packs/uk.json',
+      pass: jsonPass,
+      detail: json.error
+        ? json.error
+        : jsonPass
+          ? 'HTTP 200 · UK pack JSON'
+          : `Expected UK pack JSON, got HTTP ${json.status || 0}`
+    })
+  }
+
+  // 8b. Teaching 50% loops (schedule remap + LOD 100 synthetic provenance)
+  {
+    const remap = await probe(`${base}/examples/before-after-conformance/`)
+    const remapLooks =
+      /TLA-185|empty|candidate-not-specified|Evidence Checker/i.test(remap.bodyText)
+    const remapPass = !remap.error && remap.status === 200 && remapLooks
+    checks.push({
+      id: 'teaching-schedule-remap',
+      label: 'GET /examples/before-after-conformance/',
+      pass: remapPass,
+      detail: remap.error
+        ? remap.error
+        : remapPass
+          ? 'HTTP 200 · schedule remap teaching pack'
+          : `Expected schedule remap pack, got HTTP ${remap.status || 0}`
+    })
+    if (remap.status === 200 && !remap.error) {
+      const hits = findForbidden(remap.bodyText)
+      checks.push({
+        id: 'teaching-schedule-remap-ops-leak',
+        label: 'Schedule remap soft-launch honesty',
+        pass: hits.length === 0,
+        detail: hits.length ? `Forbidden: ${hits.join(', ')}` : 'no forbidden ops strings'
+      })
+    }
+
+    const evid = await probe(`${base}/examples/before-after-conformance/tla-evid-schedule-qa.json`, {
+      accept: 'application/json'
+    })
+    const evidPass =
+      !evid.error
+      && evid.status === 200
+      && /"schema_id"\s*:\s*"la\.archive\.audit-pack\.v1"/.test(evid.bodyText)
+    checks.push({
+      id: 'teaching-schedule-evid-json',
+      label: 'GET /examples/before-after-conformance/tla-evid-schedule-qa.json',
+      pass: evidPass,
+      detail: evid.error
+        ? evid.error
+        : evidPass
+          ? 'HTTP 200 · TLA-EVID teaching JSON'
+          : `Expected TLA-EVID JSON, got HTTP ${evid.status || 0}`
+    })
+
+    const synPage = await probe(`${base}/examples/lod100-synthetic-provenance/`)
+    const synLooks = /synthetic|LOD 100|TLA-SYN/i.test(synPage.bodyText)
+    const synPass = !synPage.error && synPage.status === 200 && synLooks
+    checks.push({
+      id: 'teaching-lod100-syn',
+      label: 'GET /examples/lod100-synthetic-provenance/',
+      pass: synPass,
+      detail: synPage.error
+        ? synPage.error
+        : synPass
+          ? 'HTTP 200 · LOD 100 synthetic provenance pack'
+          : `Expected LOD 100 teaching pack, got HTTP ${synPage.status || 0}`
+    })
+    if (synPage.status === 200 && !synPage.error) {
+      const hits = findForbidden(synPage.bodyText)
+      checks.push({
+        id: 'teaching-lod100-syn-ops-leak',
+        label: 'LOD 100 pack soft-launch honesty',
+        pass: hits.length === 0,
+        detail: hits.length ? `Forbidden: ${hits.join(', ')}` : 'no forbidden ops strings'
+      })
+    }
+
+    const synJson = await probe(
+      `${base}/examples/lod100-synthetic-provenance/tla-syn-workbench-lod100.json`,
+      { accept: 'application/json' }
+    )
+    const synJsonPass =
+      !synJson.error
+      && synJson.status === 200
+      && /"schema_id"\s*:\s*"la\.archive\.synthetic-nature\.v1"/.test(synJson.bodyText)
+      && /"nature_class"\s*:\s*"synthetic"/.test(synJson.bodyText)
+    checks.push({
+      id: 'teaching-lod100-syn-json',
+      label: 'GET /examples/lod100-synthetic-provenance/tla-syn-workbench-lod100.json',
+      pass: synJsonPass,
+      detail: synJson.error
+        ? synJson.error
+        : synJsonPass
+          ? 'HTTP 200 · TLA-SYN teaching JSON'
+          : `Expected TLA-SYN JSON, got HTTP ${synJson.status || 0}`
+    })
+  }
+
+  // 8c. One dictionary (international vs AU fill)
+  {
+    const page = await probe(`${base}/governance`)
+    const hasSection =
+      /id=["']one-dictionary["']/.test(page.bodyText)
+      && /one international dictionary/i.test(page.bodyText)
+      && /binding/i.test(page.bodyText)
+    const pass = !page.error && page.status === 200 && hasSection
+    checks.push({
+      id: 'governance-one-dictionary',
+      label: 'GET /governance#one-dictionary',
+      pass,
+      detail: page.error
+        ? page.error
+        : pass
+          ? 'HTTP 200 · one-dictionary section'
+          : `Expected one-dictionary section, got HTTP ${page.status || 0}`
+    })
+  }
+
+  // 9. Foundation Approved vs Archive Seal honesty page
   {
     const page = await probe(`${base}/foundation-approved`)
     const looksHonest =

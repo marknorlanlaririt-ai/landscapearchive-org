@@ -23,6 +23,41 @@ import {
  */
 const FOUNDATION_RECENT_PUBLIC_UPDATES_SOURCE = [
   {
+    date: '2026-08-14',
+    title: 'Software roster on Licence & scope',
+    summary:
+      'Licence & scope now names the current Landscape Archive Tools desks, including TLA-Institute, Species Note, Veritas, and ML Hub. Local files stay on the device unless you use a signed-in Archive feature.',
+    href: '/licence#software-we-provide'
+  },
+  {
+    date: '2026-08-13',
+    title: 'Which door',
+    summary:
+      'Four jobs, four doors: Institution Join Kit, Studio Pilot Kit, model plants on the Australian Hub, AU Membership / Library. One international dictionary.',
+    href: '/adopt#start-here'
+  },
+  {
+    date: '2026-08-13',
+    title: 'Institution Join Kit',
+    summary:
+      'Institutes cite one TLA-185 dictionary and bind a jurisdiction pack. Local inspect, Archive Seal, and Foundation Approved remain separate acts.',
+    href: '/adopt#institution-join'
+  },
+  {
+    date: '2026-08-13',
+    title: 'One international dictionary',
+    summary:
+      'TLA-185 is one international field list. Other countries bind the same keys through jurisdiction packs. Formal ISO status remains future work.',
+    href: '/governance#one-dictionary'
+  },
+  {
+    date: '2026-08-13',
+    title: 'Schedule remap and LOD 100 teaching loops',
+    summary:
+      'Two worked 50% loops: a messy planting schedule remapped onto TLA-185 with empty fields left empty, and Workbench-class LOD 100 massing marked synthetic (TLA-SYN). Local inspect is not Archive Seal.',
+    href: '/examples/before-after-conformance/'
+  },
+  {
     date: '2026-08-04',
     title: 'From analogue to digital: collaboration, validation, and the centre twice removed',
     summary:

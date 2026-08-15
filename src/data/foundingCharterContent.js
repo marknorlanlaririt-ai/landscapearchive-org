@@ -36,7 +36,7 @@ export function buildFoundingCharterSections() {
           '</strong>.'
       ],
       bullets: [
-        'Draft consultation — not a membership contract',
+        'Draft consultation for charter review',
         'Not legal advice — lawyer review required before ASIC lodgement',
         'No incorporated status claim until registration completes',
         'Vault holds IP until assignment deed executes'
@@ -51,7 +51,7 @@ export function buildFoundingCharterSections() {
         { label: '3 · ASIC registration', value: 'Company limited by guarantee; adopt constitution; appoint directors' },
         { label: '4 · IP assignment', value: `${FOUNDATION_IP_HOLDER} → incorporated Foundation` },
         { label: '5 · Founding alliance', value: 'Members admitted; inaugural Council; by-laws' },
-        { label: '6 · ACNC (if applicable)', value: 'Only after legal advice — not assumed' }
+        { label: '6 · ACNC (if applicable)', value: 'Only after legal advice' }
       ],
       actions: [
         { label: 'Download draft (Markdown)', href: FOUNDING_CHARTER_DOC_PATH },

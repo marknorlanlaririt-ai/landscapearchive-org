@@ -73,26 +73,49 @@ export const FOUNDATION_WORDMARK_LINES = Object.freeze(['THE', 'LANDSCAPE', 'ARC
 
 /** Primary site navigation (header + docs rail). Paths are apex-rooted. */
 export const SITE_NAV_LINKS = Object.freeze([
-  { id: 'overview', label: 'Overview', href: '/' },
-  { id: 'governance', label: 'Governance', href: '/governance' },
-  { id: 'registry', label: 'Registry', href: '/registry' },
-  { id: 'adopt', label: 'Adopt', href: '/adopt' },
-  { id: 'industry-practice', label: 'Practice', href: '/industry-practice' },
-  { id: 'seal-verifier', label: 'Archive Seal', href: '/seal-verifier' },
-  { id: 'foundation-approved', label: 'Foundation Approved', href: '/foundation-approved' },
-  { id: 'licence', label: 'Licence', href: '/licence' },
-  { id: 'truth-tellers', label: 'Truth-tellers', href: '/truth-tellers' },
-  { id: 'awards', label: 'Awards', href: '/awards' },
-  { id: 'volunteers', label: 'Volunteers', href: '/volunteers' },
-  { id: 'articles', label: 'Field Notes', href: '/articles' },
+  { id: 'overview', label: 'Overview', href: '/', inHeader: true, inFooter: true },
+  { id: 'adopt', label: 'Adopt', href: '/adopt', inHeader: true, inFooter: true },
+  { id: 'registry', label: 'Registry', href: '/registry', inHeader: true, inFooter: true },
+  { id: 'governance', label: 'Governance', href: '/governance', inHeader: true, inFooter: true },
+  { id: 'industry-practice', label: 'Practice', href: '/industry-practice', inHeader: true, inFooter: true },
+  { id: 'licence', label: 'Licence', href: '/licence', inHeader: true, inFooter: true },
+  { id: 'articles', label: 'Field Notes', href: '/articles', inHeader: false, inFooter: true },
+  { id: 'awards', label: 'Awards', href: '/awards', inHeader: false, inFooter: true },
+  { id: 'volunteers', label: 'Volunteers', href: '/volunteers', inHeader: false, inFooter: true },
+  { id: 'truth-tellers', label: 'Truth-tellers', href: '/truth-tellers', inHeader: false, inFooter: true },
+  { id: 'seal-verifier', label: 'Archive Seal', href: '/seal-verifier', inHeader: false, inFooter: false },
+  { id: 'foundation-approved', label: 'Foundation Approved', href: '/foundation-approved', inHeader: false, inFooter: false },
+  { id: 'contact', label: 'Contact', href: '/contact', inHeader: true, inFooter: true },
   // Media page remains reachable at /media but stays out of public nav until press kit ships.
   { id: 'media', label: 'Media', href: '/media', hidden: true },
-  { id: 'contact', label: 'Contact', href: '/contact' },
   { id: 'events', label: 'Events', href: '/events', requiresLogin: true, hidden: true }
+])
+
+/** Header: short doors + records. Kits live on /adopt. */
+export function siteHeaderNavLinks() {
+  return SITE_NAV_LINKS.filter((link) => !link.hidden && link.inHeader && link.id !== 'contact')
+}
+
+/** Footer Foundation column — pages stay live; chrome stays short. */
+export function siteFooterFoundationLinks() {
+  return SITE_NAV_LINKS.filter((link) => !link.hidden && link.inFooter)
+}
+
+/** Footer Open standard column — one Adopt door instead of every kit. */
+export const SITE_FOOTER_STANDARD_LINKS = Object.freeze([
+  { label: 'Schema portal', href: SCHEMA_PORTAL_URL, external: true },
+  { label: 'Open field dictionary', href: `${SCHEMA_PORTAL_URL}/dictionary`, external: true },
+  { label: 'Adopt the standard', href: '/adopt' },
+  { label: 'Industry & practice', href: '/industry-practice' },
+  { label: 'Field registry', href: '/registry' },
+  { label: 'Jurisdiction packs', href: '/jurisdiction-packs' },
+  { label: 'Draft orbits', href: '/standards' },
+  { label: 'Propose a dictionary term', href: '/propose-term' },
+  { label: 'Draft consultation', href: '/governance#draft-consultation' }
 ])
 
 export const SITE_TAGLINE =
   'Open digital infrastructure for landscape architecture.'
 
 export const SITE_DESCRIPTION =
-  'The Landscape Archive Foundation stewards open, citable digital infrastructure for landscape architecture — TLA-185 / TLA-169 field registry, schemas, and conformance criteria under CC BY-NC-ND 4.0. Human stewardship, global structure, institutional renewal, and records as professional assets. Not a securities offer.'
+  'The Landscape Archive Foundation is a digital infrastructure provider for landscape architecture communities — TLA-185 / TLA-169 field registry, schemas, tools, jurisdiction packs, and evidence under CC BY-NC-ND 4.0. Shared dictionary, global structure, and records as professional assets. Not a securities offer.'

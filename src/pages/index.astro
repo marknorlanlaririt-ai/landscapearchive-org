@@ -31,7 +31,7 @@ const sections = buildFoundationHomeSections()
     <div class="page hero__inner">
       <TlaLettermark class="hero__mark" size={72} title="The Landscape Archive Foundation" />
       <p class="hero__tagline">{SITE_TAGLINE}</p>
-      <h1 class="hero__title" data-i18n="home.hero.title">Steward of the open landscape metadata specification.</h1>
+      <h1 class="hero__title" data-i18n="home.hero.title">Digital infrastructure for landscape architecture communities.</h1>
       <p class="hero__lead" data-i18n-html="home.hero.lead">
         The Landscape Archive Foundation publishes <strong>{TLA185_DISPLAY_ID}</strong>
         ({TLA185_FIELD_COUNT} documented elements) under {FOUNDATION_LICENCE_LABEL}: field
@@ -39,14 +39,13 @@ const sections = buildFoundationHomeSections()
         cultural, and synthetic-nature claims in project records.
       </p>
       <div class="action-row">
-        <a class="btn btn--primary" href={GOVERNANCE_PATH} data-i18n="home.cta.governance">Governance</a>
+        <a class="btn btn--primary" href={ADOPT_PATH} data-i18n="home.cta.adopt">Adopt</a>
         <a class="btn" href={REGISTRY_PATH} data-i18n="home.cta.registry">Field registry</a>
-        <a class="btn" href="/seal-verifier" data-i18n="home.cta.seal">Archive Seal</a>
+        <a class="btn" href={GOVERNANCE_PATH} data-i18n="home.cta.governance">Governance</a>
         <a class="btn" href="/licence" data-i18n="home.cta.licence">Licence &amp; scope</a>
         <a class="btn" href={`${FEDERATION_SCHEMA_PORTAL_URL}/dictionary`} rel="noopener" data-i18n="home.cta.dictionary">
           Field dictionary
         </a>
-        <a class="btn" href={ADOPT_PATH} data-i18n="home.cta.adopt">Adoption</a>
       </div>
       <CommercialLicenceReminder compact />
     </div>

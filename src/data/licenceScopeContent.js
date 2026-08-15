@@ -15,6 +15,11 @@ import {
   TLA185_DISPLAY_ID
 } from './foundationWing.js'
 import { CC_INHERITANCE_PATH } from './creativeCommonsInheritance.js'
+import {
+  LANDSCAPE_ARCHIVE_SOFTWARE_ROSTER,
+  SOFTWARE_ROSTER_DISTRIBUTION_NOTE,
+  SOFTWARE_ROSTER_LOCAL_FILES_NOTE
+} from './softwareRoster.js'
 
 export const LICENCE_PATH = '/licence'
 
@@ -63,8 +68,8 @@ export function buildLicenceScopeSections() {
       id: 'open-grammar-vs-commercial',
       heading: 'Open grammar vs commercial tools',
       paragraphs: [
-        `Citing the open ${TLA185_DISPLAY_ID} field dictionary and conformance rules under ${FOUNDATION_LICENCE_LABEL} is free. That Creative Commons notice does not licence Landscape Archive Tools desktop applications, filled Library depth, Hub / Revit delivery, Data API, Archive Seal attestation, or other commercial products of ${FOUNDATION_INTERIM_HOST}.`,
-        'Self-serve Foundation validators and Evidence Checker may remain paused. Local desktop Evidence checks and admin-operated Seal verification are Archive product surfaces. Binding Archive terms are published on the commercial site.'
+        `Citing the open ${TLA185_DISPLAY_ID} field dictionary and conformance rules under ${FOUNDATION_LICENCE_LABEL} is free. That Creative Commons notice does not licence Landscape Archive Tools desktop applications — including TLA-Institute, Veritas, Landscape Archive ML Hub, Plant Workbench, Plant Studio, and Plant Engine — filled Library depth, Hub / Revit delivery, Data API, Archive Seal attestation, or other commercial products of ${FOUNDATION_INTERIM_HOST}.`,
+        'Public validator and Evidence Checker inspect files locally. They are not Archive Seal, Foundation Approved, or government approval. Local desktop Evidence checks and admin-operated Seal verification are Archive product surfaces. Binding Archive terms are published on the commercial site.'
       ],
       actions: [
         { label: 'Archive Terms of Use', href: 'https://landscapearchive.com.au/legal?tab=terms-of-use', external: true },
@@ -80,6 +85,23 @@ export function buildLicenceScopeSections() {
       ],
       actions: [
         { label: 'Commercial licensing', href: FOUNDATION_COMMERCIAL_CONTACT_PATH, external: true },
+        { label: 'Archive legal centre', href: 'https://landscapearchive.com.au/legal', external: true }
+      ]
+    },
+    {
+      id: 'software-we-provide',
+      heading: 'Software we provide',
+      paragraphs: [
+        SOFTWARE_ROSTER_DISTRIBUTION_NOTE,
+        SOFTWARE_ROSTER_LOCAL_FILES_NOTE,
+        `Binding Archive terms, including the EULA and Privacy Policy, are published by ${FOUNDATION_INTERIM_HOST} on the commercial site.`
+      ],
+      bullets: LANDSCAPE_ARCHIVE_SOFTWARE_ROSTER.map(
+        (item) => `<strong>${item.name}</strong> — ${item.blurb}`
+      ),
+      actions: [
+        { label: 'Archive Terms of Use', href: 'https://landscapearchive.com.au/legal?tab=terms-of-use', external: true },
+        { label: 'Archive Privacy Policy', href: 'https://landscapearchive.com.au/legal?tab=privacy-policy', external: true },
         { label: 'Archive legal centre', href: 'https://landscapearchive.com.au/legal', external: true }
       ]
     }

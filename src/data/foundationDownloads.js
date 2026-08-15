@@ -2,9 +2,9 @@
  * Foundation tools / open downloads — public artefacts only.
  * Never list Hub installers, Revit connectors, commercial `.tla`, or `.lapkg`.
  *
- * Self-serve interactive tools stay paused pending stewardship / incorporation
- * clarity. CC BY-NC-ND 4.0 KEEP is settled (2026-07-23) — pause is no longer
- * a licence-tick wait. See Evidence Checker ↔ TLA-EVID wiring notes.
+ * Self-serve interactive tools (Evidence Checker upload, schema portal validator)
+ * are live. Local inspect ≠ Archive Seal / Foundation Approved / government approval.
+ * See Evidence Checker ↔ TLA-EVID wiring notes.
  */
 
 import {
@@ -12,6 +12,8 @@ import {
   FEDERATION_SCHEMA_PORTAL_URL,
   FOUNDING_CHARTER_PATH,
   REGISTRY_PATH,
+  REGISTRY_INTEGRITY_PATH,
+  REGISTRY_INTEGRITY_JSON_PATH,
   TLA185_DISPLAY_ID
 } from './foundationWing.js'
 import { SCHEMA_PORTAL_URL } from './site.js'
@@ -24,17 +26,17 @@ export const DOWNLOADS_PATH = '/downloads'
 
 /**
  * When true, Evidence Checker upload UI, validator “try it” CTAs, and similar
- * self-serve tooling present as paused — not production-ready.
+ * self-serve tooling present as paused pending stewardship clarity.
  * Dictionary / registry / draft reference docs remain available.
  */
-export const FOUNDATION_SELF_SERVE_TOOLS_PAUSED = true
+export const FOUNDATION_SELF_SERVE_TOOLS_PAUSED = false
 
 export const FOUNDATION_TOOLS_PAUSED_NOTICE =
-  'Self-serve Foundation tools (Evidence Checker upload UI and validator try-it) stay paused pending stewardship and incorporation clarity. Open TLA-185 remains CC BY-NC-ND 4.0. Draft dictionary, registry, and Draft orbit pages (including TLA-EVID) remain available for citation.'
+  'Interactive Foundation tools (Evidence Checker upload and validator try-it) are temporarily unavailable while stewardship and incorporation arrangements are clarified. The open TLA-185 specification remains available under CC BY-NC-ND 4.0. Draft dictionary, registry, and draft orbit pages (including TLA-EVID) remain available for citation.'
 
 export const FOUNDATION_TOOLS_FOOTER_LABEL = 'Foundation tools'
 export const FOUNDATION_TOOLS_DISCLAIMER =
-  'Foundation tools — not Landscape Archive Hub'
+  'Foundation tools (distinct from Landscape Archive Hub)'
 
 export const FOUNDATION_DOWNLOAD_LINKS = Object.freeze([
   {
@@ -61,6 +63,22 @@ export const FOUNDATION_DOWNLOAD_LINKS = Object.freeze([
     kind: 'reference'
   },
   {
+    id: 'registry-integrity',
+    label: `${TLA185_DISPLAY_ID} registry integrity`,
+    href: REGISTRY_INTEGRITY_PATH,
+    external: false,
+    note: 'SHA-256 digests of published dictionary snapshots',
+    kind: 'reference'
+  },
+  {
+    id: 'registry-integrity-json',
+    label: `${TLA185_DISPLAY_ID} integrity manifest (JSON)`,
+    href: REGISTRY_INTEGRITY_JSON_PATH,
+    external: false,
+    note: 'Public content hashes for the preview registry snapshot',
+    kind: 'reference'
+  },
+  {
     id: 'dictionary',
     label: 'Open field dictionary',
     href: `${FEDERATION_SCHEMA_PORTAL_URL}/dictionary`,
@@ -74,6 +92,38 @@ export const FOUNDATION_DOWNLOAD_LINKS = Object.freeze([
     href: '/foundation-wing/tla185-open-pack.zip',
     external: false,
     note: 'Preview JSON, crosswalks, draft constitution',
+    kind: 'reference'
+  },
+  {
+    id: 'rfq-clause',
+    label: 'RFQ / studio brief clause (.txt)',
+    href: '/examples/tla185-rfq-clause.txt',
+    external: false,
+    note: 'Paste-ready TLA-185 procurement language for one real brief',
+    kind: 'reference'
+  },
+  {
+    id: 'conference-one-pager',
+    label: 'Conference one-pager (.txt)',
+    href: '/examples/tla185-conference-one-pager.txt',
+    external: false,
+    note: 'Front and back clarity lines — no institute logos; Seal distinct from Approved',
+    kind: 'reference'
+  },
+  {
+    id: 'schedule-remap',
+    label: 'Schedule remap loop (teaching)',
+    href: '/examples/before-after-conformance/',
+    external: false,
+    note: 'Messy planting schedule → TLA-185; empty fields stay empty',
+    kind: 'reference'
+  },
+  {
+    id: 'lod100-syn',
+    label: 'LOD 100 + TLA-SYN (teaching)',
+    href: '/examples/lod100-synthetic-provenance/',
+    external: false,
+    note: 'Procedural massing marked synthetic — not a surveyed taxon',
     kind: 'reference'
   },
   {
@@ -91,9 +141,9 @@ export const FOUNDATION_DOWNLOAD_LINKS = Object.freeze([
     label: 'Schema portal validator',
     href: `${SCHEMA_PORTAL_URL}/validate`,
     external: true,
-    note: 'Paused — not available for self-serve pilots yet',
+    note: 'Local schema check — not Archive Seal, Foundation Approved, or government approval',
     kind: 'tool',
-    paused: true
+    paused: false
   },
   {
     id: 'adopt',
@@ -123,6 +173,21 @@ export const FOUNDATION_DOWNLOAD_LINKS = Object.freeze([
     id: 'charter-md',
     label: 'Draft constitution (Markdown)',
     href: '/docs/FOUNDATION_DRAFT_CONSTITUTION.md',
+    external: false,
+    kind: 'reference'
+  },
+  {
+    id: 'jurisdiction-packs',
+    label: 'Jurisdiction packs (AU · UK · US)',
+    href: '/jurisdiction-packs',
+    external: false,
+    note: 'Layer-2 jurisdiction bindings',
+    kind: 'reference'
+  },
+  {
+    id: 'jurisdiction-pack-schema',
+    label: 'Jurisdiction pack schema',
+    href: '/jurisdiction-packs/schema.json',
     external: false,
     kind: 'reference'
   },
@@ -159,21 +224,24 @@ export const FOUNDATION_DOWNLOAD_LINKS = Object.freeze([
     label: 'Foundation Evidence Checker',
     href: EVIDENCE_CHECKER_PATH,
     external: false,
-    note: 'Paused — not available yet',
+    note: 'Browser-local inspect of open TLA-185 JSON and Archive Audit Packs (.tlaa)',
     kind: 'tool',
-    paused: true
+    paused: false
   }
 ])
 
-/** Compact footer subset — keep the column scannable; prefer draft reference over paused tools. */
+/** Compact footer subset — keep the column scannable. */
 export const FOUNDATION_DOWNLOAD_FOOTER_LINKS = Object.freeze(
   [
     FOUNDATION_DOWNLOAD_LINKS.find((l) => l.id === 'dictionary'),
     FOUNDATION_DOWNLOAD_LINKS.find((l) => l.id === 'field-registry-preview'),
+    FOUNDATION_DOWNLOAD_LINKS.find((l) => l.id === 'registry-integrity'),
     FOUNDATION_DOWNLOAD_LINKS.find((l) => l.id === 'open-pack-zip'),
     FOUNDATION_DOWNLOAD_LINKS.find((l) => l.id === 'adopt'),
     FOUNDATION_DOWNLOAD_LINKS.find((l) => l.id === 'charter'),
     FOUNDATION_DOWNLOAD_LINKS.find((l) => l.id === 'crosswalk-uk'),
+    !FOUNDATION_SELF_SERVE_TOOLS_PAUSED && FOUNDATION_DOWNLOAD_LINKS.find((l) => l.id === 'validator'),
+    !FOUNDATION_SELF_SERVE_TOOLS_PAUSED && FOUNDATION_DOWNLOAD_LINKS.find((l) => l.id === 'evidence-checker'),
     { id: 'all-downloads', label: 'All Foundation downloads', href: DOWNLOADS_PATH, external: false },
     { id: 'licence-scope', label: 'Licence & scope', href: '/licence', external: false }
   ].filter(Boolean)

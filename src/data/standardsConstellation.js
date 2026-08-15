@@ -1,8 +1,8 @@
 /**
  * Standards constellation — TLA-185 spine + named orbits.
  * Honest maturity only: published / draft / in development.
- * Draft orbits link to public HTML stubs under /standards/* — still not normative.
- * Seal is commercial Archive — never list as a Foundation open standard.
+ * Draft orbits link to public HTML stubs under /standards/* (consultation shapes).
+ * Seal is commercial Archive — keep it off the Foundation open-standard list.
  */
 
 import { TLA185_DISPLAY_ID, TLA185_FIELD_COUNT, REGISTRY_PATH } from './foundationWing.js'
@@ -27,9 +27,9 @@ export const STANDARDS_CONSTELLATION_TITLE = 'Standards constellation'
 
 export const STANDARDS_CONSTELLATION_INTRO =
   `${TLA185_DISPLAY_ID} is the single field grammar (${TLA185_FIELD_COUNT} documented elements). ` +
-  'Named orbits extend provenance, evidence packaging, and plant-form labelling without creating a rival dictionary. ' +
+  'Named orbits extend provenance, evidence packaging, plant-form labelling, living-system delivery, and verification posture without creating a rival dictionary. ' +
   'Maturity labels are deliberate: only the spine is published as the live open specification today. ' +
-  'Draft orbit HTML stubs are linked below — still not normative.'
+  'Draft orbit HTML stubs are linked below as consultation shapes.'
 
 /** @type {readonly ConstellationItem[]} */
 export const STANDARDS_CONSTELLATION = Object.freeze([
@@ -64,7 +64,7 @@ export const STANDARDS_CONSTELLATION = Object.freeze([
     maturityLabel: 'Draft',
     href: getOrbitPathForConstellationId('tla-evid'),
     summary:
-      'Open landscape evidence / audit pack shape. Archive Seal remains a separate commercial attestation and is not opened by this orbit.'
+      'Open landscape evidence / audit pack shape. Archive Seal remains a separate commercial attestation.'
   },
   {
     id: 'tla-ml',
@@ -78,6 +78,94 @@ export const STANDARDS_CONSTELLATION = Object.freeze([
       'Plant-form label standard for ML Hub sidecars and dataset manifests. Foundation-facing name for the existing la.archive.ml-label.v1 schema.'
   },
   {
+    id: 'tla-sub',
+    shortName: 'TLA-Sub',
+    schemaId: 'la.archive.substitution.v1',
+    role: 'orbit',
+    maturity: 'in-development',
+    maturityLabel: 'In development',
+    href: getOrbitPathForConstellationId('tla-sub'),
+    summary:
+      'Plant substitution and equivalency pack beside the spine. Consultation stub for phase-to-phase botanical change records.'
+  },
+  {
+    id: 'tla-life',
+    shortName: 'TLA-Life',
+    schemaId: 'la.archive.lifecycle-states.v1',
+    role: 'orbit',
+    maturity: 'in-development',
+    maturityLabel: 'In development',
+    href: getOrbitPathForConstellationId('tla-life'),
+    summary:
+      'Lifecycle states for softscape instances: intent, installed, established, and removed with as-of dating.'
+  },
+  {
+    id: 'tla-care',
+    shortName: 'TLA-Care',
+    schemaId: 'la.archive.care-obligations.v1',
+    role: 'orbit',
+    maturity: 'in-development',
+    maturityLabel: 'In development',
+    href: getOrbitPathForConstellationId('tla-care'),
+    summary:
+      'Establishment and maintenance obligation packs for maintainer handover beside the spine.'
+  },
+  {
+    id: 'tla-soil',
+    shortName: 'TLA-Soil',
+    schemaId: 'la.archive.soil-media.v1',
+    role: 'orbit',
+    maturity: 'in-development',
+    maturityLabel: 'In development',
+    href: getOrbitPathForConstellationId('tla-soil'),
+    summary:
+      'Soil and growing-media asset profiles for planting zones beside the spine.'
+  },
+  {
+    id: 'tla-hydro',
+    shortName: 'TLA-Hydro',
+    schemaId: 'la.archive.hydrozone.v1',
+    role: 'orbit',
+    maturity: 'in-development',
+    maturityLabel: 'In development',
+    href: getOrbitPathForConstellationId('tla-hydro'),
+    summary:
+      'Hydrozone identity and water-budget metadata for living-system stewardship.'
+  },
+  {
+    id: 'tla-perf',
+    shortName: 'TLA-Perf',
+    schemaId: 'la.archive.living-performance.v1',
+    role: 'orbit',
+    maturity: 'in-development',
+    maturityLabel: 'In development',
+    href: getOrbitPathForConstellationId('tla-perf'),
+    summary:
+      'Living performance KPIs with measurement method and reporting period beside sustainability claims.'
+  },
+  {
+    id: 'tla-lod',
+    shortName: 'TLA-LOD',
+    schemaId: 'la.archive.softscape-lod.v1',
+    role: 'orbit',
+    maturity: 'in-development',
+    maturityLabel: 'In development',
+    href: getOrbitPathForConstellationId('tla-lod'),
+    summary:
+      'Softscape delivery maturity gates for phase handover and procurement language.'
+  },
+  {
+    id: 'tla-truth',
+    shortName: 'TLA-Truth',
+    schemaId: 'la.archive.site-truth.v1',
+    role: 'orbit',
+    maturity: 'draft',
+    maturityLabel: 'Draft ask',
+    href: getOrbitPathForConstellationId('tla-truth'),
+    summary:
+      'Site-ground truth verification status profile over TLA-EVID evidence. Status enums only; no continuous absolute ground truth.'
+  },
+  {
     id: 'regional-flora',
     shortName: 'Regional flora packs',
     schemaId: 'la.archive.regional-flora-pack.v1',
@@ -86,7 +174,7 @@ export const STANDARDS_CONSTELLATION = Object.freeze([
     maturityLabel: 'In development',
     href: null,
     summary:
-      'Region-scoped content packs bound to hubs — not a world flora dump. Named on the roadmap; graduation under Foundation profile language is deferred.'
+      'Region-scoped content packs bound to hubs. Named on the roadmap; graduation under Foundation profile language is deferred.'
   },
   {
     id: 'deferred-orbits',
@@ -97,13 +185,13 @@ export const STANDARDS_CONSTELLATION = Object.freeze([
     maturityLabel: 'In development',
     href: null,
     summary:
-      'Plant-instance identity, cultural-protocol profile, and plant-recipe interchange are named for later work — not published here.'
+      'Plant-instance identity, cultural-protocol profile, and plant-recipe interchange remain named for later work.'
   }
 ])
 
 export const STANDARDS_CONSTELLATION_FOOTNOTE =
-  'Draft and in-development items are consultation shapes, not normative Foundation publications. ' +
+  'Draft and in-development items are consultation shapes. ' +
   'Public draft pages live under /standards. ' +
   'Beside the constellation, the Foundation names institutional asks EBDA and ELDX ' +
-  '(proposed stewardship instruments — not existing authorities); see Governance. ' +
+  '(proposed stewardship instruments); see Governance. ' +
   'Commercial Library, Hub, Studio+™, populated datasets, and Archive Seal stay separately licensed.'

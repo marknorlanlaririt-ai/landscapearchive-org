@@ -3,6 +3,65 @@
 /vault https://vault.landscapearchive.org/ 302
 /vault/* https://vault.landscapearchive.org/:splat 302
 
-# Withdrawn Field Notes (2026-07-13) — send bookmarks to the index
+# Withdrawn Field Notes — send bookmarks to the index
 /articles/before-after-conformance-case-study /articles 301
 /articles/messy-metadata-sustainability-appendix-risk /articles 301
+/articles/ai-data-infrastructure-and-landscape-architecture /articles 301
+
+# BEGIN locale-prefix-scaffold
+# /es/governance → /governance?ui_locale=es (client i18n; full SSR later)
+/es /?ui_locale=es 302
+/es/ /?ui_locale=es 302
+/es/* /:splat?ui_locale=es 302
+/fr /?ui_locale=fr 302
+/fr/ /?ui_locale=fr 302
+/fr/* /:splat?ui_locale=fr 302
+/de /?ui_locale=de 302
+/de/ /?ui_locale=de 302
+/de/* /:splat?ui_locale=de 302
+/pt /?ui_locale=pt 302
+/pt/ /?ui_locale=pt 302
+/pt/* /:splat?ui_locale=pt 302
+/zh /?ui_locale=zh 302
+/zh/ /?ui_locale=zh 302
+/zh/* /:splat?ui_locale=zh 302
+/ja /?ui_locale=ja 302
+/ja/ /?ui_locale=ja 302
+/ja/* /:splat?ui_locale=ja 302
+/ko /?ui_locale=ko 302
+/ko/ /?ui_locale=ko 302
+/ko/* /:splat?ui_locale=ko 302
+/ms /?ui_locale=ms 302
+/ms/ /?ui_locale=ms 302
+/ms/* /:splat?ui_locale=ms 302
+/it /?ui_locale=it 302
+/it/ /?ui_locale=it 302
+/it/* /:splat?ui_locale=it 302
+/ar /?ui_locale=ar 302
+/ar/ /?ui_locale=ar 302
+/ar/* /:splat?ui_locale=ar 302
+/hi /?ui_locale=hi 302
+/hi/ /?ui_locale=hi 302
+/hi/* /:splat?ui_locale=hi 302
+/id /?ui_locale=id 302
+/id/ /?ui_locale=id 302
+/id/* /:splat?ui_locale=id 302
+/nl /?ui_locale=nl 302
+/nl/ /?ui_locale=nl 302
+/nl/* /:splat?ui_locale=nl 302
+/ru /?ui_locale=ru 302
+/ru/ /?ui_locale=ru 302
+/ru/* /:splat?ui_locale=ru 302
+/tr /?ui_locale=tr 302
+/tr/ /?ui_locale=tr 302
+/tr/* /:splat?ui_locale=tr 302
+/th /?ui_locale=th 302
+/th/ /?ui_locale=th 302
+/th/* /:splat?ui_locale=th 302
+/vi /?ui_locale=vi 302
+/vi/ /?ui_locale=vi 302
+/vi/* /:splat?ui_locale=vi 302
+/en / 302
+/en/ / 302
+/en/* /:splat 302
+# END locale-prefix-scaffold

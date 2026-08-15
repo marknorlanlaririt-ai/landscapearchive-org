@@ -11,3 +11,5 @@ Sanitised teaching excerpt. Species names and quantities are invented. Do not tr
 | Screen hedge | TBD | sustainable |
 
 Problems this shape creates at handover: no stable taxon IDs, slogan words without evidence links, quantities as ranges or TBD, native/resilient claims without declared method.
+
+The fail-closed remap (`tla185-open-bundle.json`) does **not** invent GBIF ids or copy slogan words into `nativeStatus` / `climatePositiveClaim`. Only row r3 receives a candidate Archive `speciesKey` (`lomandra-longifolia`), still not specified for construction issue.

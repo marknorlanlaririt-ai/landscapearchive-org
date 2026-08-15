@@ -6,7 +6,7 @@
 /** @type {Record<string, Record<string, string>>} */
 export const SECTION_MESSAGES = {
   en: {
-    'home.hero.title': 'Steward of the open landscape metadata specification.',
+    'home.hero.title': 'Digital infrastructure for landscape architecture communities.',
     'home.hero.lead':
       'The Landscape Archive Foundation publishes <strong>TLA-185</strong> (185 documented elements) under CC BY-NC-ND 4.0: field registry, schemas, and conformance criteria for botanical, climate, sustainability, cultural, and synthetic-nature claims in project records.',
     'home.cta.governance': 'Governance',
@@ -14,7 +14,7 @@ export const SECTION_MESSAGES = {
     'home.cta.seal': 'Archive Seal',
     'home.cta.licence': 'Licence & scope',
     'home.cta.dictionary': 'Field dictionary',
-    'home.cta.adopt': 'Adoption',
+    'home.cta.adopt': 'Adopt',
     'home.pillars.lead':
       'Five domains of public reference work. Shared definitions and open governance mark the boundary between the public specification and commercial implementation. The standards constellation (TLA-185 spine plus draft orbits) is listed under Governance.',
     'gov.intro.title': 'Governance',

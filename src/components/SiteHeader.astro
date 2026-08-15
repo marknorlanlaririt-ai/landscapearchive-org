@@ -1,5 +1,5 @@
 ---
-import { SITE_NAV_LINKS, FOUNDATION_DISPLAY_NAME } from '../data/site.js'
+import { SITE_NAV_LINKS, FOUNDATION_DISPLAY_NAME, siteHeaderNavLinks } from '../data/site.js'
 import TlaLettermark from './TlaLettermark.astro'
 import FoundationSessionChrome from './FoundationSessionChrome.astro'
 import LanguageSwitcher from './LanguageSwitcher.astro'
@@ -11,7 +11,7 @@ const { activePath = '/' } = Astro.props
 
 const normalize = (p: string) => (p !== '/' ? p.replace(/\/+$/, '') : p)
 const current = normalize(activePath)
-const primaryNavLinks = SITE_NAV_LINKS.filter((link) => link.id !== 'contact' && !link.hidden)
+const primaryNavLinks = siteHeaderNavLinks()
 const contactLink = SITE_NAV_LINKS.find((link) => link.id === 'contact')
 ---
 

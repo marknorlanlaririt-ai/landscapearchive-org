@@ -42,9 +42,10 @@ export function formatProcurementRfqChecklistPlainText() {
     '☐ Paste or adapt the published procurement reference language into the RFQ / brief.',
     '☐ Document one mapping gap and route it to draft consultation.',
     '',
-    'PAUSED (not required for soft-launch citation)',
-    `☐ Public validator — paused: ${VALIDATE_URL}`,
-    `☐ Evidence Checker — paused: https://landscapearchive.org${EVIDENCE_CHECKER_PATH}`,
+    'OPTIONAL LOCAL INSPECT',
+    `☐ Public validator: ${VALIDATE_URL}`,
+    `☐ Evidence Checker: https://landscapearchive.org${EVIDENCE_CHECKER_PATH}`,
+    '  Local inspect only — not Archive Seal, Foundation Approved, or government approval.',
     '',
     'WHEN THE BRIEF REQUIRES ARCHIVE-ATTESTED DELIVERABLES',
     '☐ Require a licensed Landscape Archive package from an authorised organisation',
@@ -69,6 +70,7 @@ export function formatProcurementRfqChecklistPlainText() {
     'NEXT LINKS',
     '• Industry & practice: https://landscapearchive.org/industry-practice',
     '• Licence & scope: https://landscapearchive.org/licence',
+    '• Which door: https://landscapearchive.org/adopt#start-here',
     '• Studio Pilot Kit: https://landscapearchive.org/adopt#studio-pilot',
     '• Draft consultation: https://landscapearchive.org/governance#draft-consultation',
     '• Authorised organisations: https://landscapearchive.com.au/authorised',
@@ -81,32 +83,28 @@ export const foundationTopicPages = Object.freeze({
   'industry-practice': {
     slug: 'industry-practice',
     title: 'Industry & practice',
-    lead: `Education path for landscape practices and university studios: open field dictionary → Teaching pack (Studio Pilot + RFQ checklist + paste clauses) → draft consultation. Public draft reference materials for teaching and professional use under Foundation stewardship. Self-serve validators are paused.`,
+    lead: `Studio / practice path: open field dictionary → Studio Pilot Kit (one cited brief) → draft consultation. Institutes use the Institution Join Kit. Public validator and Evidence Checker inspect files locally.`,
     placeholder: false,
     sections: [
       {
         id: 'practice-path',
         heading: 'The practice path (start here)',
         paragraphs: [
+          'Studio / practice door. Institutes start from the <a href="/adopt#institution-join">Institution Join Kit</a>. See <a href="/adopt#start-here">which door</a> if you are unsure.',
           'Follow this sequence once. Each step should yield a durable, citeable artefact — a dictionary URL, a cited procurement sentence, or a documented mapping gap — suitable for methods sections, studio assessment, or procurement files.',
-          'Self-serve validators and the Evidence Checker are paused. Empty or draft JSON Schema modules are acceptable for a pilot: document gaps and do not invent registry field keys. Mapping gaps belong in draft consultation rather than private schema forks.',
+          'The public validator and Evidence Checker inspect files locally. They do not issue Archive Seal, Foundation Approved, or government approval. Empty or draft JSON Schema modules are acceptable for a pilot: document gaps and do not invent registry field keys. Mapping gaps belong in draft consultation rather than private schema forks.',
           'Open TLA-185 grammar remains free to read and cite. Where a project brief requires Landscape Archive–attested deliverables, require a licensed Archive package from an authorised organisation (and an Archive Seal when specified). Foundation Approved is not an Archive licence.'
         ],
         bullets: [
           '1. Open field dictionary — free public grammar (preferred labels and structural definitions)',
           '2. Teaching pack — Studio Pilot Kit + RFQ checklist + syllabus / tender paste clauses (one mandated citation deliverable)',
           '3. Draft consultation — send mapping gaps back into the public process',
-          'Note: interactive validator / Evidence Checker — paused, not available yet',
+          'Note: interactive validator / Evidence Checker — local inspect',
           'When briefs require Archive-attested output: licensed package from an authorised org (landscapearchive.com.au/authorised)'
         ],
         actions: [
+          { label: 'Adopt — which door', href: `${ADOPT_PATH}#start-here` },
           { label: 'Teaching pack (week-1)', href: '#teaching-pack' },
-          { label: 'In plain language', href: '#in-plain-language' },
-          { label: 'Open field dictionary', href: DICTIONARY_URL, external: true },
-          { label: 'Studio Pilot Kit', href: `${ADOPT_PATH}#studio-pilot` },
-          { label: 'Licence & scope', href: '/licence' },
-          { label: 'RFQ checklist', href: '#rfq-checklist' },
-          { label: 'Archive Seal', href: '/seal-verifier' },
           { label: 'Draft consultation', href: `${GOVERNANCE_PATH}#draft-consultation` }
         ]
       },
@@ -114,7 +112,7 @@ export const foundationTopicPages = Object.freeze({
         id: 'teaching-pack',
         heading: 'Teaching pack (week-1 handout)',
         paragraphs: [
-          'Printable starting pack for university studios and practice CPD hours: one mandated citation deliverable. Validators stay paused — citation of the open dictionary and published paste clauses is the honest path.',
+          'Printable starting pack for university studios and practice CPD hours: one mandated citation deliverable. The validator and Evidence Checker inspect files locally — citation of the open dictionary and published paste clauses remains the honest path. Worked loop: messy schedule → TLA-185 remap → Evidence Checker; Workbench LOD 100 marked synthetic (TLA-SYN).',
           'Week-1 flow: (1) pick one paste surface below, (2) put it in a real brief / methods line / tender appendix, (3) bring mapping gaps to draft consultation. Pair with the Studio Pilot Kit and the conference one-pager download when handouts help.'
         ],
         bullets: [
@@ -123,7 +121,8 @@ export const foundationTopicPages = Object.freeze({
           '<strong>RFQ checklist</strong> — printable tick list for briefs and methods appendices',
           '<strong>Syllabus / methods line</strong> — short uni week-1 / rubric citation',
           '<strong>Tender micro-clause</strong> — compact municipal / RFQ appendix insert',
-          '<strong>Conference one-pager</strong> — draft handout (Seal ≠ Approved; validators paused)',
+          '<strong>Schedule honesty</strong> — messy planting schedule remapped onto TLA-185 (empty fields stay empty)',
+          '<strong>LOD 100 + TLA-SYN</strong> — procedural Workbench massing marked synthetic, not surveyed',
           'Success signal: dictionary URL or paste clause appears in a real deliverable — then gaps → draft consultation'
         ],
         actions: [
@@ -133,6 +132,8 @@ export const foundationTopicPages = Object.freeze({
           { label: 'Syllabus / methods line', href: `${ADOPT_PATH}#syllabus-methods` },
           { label: 'Tender micro-clause', href: `${ADOPT_PATH}#tender-appendix` },
           { label: 'Conference one-pager (.txt)', href: '/examples/tla185-conference-one-pager.txt' },
+          { label: 'Schedule remap loop', href: '/examples/before-after-conformance/' },
+          { label: 'LOD 100 + TLA-SYN', href: '/examples/lod100-synthetic-provenance/' },
           { label: 'Open field dictionary', href: DICTIONARY_URL, external: true },
           { label: 'Outreach pack (3–5 studios)', href: `${ADOPT_PATH}#studio-pilot-outreach` }
         ]
@@ -147,16 +148,17 @@ export const foundationTopicPages = Object.freeze({
           '<strong>What the field dictionary is</strong> — A shared vocabulary for planting and landscape records. The dictionary publishes preferred labels and short definitions so schedules, exports, and briefs can align on the same meanings, including where studios previously used ad hoc column names (for example “botanical name”, “Latin”, or “species_id”).',
           '<strong>What a term is</strong> — One published entry in that vocabulary: a human-readable name, a stable id (for example <code>185-004</code>), and a permanent link you can cite in a methods section, studio brief, or RFQ. Citing a term does not require a commercial licence.',
           '<strong>What the schema / pack is</strong> — The structural shape for exchanging data — analogous to a form with named slots. The pack (JSON Schema modules and examples) defines which slots exist and how they nest; project data occupies those slots. Use published keys only; do not invent new registry field keys for a pilot.',
-          '<strong>What Evidence Checker and the validator will do</strong> — When available, they support inspection of disclosed claims. Neither instrument is a certificate, accreditation, or government approval. Both are currently paused.',
+          '<strong>What Evidence Checker and the validator do</strong> — They support local inspection of disclosed claims. Neither instrument is a certificate, accreditation, or government approval.',
           '<strong>Free grammar vs paid Archive fill</strong> — The dictionary and conformance rules remain free to cite under CC BY-NC-ND 4.0. Filled Library depth, Hub, membership seats, Studio+™, Data API, and delivery tooling are commercial products of The Landscape Archive Pty Ltd and are not under Creative Commons.',
-          '<strong>What to do next</strong> — Browse the open field dictionary → complete one Studio Pilot citation deliverable → propose a missing or unclear term if you identify a gap → return here for the full education path.'
+          '<strong>Is this Australia only?</strong> TLA-185 is one international dictionary. Australia is origin and live commercial fill. Other countries bind the same field IDs through jurisdiction packs and crosswalks. See <a href="/governance#one-dictionary">One international dictionary</a>.',
+          '<strong>What to do next</strong> — If you are an institute, use the Institution Join Kit. If you are a studio, browse the open field dictionary → complete one Studio Pilot citation deliverable → propose a missing term. See <a href="/adopt#start-here">which door</a>.'
         ],
         actions: [
           { label: 'Open field dictionary', href: DICTIONARY_URL, external: true },
-          { label: 'Studio Pilot Kit', href: `${ADOPT_PATH}#studio-pilot` },
+          { label: 'One dictionary (not Australia only)', href: `${GOVERNANCE_PATH}#one-dictionary` },
+          { label: 'Adopt the standard', href: `${ADOPT_PATH}#start-here` },
           { label: 'Propose a dictionary term', href: '/propose-term' },
-          { label: 'Licence & scope', href: '/licence' },
-          { label: 'Evidence Checker (paused)', href: '/evidence-checker' }
+          { label: 'Licence & scope', href: '/licence' }
         ]
       },
       {
@@ -177,7 +179,7 @@ export const foundationTopicPages = Object.freeze({
         id: 'rfq-checklist',
         heading: 'Procurement / RFQ checklist',
         paragraphs: [
-          'Printable one-pager for RFQ writers, studio briefs, and methods appendices that cite the open specification. Pair with the published procurement sentence. Self-serve validator and Evidence Checker tools are paused.',
+          'Printable one-pager for RFQ writers, studio briefs, and methods appendices that cite the open specification. Pair with the published procurement sentence. Public validator and Evidence Checker are available for local inspect.',
           'Tick the checks that apply to your deliverable. Empty or draft schema modules remain acceptable when gaps are documented; use published registry field keys only.'
         ],
         facts: [
@@ -195,7 +197,7 @@ export const foundationTopicPages = Object.freeze({
           },
           {
             label: 'Note',
-            value: 'Public validator and Evidence Checker — paused, not available yet'
+            value: 'Public validator and Evidence Checker — local inspect; not a certificate'
           }
         ],
         plainText: formatProcurementRfqChecklistPlainText(),
@@ -204,12 +206,7 @@ export const foundationTopicPages = Object.freeze({
           { label: 'Open field dictionary', href: DICTIONARY_URL, external: true },
           { label: 'Licence & scope', href: '/licence' },
           { label: 'Procurement sentence', href: `${ADOPT_PATH}#procurement-sentence` },
-          { label: 'Studio Pilot Kit', href: `${ADOPT_PATH}#studio-pilot` },
-          {
-            label: 'Archive — owners & delivery (commercial)',
-            href: 'https://landscapearchive.com.au/for-asset-owners',
-            external: true
-          },
+          { label: 'Adopt the standard', href: ADOPT_PATH },
           { label: 'Draft consultation', href: `${GOVERNANCE_PATH}#draft-consultation` }
         ]
       },
@@ -222,13 +219,15 @@ export const foundationTopicPages = Object.freeze({
         bullets: [
           'Practice brief — copy-paste Studio Pilot Kit; one mandated deliverable per cohort',
           'Outreach pack — invite 3–5 named studios / one uni contact',
-          'Schedule honesty — before/after conformance fixtures: messy schedule excerpt vs sample open bundle',
+          'Schedule honesty — messy planting schedule remapped onto TLA-185 (empty fields stay empty)',
+          'LOD 100 + TLA-SYN — procedural massing marked synthetic so it cannot inherit survey authority',
           'Procurement & citation — RFQ checklist + published procurement sentence; gaps → draft consultation'
         ],
         actions: [
           { label: 'Module: Practice brief', href: `${ADOPT_PATH}#studio-pilot` },
           { label: 'Module: Outreach pack', href: `${ADOPT_PATH}#studio-pilot-outreach` },
           { label: 'Module: Schedule honesty', href: '/examples/before-after-conformance/' },
+          { label: 'Module: LOD 100 + TLA-SYN', href: '/examples/lod100-synthetic-provenance/' },
           { label: 'Module: RFQ checklist', href: '#rfq-checklist' },
           { label: 'Module: Procurement sentence', href: `${ADOPT_PATH}#procurement-sentence` },
           { label: 'Citation guidance', href: `${GOVERNANCE_PATH}#citation-guidance` }
@@ -238,11 +237,11 @@ export const foundationTopicPages = Object.freeze({
         id: 'studios-and-education',
         heading: 'Studios, universities, and CPD-minded practice',
         paragraphs: [
-          'Teaching studios and practices can mandate one concrete outcome per cohort: cite the procurement reference language in a methods section or brief, work from a published example bundle, or — when tools reopen — inspect an open artefact in the Evidence Checker (currently paused).',
+          'Teaching studios and practices can mandate one concrete outcome per cohort: cite the procurement reference language in a methods section or brief, work from a published example bundle, or inspect an open artefact in the Evidence Checker (local inspect — not a certificate).',
           'Foundation Approved will denote open-specification conformance when criteria and validators are published; it is not a live self-serve product today. Archive Certified training, when offered, is a separate paid vendor credential.'
         ],
         bullets: [
-          'One mandated deliverable per pilot — a citation or documented mapping-gap outcome (validation/inspection when tools reopen)',
+          'One mandated deliverable per pilot — a citation, documented mapping-gap, or local inspect of a teaching pack',
           'Prefer published examples and the before/after conformance fixtures; use published registry field keys only',
           'Use the Studio Pilot outreach pack to invite 3–5 named studios (and optionally one uni contact)',
           'Awards and founding-alliance programmes remain in draft until rubrics and incorporation gates clear'
@@ -251,6 +250,7 @@ export const foundationTopicPages = Object.freeze({
           { label: 'Studio Pilot Kit brief', href: `${ADOPT_PATH}#studio-pilot` },
           { label: 'Outreach pack (3–5 studios)', href: `${ADOPT_PATH}#studio-pilot-outreach` },
           { label: 'Before/after fixtures', href: '/examples/before-after-conformance/' },
+          { label: 'LOD 100 + TLA-SYN', href: '/examples/lod100-synthetic-provenance/' },
           { label: 'Draft consultation', href: `${GOVERNANCE_PATH}#draft-consultation` }
         ]
       },
@@ -258,7 +258,7 @@ export const foundationTopicPages = Object.freeze({
         id: 'scope-and-limits',
         heading: 'Scope',
         paragraphs: [
-          'This page is Foundation reference material for practice and teaching: field dictionary, schemas, and citation guidance. Self-serve validators remain paused. Commercial products of The Landscape Archive Pty Ltd (Library seats, connectors, Data API) remain optional implementation layers.'
+          'This page is Foundation reference material for practice and teaching: field dictionary, schemas, and citation guidance. Public validator and Evidence Checker inspect files locally. Commercial products of The Landscape Archive Pty Ltd (Library seats, connectors, Data API) remain optional implementation layers.'
         ],
         actions: [
           { label: 'Governance & licence', href: GOVERNANCE_PATH },

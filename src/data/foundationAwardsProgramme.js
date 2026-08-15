@@ -186,11 +186,11 @@ export const AWARDS_PROGRAMME_SLIDES = [
     footerUrl: 'landscapearchive.org/awards',
     body: [
       'The programme recognises work worldwide that strengthens landscape architecture — from scholarship and pedagogy to delivered projects — through inspectable records and open metadata stewardship across the built precinct.',
-      'Four streams organise the rubrics: Built Environment, Knowledge & Stewardship, Cultural & Ecological, and Practice & Advocacy. Recognition is programme recognition only — not government accreditation, professional registration, or vendor certification.'
+      'Four streams organise the rubrics: Built Environment, Knowledge & Stewardship, Cultural & Ecological, and Practice & Advocacy. Recognition is programme recognition within a published scope.'
     ],
     webBody: [
       'The programme covers work across the documentary lifecycle of landscape practice — from site analysis through construction and maintenance — including reference data, scholarship, tooling, and institutional programmes.',
-      'Four streams organise the rubrics: Built Environment; Knowledge & Stewardship; Cultural & Ecological; and Practice & Advocacy. Recognition documents independently reviewed exemplars within a published scope — not accreditation or vendor certification.'
+      'Four streams organise the rubrics: Built Environment; Knowledge & Stewardship; Cultural & Ecological; and Practice & Advocacy. Recognition documents independently reviewed exemplars within a published scope.'
     ]
   },
   {
@@ -592,7 +592,7 @@ export function buildFoundationAwardsTopicPage({
         paragraphs: [
           'Entries are not currently being accepted. Under interim Foundation stewardship, panel composition may include landscape architecture and urban design practice, academic research, public-sector delivery, Indigenous advisory representation, and interchange specialists — with conflict-of-interest rules and stream rubrics published before any cycle.',
           'Assessment aims to be blind to entrant commercial affiliation where practical. Criteria, anonymised scoring rationales, and aggregate results are intended to be public so recognition can be inspected and cited.',
-          'Recognition is documented programme recognition only — not government accreditation, professional registration, or vendor certification.',
+          'Recognition is documented programme recognition within a published scope.',
           'Feedback on these rubrics is welcome from practitioners, academics, and industry bodies. If you have experience with awards governance, interoperability standards, or landscape documentation, send input via the contact form.'
         ],
         actions: [
