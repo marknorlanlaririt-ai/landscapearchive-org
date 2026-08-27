@@ -44,6 +44,213 @@ export const FIELD_NOTES_NEXT_STEPS = Object.freeze({
 })
 export const FIELD_NOTES = Object.freeze([
   {
+    slug: 'save-me-and-save-yourself-and-your-company',
+    status: 'published',
+    title: 'Save me and save yourself and your company',
+    dek: 'The work of building an honest institution is not a side project to the institution. It is the institution. Reality does not negotiate with planning decks, and the current collapse of trust in professional life is what happens when depth is traded for posture.',
+    author: 'Mark Norlan Laririt',
+    date: '2026-08-27',
+    readingTime: '10 min',
+    topics: ['Leadership', 'Institutions', 'Professional practice', 'Governance', 'Founders'],
+    legalNote:
+      'This Field Note is Foundation commentary and opinion. It is not legal, professional, or investment advice.',
+    sections: [
+      {
+        heading: 'The sentence nobody wants on the letterhead',
+        paragraphs: [
+          'There is a kind of founder speech that sounds brave until you have to live inside it: <em>we are building something larger than ourselves.</em> Often that is true. Often it is also a way of postponing the harder sentence: <em>we are building something that must survive our moods.</em>',
+          '<strong>Save me and save yourself and your company</strong> is not a marketing line. It is a discipline. It says that the institution you are making, whether a practice, a foundation, a studio, a standard, or a library, will not rescue you from weak planning, thin leadership, or the slow corrosion of ego. It will expose them. Reality is patient. It keeps receipts.',
+          'If you want the institution to endure, you have to want reality more than you want the story about the institution.'
+        ]
+      },
+      {
+        heading: 'As needed as the institution itself',
+        paragraphs: [
+          'We treat governance, records, review gates, and infrastructure as if they were the boring annex to the real work: the render, the award submission, the launch, the partnership announcement.',
+          'That ordering is backwards.',
+          'The original institution, the one worth founding, is not the visible product. It is the <em>capacity to tell the truth repeatedly</em> under pressure: what was measured, what was guessed, what was approved, what was reverted, who signed, what still waits for a human.',
+          'A planting vault that reverts when the canopy thins is not a technical detail. It is institutional character made executable. A canvas that does not pretend library complete is not caution for its own sake. It is the difference between a company that can be corrected and a company that must defend its last press release forever.',
+          'You do not bolt honesty on after scale. <strong>Honesty is the scale limit you chose on purpose</strong> so the thing can grow without becoming a performance of growth.',
+          'This work is needed as much as the institution in itself, because without it there is no institution, only a sequence of impressive moments that cannot be handed to the next person without embarrassment.'
+        ],
+        actions: [
+          {
+            label: 'Guidelines for honest project records',
+            href: '/articles/guidelines-for-honest-records'
+          },
+          {
+            label: 'Autopilot: Death by a thousand automated cuts',
+            href: '/articles/autopilot-death-by-a-thousand-automated-cuts'
+          }
+        ]
+      },
+      {
+        heading: 'Reality shows the truth',
+        paragraphs: [
+          'Planning can be sincere and still be wrong. Ego can be quiet and still be lethal. The difference is what happens when the site, the mesh, the schedule, the staff, the regulator, or simply time answers back.',
+          'Reality does not care about how many all hands celebrated the roadmap; whether the founder felt aligned; whether the deck used the word <em>mission</em> fourteen times; or whether the office won a prize for an image that was never contractually true.',
+          'Reality cares about <strong>consequence</strong>. Did the claim hold? Did the record match the handover? Did the next team inherit clarity or folklore?',
+          'We are living through a disastrous harvest of methods that treated planning as prophecy and leadership as personal branding. Not because planning is bad. Because planning without <em>falsifiability</em> becomes theology. And theology in a professional firm is expensive: it buys confidence today and sells liability tomorrow.',
+          'The truth does not arrive as a scandal first. It arrives as friction: the rename that never happened, the species that will not compile, the partner who stops asking questions because questions are read as disloyalty, the junior who learns to decorate rather than document.',
+          'Reality shows the truth gently, then all at once.'
+        ]
+      },
+      {
+        heading: 'Poor planning dressed as vision',
+        paragraphs: [
+          'The most expensive plans are the ones that cannot survive contact with the next Tuesday.',
+          'Poor planning rarely announces itself as poor. It arrives as scope without custody (“someone will own that later”); speed without revert paths (“we will fix it in post”); automation without veto (“the model decided”); and growth without depth (“we will hire seniors when we win the next job”).',
+          'Each is a small egoistic bargain: protect the mood of the room, postpone the argument that would slow the screenshot.',
+          'Egoistic thinking, in institutions, is not only vanity. It is the habit of treating the organisation as an extension of one person’s nervous system. Decisions become identity. Correction becomes insult. Records become autobiography.',
+          'That is how companies that look strong become brittle. They have <strong>capacity for presentation</strong>, not capacity for strength.'
+        ]
+      },
+      {
+        heading: 'Leadership: depth, not altitude',
+        paragraphs: [
+          'Leadership is often confused with altitude: the person on the slide, the person who speaks last, the person whose calendar is the bottleneck.',
+          'Depth is different. Depth is the ability to hold contradictory facts without collapsing into either denial or theatre: we are early, and we must not lie about completeness; we are ambitious, and we must keep revert rights; we are tired, and we must not outsource signature.',
+          'Founders in the past, the ones whose institutions outlived them, were not always louder or more charismatic than their contemporaries. Many were simply <strong>more willing to be corrected by their own system</strong>. They built chairs that could be occupied by someone else. They wrote things down. They separated experiment from promise.',
+          'Sole founders carry a particular risk and a particular duty. The risk is obvious: the firm becomes a mirror. The duty is less discussed: a sole founder must build a second voice into the institution, a record, a gate, a board habit, a continue note, a colleague who can say no without ending the friendship. Not because the founder is weak. Because the work is larger than one nervous system.',
+          'Strength, in that position, is not refusing help. It is designing help that does not flatter you.'
+        ],
+        actions: [
+          {
+            label: 'Who owns the words?',
+            href: '/articles/who-owns-the-words'
+          }
+        ]
+      },
+      {
+        heading: 'Save me',
+        paragraphs: [
+          'When I say <em>save me</em>, I mean save the work from the shortcuts that feel private but are never private.',
+          'Save the junior from learning that truth is what survives the partner’s mood. Save the client from inheriting a beautiful lie with a planting schedule attached. Save the species record from becoming a graveyard of abandoned claims. Save the founder from the loneliness of being the only checkpoint.',
+          'And save the company, not from competition, but from <strong>self deception</strong>, which is the one competitor that always wins if you invite it in.',
+          'This is not pessimism. It is the precondition for anything worth calling an institution.'
+        ]
+      },
+      {
+        heading: 'Save yourself',
+        paragraphs: [
+          'You will not be rescued by intensity alone. You will not be rescued by being the person who always has the answer in the room.',
+          'You will be rescued, if rescue is the right word, by habits that survive your worst week: write the record before the praise; keep the revert button; approve in public, experiment in private; let reality score the mesh before marketing scores the firm; treat leadership as custody, not as aura.',
+          'Save yourself from the story that you are the institution. You are its temporary steward. The depth you build now is the only thing that will speak when you are tired, sick, absent, or simply wrong.'
+        ]
+      },
+      {
+        heading: 'Save your company',
+        paragraphs: [
+          'A company is not saved by looking inevitable. It is saved by being <strong>correctable</strong>.',
+          'Correctable companies can hire. They can partner. They can lose a pitch without losing their memory. They can hand a project to another team without a séance.',
+          'Uncorrectable companies can still grow. They grow like a bonfire grows: bright, hot, expensive to stand near, and hard to continue once the fuel of unreality is spent.',
+          'If you want your company to last, build the parts that hurt your pride a little: the gate that says <em>not yet</em>; the log that says <em>we reverted</em>; the note that says <em>engine fix needed</em> instead of <em>ship it and hope</em>; the public honesty line that costs you a headline but buys you a decade.',
+          'That is not anti ambition. It is the only ambition that compounds.'
+        ]
+      },
+      {
+        heading: 'The takeaway',
+        paragraphs: [
+          'The institution you want is not the opposite of discipline. It is discipline made shareable.',
+          '<strong>Save me</strong> from folklore, from unowned claims, from automation without conscience. <strong>Save yourself</strong> from ego dressed as vision, from planning without revert, from leadership without depth. <strong>Save your company</strong> by making truth cheaper than denial inside your own walls.',
+          'Reality will show the truth anyway. The only choice is whether you build an institution that can bear it.'
+        ],
+        actions: [
+          {
+            label: 'Four things: land, art, technology, data',
+            href: '/articles/four-things-land-art-technology-data'
+          },
+          {
+            label: 'Meaning between data and computation',
+            href: '/articles/meaning-between-data-and-computation'
+          }
+        ]
+      }
+    ]
+  },
+  {
+    slug: 'autopilot-death-by-a-thousand-automated-cuts',
+    status: 'published',
+    title: 'Autopilot: Death by a thousand automated cuts',
+    dek: 'Small automated loops are not replacing landscape architects. They are removing the thousand invisible cuts that kept judgment buried under busywork, and that shift is starting to define the next era of practice.',
+    author: 'Mark Norlan Laririt',
+    date: '2026-08-26',
+    readingTime: '8 min',
+    topics: ['Professional practice', 'Automation', 'Open infrastructure', 'Landscape technology'],
+    sections: [
+      {
+        heading: 'The cut nobody schedules',
+        paragraphs: [
+          'Landscape architecture has always been sold as a visual discipline. The work that actually consumes a practice is quieter: renaming layers, re-exporting meshes, chasing the same species spelling through Revit, Excel, a nursery PDF, and a render folder. None of it appears on the fee proposal. All of it erodes the hours you meant to spend on judgment.',
+          'I have started calling this <em>death by a thousand cuts</em>: not dramatic failure, but slow bleeding. A junior hour here, a partner’s Sunday there, a “we’ll fix the planting schedule later” that becomes contractual risk at handover.',
+          'Automation, used honestly, is not the replacement for that judgment. It is the tourniquet.'
+        ],
+        actions: [
+          {
+            label: 'What automation replaces in landscape practice',
+            href: '/articles/what-automation-replaces-and-cannot-sign-for'
+          }
+        ]
+      },
+      {
+        heading: 'What a loop actually does',
+        paragraphs: [
+          'In our planting factory work, a single autopilot tick is deliberately boring: craft brief, materials look-dev, one quality pass, species record write-back, optional Studio+ staging behind a human approve step. No flourish. No claim that the library is complete.',
+          'That is the point. The loop does not <em>decide</em> that <em>Myoporum parvifolium</em> is a mat instead of a miniature tree. It enforces what we already wrote into the record when we knew better. It compiles again. It keeps the mesh. It reverts when the score says revert. It files a continue note when the engine needs a human who can weld habit, not when someone needs to be asked to “keep going.”',
+          'This is not artificial general intelligence posing as a landscape architect. It is infrastructure for <em>repeatable honesty</em>, the same way a good office standardises north points and title blocks so energy goes to the site, not the template.'
+        ]
+      },
+      {
+        heading: 'Why this reveals the next era',
+        paragraphs: [
+          'The previous era digitalised deliverables: PDFs, BIM, renders. The next era digitalises <em>accountability paths</em>: how a claim about a plant travels from survey or model intake, through a private working record, through review, toward something a client or authority can trust.',
+          '<strong>From assets to records.</strong> A GLB is not the product. The species record is: taxonomy, craft guardrails, materials, conduit placements, factory passes, vault keeps, publish state. The mesh is one layer in an envelope that knows where it came from.',
+          '<strong>From hero sessions to loops.</strong> Progress stops depending on someone opening the right chat or remembering to run the next script. The factory ticks. The record feeds compile. Conduit merges validated placement data. Studio+ updates after you approve. The practice moves while people sleep, without pretending anyone signed off in their sleep.',
+          '<strong>From generic AI to bounded automation.</strong> The dangerous fantasy is a model that “learns landscape” from the whole internet and ships trees. The workable future is narrower: rank photos, suggest presets, tighten fit against <em>your</em> golden stills, always under veto, always reviewable, never auto-promoted to the public library.',
+          'That boundary is not anti-technology. It is how a regulated discipline survives automation without selling its liability to a vendor or a chat window.'
+        ],
+        actions: [
+          {
+            label: 'Guidelines for honest project records',
+            href: '/articles/guidelines-for-honest-records'
+          },
+          {
+            label: 'Meaning between data and computation',
+            href: '/articles/meaning-between-data-and-computation'
+          }
+        ]
+      },
+      {
+        heading: 'What this means for practice, not just our lab',
+        paragraphs: [
+          'For a typical landscape office, the opportunity is not “replace the designer.” It is <em>reclaim the calendar</em>:',
+          'Conduit-style intake turns planting schedules into canonical records instead of one-off spreadsheets. Factory loops raise working meshes against cited priors, not against Pinterest. Human review gates (Studio+, library promote) keep public claims separate from experiment. Open field dictionaries and honest schemas mean automation behaves the same in your Revit model as in your archive, not trapped in one piece of software.',
+          'The offices that benefit will not be the ones that automate the most. They will be the ones that automate the <em>right thousand cuts</em> and keep sign-off, ecology, culture, and contract where they belong: with people who can be asked why.'
+        ]
+      },
+      {
+        heading: 'A trained mesher, eventually, as apprentice not author',
+        paragraphs: [
+          'I am often asked whether this ends in a trained mesher. Potentially, yes, but only as an apprentice inside the loop above: learning from vault keeps and golden stills you already judged, suggesting look-dev and preset choices, never committing a mesh to the library without the same gates we use today.',
+          'That is a different promise from “AI landscape architect.” It is closer to a sharp graduate who never sleeps and never overwrites the record without traceability.',
+          'We are not there yet. We are building the rails so that when learning models arrive, they have somewhere honest to attach.'
+        ]
+      },
+      {
+        heading: 'The takeaway',
+        paragraphs: [
+          'Autopilot, in the honest sense, is death by a thousand automated cuts applied to busywork, not to responsibility.',
+          'The next era of landscape architecture will not be won by whoever generates the prettiest canopy fastest. It will be won by whoever can show <em>how a planting claim was formed, tested, reviewed, and handed over</em>, with open infrastructure underneath and a human still willing to sign.',
+          'Automate the cuts. Keep the signature.'
+        ],
+        actions: [
+          { label: 'Consequential data, time, and infrastructure', href: '/articles/consequential-data-time-and-infrastructure' },
+          { label: 'Who owns the words?', href: '/articles/who-owns-the-words' }
+        ]
+      }
+    ]
+  },
+  {
     slug: 'from-analogue-to-digital-centre-twice-removed',
     status: 'published',
     title: 'From analogue to digital: collaboration, validation, and the centre twice removed',

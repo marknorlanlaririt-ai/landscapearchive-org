@@ -5,6 +5,20 @@
 
 const NOTES = [
   {
+    slug: 'save-me-and-save-yourself-and-your-company',
+    en: {
+      title: 'Save me and save yourself and your company',
+      dek: 'The work of building an honest institution is not a side project to the institution. It is the institution. Reality does not negotiate with planning decks, and the current collapse of trust in professional life is what happens when depth is traded for posture.'
+    }
+  },
+  {
+    slug: 'autopilot-death-by-a-thousand-automated-cuts',
+    en: {
+      title: 'Autopilot: Death by a thousand automated cuts',
+      dek: 'Small automated loops are not replacing landscape architects. They are removing the thousand invisible cuts that kept judgment buried under busywork, and that shift is starting to define the next era of practice.'
+    }
+  },
+  {
     slug: 'from-analogue-to-digital-centre-twice-removed',
     en: {
       title: 'From analogue to digital: collaboration, validation, and the centre twice removed',

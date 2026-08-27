@@ -23,6 +23,13 @@ import {
  */
 const FOUNDATION_RECENT_PUBLIC_UPDATES_SOURCE = [
   {
+    date: '2026-08-27',
+    title: 'Save me and save yourself and your company',
+    summary:
+      'Field Note: honest institutions are not a side project to the visible product. On leadership, sole founders, reality, poor planning, ego, and building companies that can be corrected.',
+    href: '/articles/save-me-and-save-yourself-and-your-company'
+  },
+  {
     date: '2026-08-04',
     title: 'From analogue to digital: collaboration, validation, and the centre twice removed',
     summary:
