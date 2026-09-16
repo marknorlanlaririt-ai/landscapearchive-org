@@ -5,6 +5,7 @@ import {
   PLANNED_FIELD_NOTES,
   formatArticleDate
 } from '../data/articles.js'
+import { previewFieldNoteWords } from '../data/fieldNoteAccess.js'
 ---
 
 <BaseLayout
@@ -19,7 +20,8 @@ import {
       <p class="fieldnotes__lead" data-i18n="articles.lead">
         Writing from the Foundation — on shared vocabulary, definitional debate,
         and what open metadata means for education, economics, and honest disclosure.
-        Essays are published under CC BY-NC-ND 4.0. Self-serve validators are paused.
+        Essays are published under CC BY-NC-ND 4.0.
+        Members can read the full notes. Guests see a short preview.
       </p>
     </div>
 
@@ -34,7 +36,8 @@ import {
               <h2 class="note-card__title">
                 <a href={`/articles/${article.slug}`} data-i18n={`fn.${article.slug}.title`}>{article.title}</a>
               </h2>
-              <p class="note-card__dek" data-i18n={`fn.${article.slug}.dek`}>{article.dek}</p>
+              <p class="note-card__dek">{previewFieldNoteWords(article.dek, 18).preview}</p>
+              <p class="note-card__members">Members only</p>
               <p class="note-card__byline">
                 {formatArticleDate(article.date)}
                 {article.readingTime && <span> · {article.readingTime}</span>}
@@ -56,7 +59,8 @@ import {
                   {article.topics?.map((topic) => <span class="note-card__topic">{topic}</span>)}
                 </div>
                 <h3 class="planned-item__title">{article.title}</h3>
-                <p class="planned-item__dek">{article.dek}</p>
+                <p class="planned-item__dek">{previewFieldNoteWords(article.dek, 18).preview}</p>
+                <p class="note-card__members">Members only</p>
               </li>
             ))}
           </ul>
@@ -128,9 +132,17 @@ import {
   }
 
   .note-card__dek {
-    margin: 0 0 0.8rem;
+    margin: 0 0 0.45rem;
     color: var(--ink-soft);
     max-width: var(--measure);
+  }
+
+  .note-card__members {
+    margin: 0 0 0.8rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent-strong);
   }
 
   .note-card__byline {

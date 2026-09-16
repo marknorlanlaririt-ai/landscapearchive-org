@@ -48,7 +48,7 @@ const {
   description = SITE_DESCRIPTION,
   path = Astro.url.pathname,
   ogImage = '/og-foundation.png',
-  ogImageAlt = 'The Landscape Archive Foundation — open TLA-185 landscape metadata standard',
+  ogImageAlt = 'The Landscape Archive Foundation — landscape architecture archive and plant library',
   ogType = 'website',
   showDraftBanner = true,
   noindex = false,
@@ -110,7 +110,7 @@ const structuredData = [orgJsonLd, websiteJsonLd, webPageJsonLd].filter(Boolean)
 ---
 
 <!doctype html>
-<html lang="en-AU">
+<html lang="en-AU" data-archive-logged-in="false">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />

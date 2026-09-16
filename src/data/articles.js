@@ -17,6 +17,10 @@ const DICTIONARY_URL = `${SCHEMA_PORTAL_URL}/dictionary`
 /** Apex Archive page for studios (landscapearchive.com.au). */
 export const APEX_FOR_STUDIOS_URL = 'https://landscapearchive.com.au/for-studios'
 
+/** Self-serve Professional Membership checkout (landscapearchive.com.au). */
+export const APEX_PROFESSIONAL_MEMBERSHIP_URL =
+  'https://landscapearchive.com.au/pricing/plans?plan=professional-membership'
+
 /**
  * Shared closing section appended to every published Field Note.
  * Prefer this single pattern over per-article duplicates.
@@ -26,10 +30,16 @@ export const FIELD_NOTES_NEXT_STEPS = Object.freeze({
   id: 'next-steps',
   heading: 'Next Steps',
   paragraphs: [
-    'Open Foundation materials for one studio deliverable are on the adoption guide. A short Archive page for practices is also available.'
+    'Open Foundation materials for one studio deliverable are on the adoption guide. Citing the grammar stays free under CC BY-NC-ND.',
+    'Commercial documentation rights and AU Library depth are on Professional Membership at landscapearchive.com.au — not a fee to unlock the TLA-185 PDF.'
   ],
   actions: [
     { label: 'Studio Pilot Kit', href: '/adopt#studio-pilot' },
+    {
+      label: 'Professional Membership',
+      href: APEX_PROFESSIONAL_MEMBERSHIP_URL,
+      external: true
+    },
     {
       label: 'Archive — for studios',
       href: APEX_FOR_STUDIOS_URL,
@@ -43,6 +53,169 @@ export const FIELD_NOTES_NEXT_STEPS = Object.freeze({
   ]
 })
 export const FIELD_NOTES = Object.freeze([
+  {
+    slug: 'dark-a-world-tour',
+    status: 'published',
+    title: 'Dark: A world tour.',
+    dek: 'Dark is an honest word and a dishonest one. Honest, because it names the hours when you cannot see the path and still have to walk. Dishonest, because institutions borrow it as weather: a season they claim to shepherd you through, while they take inventory of your labour.',
+    author: 'Mark Norlan Laririt',
+    date: '2026-09-03',
+    readingTime: '4 min',
+    topics: ['Culture', 'Institutions', 'Professional practice'],
+    legalNote:
+      'This Field Note is Foundation commentary and opinion. It is not legal, professional, or investment advice.',
+    sections: [
+      {
+        heading: 'An honest word, and a dishonest one',
+        paragraphs: [
+          'Dark is an honest word and a dishonest one. Honest, because it names the hours when you cannot see the path and still have to walk. Dishonest, because institutions borrow it as weather: a season they claim to shepherd you through, while they take inventory of your labour, your name, your grief. In a hard year they do not only offer shelter. They absorb. They file you under care until the file is the only place you are allowed to exist.'
+        ]
+      },
+      {
+        heading: 'The shift happens in the body first',
+        paragraphs: [
+          'A paradigm shift is not a slogan on a wall. It happens in the body first: the old map goes blank, the new one is too sharp. You feel it as vertigo, and then, worse, as recognition. The new picture is devastatingly accurate. You cannot unsee who was fed, who was archived, who was thanked in public and emptied in private. Psychology calls it rupture. Records would call it a correction. Both are true at once.'
+        ]
+      },
+      {
+        heading: 'The same grammar twice',
+        paragraphs: [
+          'Institutional abuse does not require a different species of cruelty when the victim is a child and when the victim is a young company. The grammar is the same. You are small. You are told the room is for your own good. You are asked to be grateful for the corridor, the grant, the logo on the door. You are not heard when you say the corridor has no exit. Living it twice is not metaphor. It is the same silence, older clothes. The child was not believed. The company is “not a good fit.” The minutes are clean. The people are not.'
+        ],
+        actions: [
+          {
+            label: 'Save me and save yourself and your company',
+            href: '/articles/save-me-and-save-yourself-and-your-company'
+          }
+        ]
+      },
+      {
+        heading: 'A world tour',
+        paragraphs: [
+          'So the word returns. Dark. A world tour: every city has a building that lights itself at night and calls the street unsafe. Every profession has a body that speaks for the field while the field is outside, unpaid, still carrying the work. The irony is not that darkness exists. The irony is who gets to name it, and who is made to wear it.'
+        ]
+      },
+      {
+        heading: 'Who is walking in the dark?',
+        paragraphs: [
+          'It begs the question, quietly, without a podium: who is truly walking in the dark? The one without a letterhead, still making the record? Or the one with the keys, convinced the lights they switched on are the sun?'
+        ],
+        actions: [
+          {
+            label: 'Tailored swiftly: End-game Vault Version',
+            href: '/articles/tailored-swiftly-end-game-vault-version'
+          },
+          {
+            label: 'Guidelines for honest project records',
+            href: '/articles/guidelines-for-honest-records'
+          }
+        ]
+      }
+    ]
+  },
+  {
+    slug: 'tailored-swiftly-end-game-vault-version',
+    status: 'published',
+    title: 'Tailored swiftly: End-game Vault Version',
+    dek: 'Re-recording a catalogue is not nostalgia. It is custody with teeth: craft over capture, fans over folklore, and a vault that remembers who wrote the song when the masters were held elsewhere. Landscape Archive’s planting vault is learning the same lesson under quieter lights.',
+    author: 'Mark Norlan Laririt',
+    date: '2026-09-01',
+    readingTime: '9 min',
+    topics: ['Culture', 'Institutions', 'Professional practice', 'Vault', 'Soft-launch'],
+    legalNote:
+      'This Field Note is Foundation commentary and opinion. It is not legal, professional, or investment advice. Celebrity references are metaphor and cultural analogy, not affiliation or endorsement. The author is not affiliated with Taylor Swift or her team. The author is a massive fan of hers. Nothing in this Field Note is an attempt to derogate her or any celebrity.',
+    sections: [
+      {
+        heading: 'Tailored, not merely titled',
+        paragraphs: [
+          'There is a cheap way to borrow a famous name for a serious project: sprinkle the syllables, smile at the pun, hope the algorithm does the rest. That is not what this note is for.',
+          '<em>Tailored swiftly</em> is not a costume. It is a sentence about fit under pressure. A catalogue that had to be remade because custody failed. A body of work that won not by being louder than the broker, but by outlasting him, song by song, crowd by crowd, receipt by receipt. Taylor Swift’s vault era, the re-recordings and the long reclaim of what had been sold out from under the writer, is not a pop digression from institutional work. It is one of the clearest public tutorials of the decade on what happens when <strong>craft, fan service, and hard labour</strong> meet a change in the weather of power.',
+          'If Landscape Archive ever becomes more than a sequence of impressive moments, it will be because something similar was true here: not because we won a press cycle, but because the record could be corrected, re-kept, and sung again without asking permission from whoever thought they owned the masters.'
+        ]
+      },
+      {
+        heading: 'The broker problem, without the tabloid',
+        paragraphs: [
+          'Every profession has its broker moment: the middle layer that treats custody as inventory. Not always a named villain. Sometimes a vendor. Sometimes a partner. Sometimes a founder who mistook intensity for ownership. Sometimes a culture that treated the catalogue as stock and the maker as interchangeable packaging. Pop culture already has its Scooter-shaped shorthand for that shape of capture; the point here is the archetype, not the gossip.',
+          'The story people like to tell is revenge. The story that actually compounds is thinner and harder: <strong>dedication to craft that does not pause while the contract is unfair</strong>; <strong>service of the audience that does not wait for the board to feel generous</strong>; <strong>work so continuous that the power map changes around it</strong>.',
+          'Swift’s end game was not a single speech. It was a vault strategy: remake what could be remade, keep faith with the people who had already paid attention, refuse to let the old holding pattern define the next decade. Potentiality and reality at once: a career that looked like metaphor until it finished being one.',
+          'Landscape practice knows a quieter version of the same bruise. Specs rewritten after handover. Species claims that travelled without lineage. Beautiful lies with planting schedules attached. Masters held in formats you cannot export. The broker was never always a person. Often it was a workflow that sold the work’s memory while the author was still on site.'
+        ],
+        actions: [
+          {
+            label: 'Save me and save yourself and your company',
+            href: '/articles/save-me-and-save-yourself-and-your-company'
+          },
+          {
+            label: 'Guidelines for honest project records',
+            href: '/articles/guidelines-for-honest-records'
+          }
+        ]
+      },
+      {
+        heading: 'Vault Version, two meanings',
+        paragraphs: [
+          'Taylor’s vault is cultural memory under artist custody. Ours is a planting vault that reverts when the canopy thins, keeps when the score says keep, and refuses to promote a mesh because the picture looked finished on a Tuesday.',
+          'The wordplay is intentional and slightly rude to both industries. <em>Vault Version</em> is not merch. It is the claim that <strong>the authoritative cut is the one that can still be owned by the people who made it true</strong>. For her: the re-recording as chain of title with melody. For us: the species record as chain of custody with taxonomy, craft guardrails, and a human still willing to sign.',
+          'If that parallel feels grandiose, good. Soft-launch culture exists to keep grandeur expensive. We are not claiming stadium economics. We are claiming the same <em>shape</em> of victory: depth over capture, continuity over folklore, fans (clients, juniors, the next steward) over the mood of the room that sold the masters.'
+        ]
+      },
+      {
+        heading: 'Fans are not a marketing segment',
+        paragraphs: [
+          'Swift’s power shifted when the audience stopped being a demographic and became a constituency. That is not a lesson about celebrity. It is a lesson about <strong>who the institution serves when the contract gets ugly</strong>.',
+          'A foundation that serves only its founder’s nervous system will remaster nothing. A practice that serves only the render will inherit folklore at handover. An archive that serves only the announcement will defend its last press release forever.',
+          'Service of fans, in our register, means: keep the junior from learning that truth is what survives the partner’s mood; keep the client from inheriting a beautiful lie; keep the species record from becoming a graveyard of abandoned claims. The crowd, in landscape terms, is everyone who has to live with the claim after you leave the chat.',
+          'Hard work is the unglamorous middle of that sentence. Re-recording a catalogue is labour. Building a vault that can be corrected is labour. Neither looks like altitude on a slide.'
+        ],
+        actions: [
+          {
+            label: 'Autopilot: Death by a thousand automated cuts',
+            href: '/articles/autopilot-death-by-a-thousand-automated-cuts'
+          }
+        ]
+      },
+      {
+        heading: 'Change of power in changing times',
+        paragraphs: [
+          'Power does not relocate because someone asked politely. It relocates when the old arrangement can no longer outpace the new custody path.',
+          'Swift’s era changed when ownership and attention realigned. Landscape’s era is changing when accountability paths matter more than asset folders: how a planting claim was formed, tested, reviewed, and handed over. Automation can be a tourniquet for the thousand cuts, or it can be a new broker with a friendlier UI. The difference is whether the vault still answers to craft.',
+          'We are living through a harvest of methods that treated planning as prophecy and leadership as personal branding. Reality keeps receipts. It always did. The only novelty is how many people can now see the receipts in public.'
+        ],
+        actions: [
+          {
+            label: 'What automation replaces in landscape practice',
+            href: '/articles/what-automation-replaces-and-cannot-sign-for'
+          }
+        ]
+      },
+      {
+        heading: 'Cameo, conditional',
+        paragraphs: [
+          'If the author of this note (Mark, Landscape Archive, the temporary steward of a planting vault that is still learning how to tell the truth repeatedly) ever <em>survives</em> this, the joke writes itself: somewhere in the next era there is a handshake that would have sounded absurd in the early soft-launch rooms.',
+          'Survive means the institution outlasts the moods. Survive means the vault can be handed to the next person without a séance. Survive means we did not sell the masters of our own memory for a smoother quarter.',
+          'In that conditional future, meeting Taylor Swift is not the product. It is the cameo you only earn if the work became real enough that the metaphor stopped being decorative. Until then, the polite version of ambition is quieter: tailor the record swiftly enough that custody does not have to be begged back from someone who never walked the site.'
+        ]
+      },
+      {
+        heading: 'The takeaway',
+        paragraphs: [
+          '<em>Tailored swiftly</em> is a pun with a spine. End-game Vault Version is the same sentence twice: reclaim the catalogue by craft, serve the people who actually listen, work until the power map updates, and keep a vault that remembers who made the honest cut.',
+          'Reality will show the truth anyway. The only choice is whether you build an institution (or a career, or a planting library) that can bear a re-recording without asking the old broker for permission.'
+        ],
+        actions: [
+          {
+            label: 'From analogue to digital: the centre twice removed',
+            href: '/articles/from-analogue-to-digital-centre-twice-removed'
+          },
+          {
+            label: 'Meaning between data and computation',
+            href: '/articles/meaning-between-data-and-computation'
+          }
+        ]
+      }
+    ]
+  },
   {
     slug: 'save-me-and-save-yourself-and-your-company',
     status: 'published',
@@ -827,7 +1000,7 @@ export const FIELD_NOTES = Object.freeze([
         actions: [
           { label: 'Adopt the open standard', href: '/adopt' },
           { label: 'Founding alliance (draft consultation)', href: `${GOVERNANCE_PATH}#founding-alliance` },
-          { label: 'Support status', href: '/support' }
+          { label: 'Support the standard', href: '/support' }
         ]
       }
     ]
@@ -983,7 +1156,7 @@ export const FIELD_NOTES = Object.freeze([
           'Stewardship is not free. Hosting, governance preparation, dictionary maintenance, and crosswalk work require sustained support — which is why the Foundation publishes transparent interim arrangements and invites institutional participation while a suitable independent entity is established. The alternative cost is higher: a profession that cannot compare projects across time, place, or platform because it never owned its words in the first place.',
           'Open infrastructure also shifts competitive advantage toward implementation quality rather than definitional capture. Vendors that validate conformance, publish crosswalks, and train practitioners on careful disclosure can differentiate on service — while the profession retains a stable reference it can cite in contracts, journals, and policy submissions worldwide. The future this programme is written for keeps commercial tools competitive while treating the grammar of landscape metadata as shared professional infrastructure.'
         ],
-        actions: [{ label: 'Support status', href: '/support' }]
+        actions: [{ label: 'Support the standard', href: '/support' }]
       }
     ]
   },
