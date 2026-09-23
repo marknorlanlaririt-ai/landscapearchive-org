@@ -4,7 +4,6 @@ import DocsSection from '../components/DocsSection.astro'
 import RecentUpdatesStrip from '../components/RecentUpdatesStrip.astro'
 import SectionShareLinks from '../components/SectionShareLinks.astro'
 import TlaLettermark from '../components/TlaLettermark.astro'
-import DirectorEasterEgg from '../components/DirectorEasterEgg.astro'
 import CommercialLicenceReminder from '../components/CommercialLicenceReminder.astro'
 import { buildFoundationHomeSections } from '../data/homeContent.js'
 import { FOUNDATION_CHARTER_PILLARS, FOUNDATION_PILLARS_LABEL } from '../data/charterPillars.js'
@@ -17,7 +16,14 @@ import {
   FOUNDATION_LICENCE_LABEL,
   FEDERATION_SCHEMA_PORTAL_URL
 } from '../data/foundationWing.js'
-import { SITE_DESCRIPTION, SITE_TAGLINE } from '../data/site.js'
+import {
+  TLAVIS_DISPLAY_ID,
+  TLAVIS_LICENCE_LABEL,
+  TLAVIS_ONE_LINE,
+  TLAVIS_PATH,
+  TLAVIS_TERM_COUNT
+} from '../data/tlaVis.js'
+import { SITE_DESCRIPTION, FOUNDATION_HERO_TITLE } from '../data/site.js'
 
 const sections = buildFoundationHomeSections()
 ---
@@ -30,23 +36,23 @@ const sections = buildFoundationHomeSections()
   <section class="hero">
     <div class="page hero__inner">
       <TlaLettermark class="hero__mark" size={72} title="The Landscape Archive Foundation" />
-      <p class="hero__tagline">{SITE_TAGLINE}</p>
-      <h1 class="hero__title" data-i18n="home.hero.title">Steward of the open landscape metadata specification.</h1>
+      <h1 class="hero__title" data-i18n="home.hero.title">{FOUNDATION_HERO_TITLE}</h1>
       <p class="hero__lead" data-i18n-html="home.hero.lead">
         The Landscape Archive Foundation publishes <strong>{TLA185_DISPLAY_ID}</strong>
-        ({TLA185_FIELD_COUNT} documented elements) under {FOUNDATION_LICENCE_LABEL}: field
-        registry, schemas, and conformance criteria for botanical, climate, sustainability,
-        cultural, and synthetic-nature claims in project records.
+        ({TLA185_FIELD_COUNT} documented elements) under {FOUNDATION_LICENCE_LABEL}
+        for project records, and <strong>{TLAVIS_DISPLAY_ID}</strong>
+        ({TLAVIS_TERM_COUNT} terms) under {TLAVIS_LICENCE_LABEL} for how a plant reads.
+        {TLAVIS_ONE_LINE}
       </p>
       <div class="action-row">
-        <a class="btn btn--primary" href={GOVERNANCE_PATH} data-i18n="home.cta.governance">Governance</a>
+        <a class="btn btn--primary" href={ADOPT_PATH} data-i18n="home.cta.adopt">Adopt</a>
         <a class="btn" href={REGISTRY_PATH} data-i18n="home.cta.registry">Field registry</a>
-        <a class="btn" href="/seal-verifier" data-i18n="home.cta.seal">Archive Seal</a>
+        <a class="btn" href={TLAVIS_PATH}>TLA-VIS grammar</a>
+        <a class="btn" href={GOVERNANCE_PATH} data-i18n="home.cta.governance">Governance</a>
         <a class="btn" href="/licence" data-i18n="home.cta.licence">Licence &amp; scope</a>
         <a class="btn" href={`${FEDERATION_SCHEMA_PORTAL_URL}/dictionary`} rel="noopener" data-i18n="home.cta.dictionary">
           Field dictionary
         </a>
-        <a class="btn" href={ADOPT_PATH} data-i18n="home.cta.adopt">Adoption</a>
       </div>
       <CommercialLicenceReminder compact />
     </div>
@@ -63,7 +69,7 @@ const sections = buildFoundationHomeSections()
         <p data-i18n="home.pillars.lead">
           Five domains of public reference work. Shared definitions and open governance mark the
           boundary between the public specification and commercial implementation. The standards
-          constellation (TLA-185 spine plus draft orbits) is listed under Governance.
+          constellation (TLA-185 spine, TLA-VIS sibling, plus draft orbits) is listed under Governance.
         </p>
       </div>
       <ol class="pillars">
@@ -84,8 +90,6 @@ const sections = buildFoundationHomeSections()
       <SectionShareLinks pagePath="/" anchorId="foundation-pillars" title={FOUNDATION_PILLARS_LABEL} />
     </section>
   </div>
-
-  <DirectorEasterEgg />
 </BaseLayout>
 
 <style>
@@ -105,20 +109,9 @@ const sections = buildFoundationHomeSections()
     margin-bottom: 1.4rem;
   }
 
-  .hero__tagline {
-    margin: 0 0 0.65rem;
-    max-width: 28rem;
-    font-family: var(--font-sans);
-    font-size: clamp(0.95rem, 1.8vw, 1.1rem);
-    font-weight: 500;
-    line-height: 1.45;
-    letter-spacing: 0.01em;
-    color: var(--accent-strong);
-  }
-
   .hero__title {
     font-size: clamp(2.1rem, 5vw, 3.2rem);
-    max-width: 18ch;
+    max-width: 28ch;
   }
 
   .hero__lead {

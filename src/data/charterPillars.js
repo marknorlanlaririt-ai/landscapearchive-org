@@ -8,7 +8,7 @@ export const FOUNDATION_CHARTER_PILLARS = Object.freeze([
     key: 'botanical-truth',
     title: 'Botanical truth and reference standard',
     description:
-      'The Foundation stewards the information architecture for precise, auditable taxonomic claims in project interchange. TLA-185 is the spine; plant-form labelling (TLA-ML, draft) is an orbit, not a second grammar.'
+      'The Foundation stewards the information architecture for precise, auditable taxonomic claims in project interchange. TLA-185 is the records spine. TLA-VIS is the published visualisation sibling. Plant-form labelling (TLA-ML, draft) remains an orbit, not a second records grammar.'
   },
   {
     key: 'climate-disclosure',

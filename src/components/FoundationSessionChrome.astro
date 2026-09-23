@@ -17,7 +17,7 @@ const signInPageUrl = ORG_SIGN_IN_PATH
 
 <div class="foundation-session-chrome" data-session-chrome hidden aria-live="polite">
   <span class="foundation-session-chrome__label" data-session-email></span>
-  <button type="button" class="foundation-session-chrome__action" data-session-sign-out>
+  <button type="button" class="foundation-session-chrome__action" data-session-sign-out data-i18n="session.signOut">
     Log out
   </button>
 </div>
@@ -27,6 +27,7 @@ const signInPageUrl = ORG_SIGN_IN_PATH
   data-session-guest
   href={signInPageUrl}
   data-session-sign-in-archive={signInUrl}
+  data-i18n="session.signIn"
 >
   Sign in
 </a>

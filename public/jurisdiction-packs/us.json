@@ -65,7 +65,7 @@
       "slot": "climate",
       "label": "NOAA / NCEI climate normals (indicative)",
       "href": "https://www.ncei.noaa.gov/products/land-based-station/us-climate-normals",
-      "note": "Starter pointer only — bind via published climate crosswalk; not a live US commercial hub. Do not treat landscapearchive.com as owned."
+      "note": "Indicative climate pointer. Bind via the published climate crosswalk. landscapearchive.com is not claimed as an Archive domain."
     },
     {
       "slot": "projections",
@@ -77,13 +77,13 @@
       "slot": "wildfire",
       "label": "USFS Wildfire Hazard Potential (indicative)",
       "href": "https://www.firelab.org/project/wildfire-hazard-potential",
-      "note": "Planning-grade wildfire pointer — not a live hub join."
+      "note": "Planning-grade wildfire pointer."
     },
     {
       "slot": "flood",
       "label": "FEMA National Flood Hazard Layer (indicative)",
       "href": "https://www.fema.gov/flood-maps",
-      "note": "Planning-grade flood pointer — method note required; not a live hub join."
+      "note": "Planning-grade flood pointer. Method note required."
     }
   ],
   "crosswalks": [

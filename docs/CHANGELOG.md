@@ -1,3 +1,486 @@
+## 2026-09-23 - Field Note: Ethics of Landscape Practice
+
+**Scope:** field-notes, org-site
+**Status:** in-progress
+
+### Did
+- Published Field Note `ethics-of-landscape-practice` (founders, inverted belief, the studio that is more, the missing middle).
+- Prose uses commas and colons; no em dashes in the essay.
+
+### Why
+Founder approved the draft and asked to remove the long dashes and put the note up.
+
+### Files touched
+- `src/data/articles.js`
+
+### Follow-ups / blockers
+- Org Pages deploy so the essay is live.
+
+### Links
+- https://landscapearchive.org/articles/ethics-of-landscape-practice (after deploy)
+
+## 2026-09-23 - Composition gap as Field Note (not standards stub)
+
+**Scope:** field-notes, standards, org-site
+**Status:** done
+
+### Did
+- Published Field Note `above-the-record-and-the-plant` with the composition-layer substance (185 / VIS / many instances).
+- Removed `/standards/composition` page, constellation entry, and the ‚Äúpublishing posture‚Äù table.
+- Redirect `/standards/composition` ‚Üí the Field Note; What‚Äôs new points at the article.
+
+### Why
+Founder asked to drop standards-posture framing and carry the idea as a Field Note instead of a quasi-instrument page.
+
+### Files touched
+- `src/data/articles.js`
+- `src/data/standardsConstellation.js`
+- `src/data/site.js`
+- `src/data/recentPublicUpdates.js`
+- `src/pages/standards/index.astro`
+- `public/_redirects`
+- deleted `src/pages/standards/composition.astro`, `src/data/compositionDraft.js`
+
+### Follow-ups / blockers
+- Deploy org Pages when Wrangler auth works.
+
+### Links
+- https://landscapearchive.org/articles/above-the-record-and-the-plant (after deploy)
+
+## 2026-09-22 - Composition grammar working draft (public)
+
+**Scope:** foundation, standards, org-site
+**Status:** done
+
+### Did
+- Published `/standards/composition` as a consultation gap note (not a minted TLA).
+- Linked from standards constellation, draft orbits index, footer Open standard column, and What's new.
+- Served markdown at `/docs/TLA_COMP_WORKING_DRAFT.md`.
+
+### Why
+Founder asked to publish the composition / third-TLA framing with soft-launch honesty: name the gap without claiming a third ratified instrument.
+
+### Files touched
+- `src/data/compositionDraft.js`
+- `src/pages/standards/composition.astro`
+- `src/data/standardsConstellation.js`
+- `src/pages/standards/index.astro`
+- `src/data/site.js`
+- `src/data/recentPublicUpdates.js`
+- `public/docs/TLA_COMP_WORKING_DRAFT.md`
+
+### Follow-ups / blockers
+- Deploy org Pages (`npm run deploy` or `deploy:unsafe` with valid Cloudflare auth).
+- Do not mint TLA-COMP until composition sidecar reproduces twice.
+
+### Links
+- https://landscapearchive.org/standards/composition (after deploy)
+
+## 2026-09-19 - Field Notes public again
+
+**Scope:** field-notes, foundation, pages-deploy
+**Status:** done
+
+### Did
+- Restored public `/articles` and `/articles/:slug` with full essay bodies. No members-only teaser. `/field-notes.json` lists published notes and sections again. Nav shows Field Notes. Sitemap includes `/articles`. Removed the app-host 302.
+- Homepage What's new still omits Field Notes (they are not specification milestones). Studio+ and other paid Archive gates untouched. No DROP. No git commit.
+
+### Why
+- Founder asked for the whole Field Notes section to be public again. Canonical reading stays on landscapearchive.org.
+
+### Files touched
+- `src/pages/articles.astro`
+- `src/pages/articles/[slug].astro`
+- `src/pages/field-notes.json.js`
+- `public/_redirects`
+- `src/data/site.js`
+- `astro.config.mjs`
+- `scripts/smoke-org.mjs`
+- `docs/CHANGELOG.md`
+
+### Follow-ups / blockers
+- None. Farm STOP stays.
+
+### Links
+- https://landscapearchive.org/articles
+- https://landscapearchive.org/field-notes.json
+- Preview: https://59305d82.landscapearchive-org.pages.dev
+
+## 2026-09-19 - Foundation scale infrastructure purpose
+
+**Scope:** foundation, purpose, governance, org-site
+**Status:** done
+
+### Did
+- Added one institutional purpose paragraph: long-term global operation of the plant-model / BIM / digital-twin standard requires Foundation-owned or Foundation-directed physical infrastructure (secured local processor network and quality-of-service connectivity), not rented cloud alone. Hardware is not claimed to exist.
+- Placed on home Mission and About, and on intended public purpose (rendered on Governance). Support-the-standard copy unchanged. Founder credit on legal pages left in place.
+
+### Why
+- Founder asked the Foundation purpose to record the physical-infrastructure requirement for global-scale operation, as a standards-body statement, not a personal build plan or a claim that a facility exists.
+
+### Files touched
+- `src/data/site.js`
+- `src/data/homeContent.js`
+- `src/data/purposeContent.js`
+- `docs/CHANGELOG.md`
+
+### Follow-ups / blockers
+- No incorporation, budget, or site invented. No farm. No DROP. No git commit --trailer "Co-authored-by: Cursor <cursoragent@cursor.com>".
+
+### Links
+- https://landscapearchive.org/
+- https://landscapearchive.org/governance#intended-purpose
+
+## 2026-09-19 - TLA-185 founder credit on legal pages
+
+**Scope:** legal, disclaimer, licence, footer, tla-vis
+**Status:** blocked
+
+### Did
+- Stated ‚ÄúTLA-185 is authored by Mark Norlan Laririt, founder of The Landscape Archive.‚Äù on Terms, Privacy, Licence & scope, the founding-charter consultation, the TLA-VIS licence section, the registry licence notice, and the site footer disclaimer and licence panel.
+- Homepage licence callout, Field Notes, and Support the standard copy unchanged.
+
+### Why
+- Founder asked for the personal credit back in legal and disclaimer context only, next to TLA-185 where a page already pairs TLA-169.
+
+### Files touched
+- `src/data/foundationWing.js`
+- `src/data/foundationLegalPages.js`
+- `src/data/licenceScopeContent.js`
+- `src/components/SiteFooter.astro`
+- `src/components/LicenceNotice.astro`
+- `src/components/CommercialLicenceReminder.astro`
+- `src/pages/licence.astro`
+- `src/pages/standards/tla-vis.astro`
+- `src/pages/founding-charter.astro`
+- `docs/CHANGELOG.md`
+
+### Follow-ups / blockers
+- `dist/` is built. Pages deploy did not ship: Wrangler OAuth is expired and refresh to `dash.cloudflare.com` timed out. Re-run `npx wrangler pages deploy dist --project-name landscapearchive-org --branch main --commit-dirty=true` from `landscapearchive-org` once Cloudflare is reachable.
+- No farm. No DROP. No git commit.
+
+### Links
+- https://landscapearchive.org/licence
+- https://landscapearchive.org/terms
+- https://landscapearchive.org/standards/tla-vis
+
+## 2026-09-18 - Field Notes paid members only
+
+**Scope:** field-notes, pages-deploy
+**Status:** done
+
+### Did
+- Public Field Notes HTML and JSON no longer ship titles, deks, or bodies. `/articles` and `/articles/:slug` 302 to `https://app.landscapearchive.com.au/field-notes`. `/field-notes.json` returns `{ membersOnly: true, count: 0, articles: [] }`. Nav/footer hide the section; legal/sign-in copy says Field Notes are a paid Archive membership surface.
+- Homepage What's new source no longer contains Field Note listings. `RecentUpdatesStrip` no longer imports `articles.js` (essay leak). Sitemap excludes `/articles`. Essays stay in `articles.js` as editorial source for the Archive paid snapshot.
+
+### Why
+- Founder asked that the entire Field Notes section be paid-members-only. Sign-in preview on `.org` still leaked index, JSON, and view-source bodies.
+
+### Files touched
+- `public/_redirects`
+- `src/pages/articles.astro`
+- `src/pages/articles/[slug].astro`
+- `src/pages/field-notes.json.js`
+- `src/data/site.js`
+- `src/data/recentPublicUpdates.js`
+- `src/data/dates.js`
+- `src/components/RecentUpdatesStrip.astro`
+- `scripts/smoke-org.mjs`
+
+### Follow-ups / blockers
+- Canonical reading is on the Archive app host after paid membership.
+
+### Links
+- https://app.landscapearchive.com.au/field-notes
+- https://landscapearchive.org/articles (redirect)
+- Preview: https://9c40f5cf.landscapearchive-org.pages.dev
+
+## 2026-09-18 - Support the standard: institutional copy, no personal name
+
+**Scope:** copy, foundation, pages-deploy
+**Status:** shipping
+
+### Did
+- Rewrote home `#support` and `/support` as professional stewardship copy for the open plant-model / BIM / landscape digital-twin standard. Removed personal-funds / founder-assist / contact-Mark language.
+- Removed the personal name from public Foundation copy: About, founding warrant, Field Note bylines, authorship notices, licence, legal, FAQ, governance. `FOUNDATION_AUTHOR_NAME` is The Landscape Archive. Article JSON-LD uses Organization.
+
+### Why
+- Founder asked that landscapearchive.org sound like a professional standards organisation, with no personal byline.
+
+### Files touched
+- `src/data/homeContent.js`
+- `src/data/purposeContent.js`
+- `src/data/foundationWing.js`
+- `src/data/articles.js`
+- `src/data/governanceContent.js`
+- `src/data/licenceScopeContent.js`
+- `src/data/foundationLegalPages.js`
+- `src/data/contactContent.js`
+- `src/pages/support.astro`
+- `src/pages/articles/[slug].astro`
+- `docs/CHANGELOG.md`
+
+### Follow-ups / blockers
+- Forensic changelog entries left unchanged.
+
+### Links
+- https://landscapearchive.org/support
+- https://landscapearchive.org/#support
+- Preview: https://07dc8e37.landscapearchive-org.pages.dev
+
+## 2026-09-11 - Mission: archive and plant library
+
+**Scope:** copy, governance, pages-local
+**Status:** local (not deployed)
+
+### Did
+- Replaced the public mission. Home, About, footer, meta/JSON-LD, and Governance `#draft-mission` now use one grounded statement: a landscape architecture archive and plant library, with visualisation learning, teaching, and Teaching Studio.
+- Shortened the home Mission block (two sentences + four live/in-preparation bullets). Dropped records-standards / save-the-profession manifesto copy.
+- Mirrored the same identity on apex FAQ, About, company Mission, and leftover `/foundation` copy so the two sites do not contradict.
+
+### Why
+- Founder asked for a more real mission. The previous line claimed a records-standards body for the profession; that is more than the Foundation ships.
+
+### Files touched
+- `src/data/site.js`, `homeContent.js`, `purposeContent.js`, `governanceContent.js`, `foundingCharterContent.js`, `foundationUpdates.js`
+- `src/pages/index.astro`, `src/components/SiteFooter.astro`, `src/layouts/BaseLayout.astro`, `src/i18n/sectionMessages.js`
+- `public/docs/FOUNDATION_DRAFT_CONSTITUTION.md`, `public/examples/tla185-conference-one-pager.txt`, `package.json`
+- `la-frontend/src/content/faqEntriesPublic.js`, `aboutPage.js`, `companyContent.js`, `foundationHomeContent.js`, `foundationPurposeContent.js`
+- `docs/CHANGELOG.md`
+
+### Follow-ups / blockers
+- Live landscapearchive.org still has the old records-standards heading until an org Pages deploy. Not deploying from this change (founder did not ask).
+
+### Links
+- Home: http://localhost:4321/
+- About: http://localhost:4321/#about-us
+- Mission: http://localhost:4321/governance#draft-mission
+
+---
+
+## 2026-09-11 - Withdraw Field Note: Save me and save yourself and your institution.
+
+**Scope:** field-notes
+**Status:** local (not deployed)
+
+### Did
+- Withdrew *Save me and save yourself and your institution.* from Field Notes (`articles.js`, i18n chrome, recent-updates source).
+- 301 from `/articles/save-me-save-yourself-and-your-institution` ‚Üí `/articles`.
+- Left the earlier essay *Save me and save yourself and your company* in place.
+
+### Why
+- Founder asked to get rid of that last Field Note.
+
+### Files touched
+- `src/data/articles.js`
+- `src/i18n/fieldNotesChrome.js`
+- `src/data/recentPublicUpdates.js`
+- `public/_redirects`
+- `scripts/smoke-org.mjs`
+- `docs/CHANGELOG.md`
+
+### Follow-ups / blockers
+- Live landscapearchive.org still shows it until an org Pages deploy. Not deploying from this change (disk / founder did not ask).
+
+### Links
+- Index: https://landscapearchive.org/articles
+
+---
+
+## 2026-09-11 - Field Notes off homepage / commercial What's new
+
+**Scope:** field-notes, pages-deploy
+**Status:** shipping
+
+### Did
+- Stopped listing Field Notes on the Foundation homepage What's new strip (`/articles/` items filtered from `recentPublicUpdates.js`). Essays stay on `/articles`.
+- Removed the Recent public updates carousel from landscapearchive.com.au marketing home.
+
+### Why
+- Field Notes are not specification milestones. They should not lead the commercial homepage.
+
+### Files touched
+- `src/data/recentPublicUpdates.js`
+- `docs/CHANGELOG.md`
+- `la-frontend/src/pages/MarketingHome.vue`
+
+### Links
+- https://landscapearchive.org/articles
+- https://landscapearchive.com.au/
+
+---
+
+## 2026-09-11 - Field Note: Save me and save yourself and your institution.
+
+**Scope:** field-notes, pages-deploy
+**Status:** shipping
+
+### Did
+- Published *Save me and save yourself and your institution.* as a public Field Note (Mark Norlan Laririt, 11 September 2026).
+- Indexed on `/articles` and `/field-notes.json`.
+
+### Why
+- Short companion to the earlier company note. One sentence.
+
+### Files touched
+- `src/data/articles.js`
+- `src/i18n/fieldNotesChrome.js`
+- `src/data/recentPublicUpdates.js`
+- `docs/CHANGELOG.md`
+
+### Links
+- https://landscapearchive.org/articles/save-me-save-yourself-and-your-institution
+- Index: https://landscapearchive.org/articles
+
+---
+
+## 2026-09-07 - TLA-VIS published
+
+**Scope:** standards, pages-deploy
+**Status:** shipping
+
+### Did
+- Published TLA-VIS 1.0 as a Foundation sibling to TLA-185: 330-term vocabulary, specification, licence page, downloads, constellation, and FAQ.
+- Added an isometric TLA-VIS lockup on `/standards/tla-vis` (CUBE-style extruded wireframe wordmark).
+- Recent public update dated 7 Sep 2026 so apex marketing can mirror it.
+
+### Why
+- TLA-185 has not yet been commercially licensed. The latest public work is the visualisation grammar; it belongs on the Foundation site, advertised as open infrastructure, not as an Archive SKU.
+
+### Files touched
+- `src/pages/standards/tla-vis.astro`
+- `src/components/TlaVisLockup.astro`
+- `src/data/tlaVis.js`, `standardsConstellation.js`, `recentPublicUpdates.js`, `licenceScopeContent.js`
+- `public/foundation-wing/tla-vis-wordmark.svg`
+- `docs/CHANGELOG.md`
+
+### Links
+- https://landscapearchive.org/standards/tla-vis
+- https://landscapearchive.org/foundation-wing/tla-vis-vocabulary.json
+
+---
+
+## 2026-09-03 - Field Note: Dark: A world tour.
+
+**Scope:** field-notes, pages-deploy
+**Status:** shipping
+
+### Did
+- Published *Dark: A world tour.* as a public Field Note (Mark Norlan Laririt, 3 September 2026).
+- Indexed on `/articles`, `/field-notes.json`, and homepage recent public updates.
+
+### Why
+- Approved Archive field note on institutional weather, labour, and who gets to name the dark.
+
+### Files touched
+- `src/data/articles.js`
+- `src/i18n/fieldNotesChrome.js`
+- `src/data/recentPublicUpdates.js`
+- `docs/CHANGELOG.md`
+
+### Links
+- https://landscapearchive.org/articles/dark-a-world-tour
+- Index: https://landscapearchive.org/articles
+
+---
+
+## 2026-08-28 - Restore voluntary support / bank details
+
+**Scope:** support, funding, company-mirror, pages-deploy
+**Status:** shipping
+
+### Did
+- Restored public bank-transfer details on `/support`, home Support section, purpose Funding, contact routes, and footer.
+- Copy states the Foundation is unincorporated, personal funds sustain the work, and asks supporters to assist Mark Norlan Laririt; contributions remain not tax-deductible.
+- Mirrored wording + bank facts on Archive `/about` (Company) and Foundation wing content in `la-frontend`.
+
+### Why
+- Founder asked to put donation bank details back up with honest interim / personal-funds framing on both sites.
+
+### Files touched
+- `src/pages/support.astro`, `src/data/homeContent.js`, `purposeContent.js`, `contactContent.js`, `support.js`, `governanceContent.js`, `articles.js`, `SiteFooter.astro`
+- (sibling) `la-frontend` company / foundation / contact copy
+
+### Links
+- https://landscapearchive.org/support
+
+---
+
+## 2026-08-20 - Mission: remove proceeds sentence
+
+**Scope:** governance, purpose, pages-deploy
+**Status:** shipping
+
+### Did
+- Removed the Mission sentence on Foundation proceeds added earlier today. Mission is the previous prose only.
+
+### Why
+- Founder asked that sentence taken back.
+
+### Files touched
+- `src/data/purposeContent.js`
+- `docs/CHANGELOG.md`
+
+### Links
+- Full mission: https://landscapearchive.org/governance#draft-mission
+
+---
+
+## 2026-08-14 - Thin chrome; name the software roster
+
+**Scope:** nav, footer, home, adopt-ctas, licence, pages-deploy
+**Status:** shipping
+
+### Did
+- Shortened public header to Overview, Adopt, Registry, Governance, Practice, Licence, Contact.
+- Footer Open standard now points to `/adopt` once instead of listing every kit.
+- Home and topic-page action rows point to Adopt rather than repeating Join Kit / Teaching Pack / Institution blocks.
+- Licence & scope names the current Landscape Archive Tools desks (TLA-Institute, Species Note, Veritas, ML Hub, Plant Engine, and the profession-app roster). Local-file honesty for Institute / Species Note / Veritas.
+- Jurisdiction packs, kit records, and legal pages remain published.
+
+### Why
+- The site had too many parallel doors. Kits stay on `/adopt`. Legal copy needed the desks that actually exist.
+
+### Files touched
+- `src/data/site.js`
+- `src/data/softwareRoster.js`
+- `src/data/licenceScopeContent.js`
+- `src/data/homeContent.js`
+- `src/data/topicPages.js`
+- `src/data/governanceContent.js`
+- `src/data/recentPublicUpdates.js`
+- `src/components/SiteHeader.astro`
+- `src/components/SiteFooter.astro`
+- `src/components/CookieNotice.astro`
+- `src/pages/index.astro`
+- `docs/CHANGELOG.md`
+
+---
+
+## 2026-07-30 - Restore original wording for two Field Notes
+
+**Scope:** field-notes, pages-deploy
+**Status:** shipping
+
+### Did
+- Reverted *What automation replaces in landscape practice* and
+  *Consequential data, time, and the infrastructure we cannot postpone* essay bodies
+  in `articles.js` to the Jul 27‚Äì28 published prose (before the sync-agent rewrite).
+- Kept the accepted titles/deks (post title-clean for the automation note).
+
+### Why
+- Founder asked to restore the original wording after noticing the rewrite.
+
+### Files touched
+- `src/data/articles.js`
+- `docs/CHANGELOG.md`
+
+### Links
+- https://landscapearchive.org/articles/what-automation-replaces-and-cannot-sign-for
+- https://landscapearchive.org/articles/consequential-data-time-and-infrastructure
+
+---
+
 ## 2026-07-29 - Remove quiet founder dedication line from Foundation footer
 
 **Scope:** footer, pages-deploy
@@ -238,10 +721,10 @@
 - Audited company/foundation-facing copy against `professional-copy-tone.mdc` +
   `soft-launch-honesty.mdc`. The `.org` surfaces were already clean; two edits in `src/data/articles.js`
   (Field Notes):
-  - Removed the banned dismissive frame "Önot as branding wallpaper" (kept the claim per tone law).
-  - AU-spelling fix "recognize" ù? "recognise".
+  - Removed the banned dismissive frame "ÔøΩnot as branding wallpaper" (kept the claim per tone law).
+  - AU-spelling fix "recognize" ÔøΩ? "recognise".
 - No other hype, exclamation, emoji-as-icon, or defensive-framing issues found in `.org` data/pages
-  (donation-pause status facts and "proposed ù? not yet incorporated" governance labels left intact as
+  (donation-pause status facts and "proposed ÔøΩ? not yet incorporated" governance labels left intact as
   deliberate soft-launch honesty). Strategy diagrams and sign-off holds untouched.
 
 ### Why
@@ -267,24 +750,24 @@
 
 ### Did
 - Wrote `docs/STRATEGY_FRAMING_PROPOSAL.md`: per-element matrix of the founder's ecosystem
-  strategy deck ù? site (.org / .com.au / internal) + safe/sign-off/internal ruling + how each
+  strategy deck ÔøΩ? site (.org / .com.au / internal) + safe/sign-off/internal ruling + how each
   graphic was rebuilt natively. Includes a recommended `.org` framing narrative (standard as
-  public good ù? proposed governance ù? honest maturity).
+  public good ÔøΩ? proposed governance ÔøΩ? honest maturity).
 - Rebuilt the clean strategy graphics natively (no Tailwind/Chart.js/Inter; existing slate/paper
   tokens only): `StandardDomainsDiagram.astro` (4 metadata domains) + `ExportProfilesDiagram.astro`
   on `/registry`; `GovernanceFirewallDiagram.astro` (three-entity, Foundation node labelled
-  "Proposed ù? not yet incorporated") + `StandardMaturityDiagram.astro` (Layer 1 live / 2 early /
+  "Proposed ÔøΩ? not yet incorporated") + `StandardMaturityDiagram.astro` (Layer 1 live / 2 early /
   3 not started) on `/governance`. New data: `src/data/standardDomains.js`; export data reused from
   `builtEnvironmentExports.js`.
 
 ### Why
 - Founder likes the deck's simple HTML/CSS diagrams and asked how to incorporate them on .org/.com.au
-  and use the strategy to frame the .org site ù? without publishing pre-incorporation/legal/pricing
+  and use the strategy to frame the .org site ÔøΩ? without publishing pre-incorporation/legal/pricing
   claims as fact.
 
 ### Held for founder sign-off (NOT published)
 - July 2026 hard launch date; GPL v3 asserted as code licence; "7 voting seats" / appointed Indigenous
-  Advisory veto as existing; DPGA certification; GDP-indexed pricing ($50kù?$500k / $0 Sovereign Gift);
+  Advisory veto as existing; DPGA certification; GDP-indexed pricing ($50kÔøΩ?$500k / $0 Sovereign Gift);
   "National/Sovereign Gift" narrative; NSW Schoolyard "Country Kit" self-serve CTA (tooling paused).
 
 ### Files touched
@@ -315,7 +798,7 @@
 ### Did
 - Took down public bank-transfer / donation intake on `/support`, home Support section, purpose Funding, contact, footer, and related CTAs.
 - Calm status copy: due to incorporation status (Foundation not yet an independent incorporated entity), contribution intake is paused; open-spec reference remains free under CC BY-NC-ND.
-- Bank facts kept in `support.js` for ops only ù? not rendered. Deployed org.
+- Bank facts kept in `support.js` for ops only ÔøΩ? not rendered. Deployed org.
 
 ### Why
 - Founder asked to remove the donation surface until incorporation is clear.
@@ -337,7 +820,7 @@
 **Status:** done
 
 ### Did
-- Froze self-serve Foundation tools (Evidence Checker upload UI, validator ìtry itù CTAs) with calm paused / draft notices; kept dictionary / registry / crosswalks / charter as draft reference.
+- Froze self-serve Foundation tools (Evidence Checker upload UI, validator ÔøΩtry itÔøΩ CTAs) with calm paused / draft notices; kept dictionary / registry / crosswalks / charter as draft reference.
 - Added quiet `/licence` Licence & scope page (CC BY-NC-ND 4.0 public spec; Vault copyright; Archive commercial products separate; no dual-licence campaign).
 - Updated nav, footer, home, adopt, practice, governance, downloads, Field Notes gates, and before/after example nav for licence honesty.
 - Decision recorded in `foundationWing.js`: public spec stays CC BY-NC-ND 4.0. Deployed org. No commit.
@@ -346,7 +829,7 @@
 - Founder six-step licence sequence while counsel is instructed: do not advertise production-ready tooling or imply Library/Hub/API are Creative Commons.
 
 ### Files touched
-- `src/pages/licence.astro`, `evidence-checker.astro`, `downloads.astro`, `index.astro`, Ö
+- `src/pages/licence.astro`, `evidence-checker.astro`, `downloads.astro`, `index.astro`, ÔøΩ
 - `src/data/foundationDownloads.js`, `licenceScopeContent.js`, `adoptContent.js`, `topicPages.js`, `homeContent.js`, `governanceContent.js`, `foundationWing.js`, `site.js`
 - `src/components/SiteFooter.astro`, `LicenceNotice.astro`, `FieldNotesMemberBody.astro`
 - `docs/CHANGELOG.md`
@@ -368,7 +851,7 @@
 
 ### Did
 - Removed Awards status banner and intro lead chrome (`hideLead`).
-- Rewrote Scope/evaluative purpose and related awards copy in calm present voice ù? no idea/sketch/hypothetical framing; stripped all `draft emphasis:` prefixes.
+- Rewrote Scope/evaluative purpose and related awards copy in calm present voice ÔøΩ? no idea/sketch/hypothetical framing; stripped all `draft emphasis:` prefixes.
 - Deleted the data-architecture line about the draft evaluative idea referencing the field registry.
 - Softened Field Notes awards CTA label; mirrored twin to la-frontend; deployed org (`deploy:unsafe` after smoke GET / flake + wrangler timeout retry).
 
@@ -397,7 +880,7 @@
 **Status:** done
 
 ### Did
-- Rewrote `/awards` as a draft idea for consultation: no launch years/dates, no ìWhen activeù, no `!` in public awards copy.
+- Rewrote `/awards` as a draft idea for consultation: no launch years/dates, no ÔøΩWhen activeÔøΩ, no `!` in public awards copy.
 - Removed Archival stewardship section; softened Scope/evaluative purpose + streams + criteria + governance CTAs.
 - Softened Field Notes awards cross-link in `articles.js`. Mirrored `foundationAwardsProgramme.js` to la-frontend content twin.
 - Deployed org (preview `f6c817e7`). No commit. No Flux.
@@ -435,7 +918,7 @@
 - (deploy only; tree already dirty)
 
 ### Follow-ups / blockers
-- Smoke network flakes on prod GET `/` ù recheck when CF connectivity steadier.
+- Smoke network flakes on prod GET `/` ÔøΩ recheck when CF connectivity steadier.
 
 ### Links
 - https://ce722436.landscapearchive-org.pages.dev
@@ -447,14 +930,14 @@
 
 ### Did
 - Mapped public vs gated Foundation surfaces; left dictionary / validator / Evidence Checker / open packs / charter / awards public (CC BY-NC-ND open-reference posture).
-- Implemented Field Notes previewù?sign-in: guests get title, dek, short excerpt + Sign in CTA; signed-in members load full essay + Next Steps client-side (no full-body SSR for anonymous HTML).
+- Implemented Field Notes previewÔøΩ?sign-in: guests get title, dek, short excerpt + Sign in CTA; signed-in members load full essay + Next Steps client-side (no full-body SSR for anonymous HTML).
 - Allowed `/articles` and `/articles/:slug` as Foundation session handoff paths (org `memberAccess.js` + Archive `foundationOrgAccess.js`) so return-to-essay works after `/sign-in`.
 - Public `/field-notes.json` now ships preview-only (v2) with a single Preview section for Ad Studio.
 - Soft dictionary link on the gate (grammar stays public). Smoke check `field-notes-preview-gate` added.
 - Deployed org Pages (`3fc4a33f`). Archive handoff twin (`3a116110`). Preview-gate smoke green on live. No Hub download flags. No Flux. No commit.
 
 ### Why
-- Founder asked to gate Field Notes / instructional depth that ìgives things away,ù while preserving an open-standard credibility story. Gating the dictionary would contradict the free-grammar posture and look like a standards paywall ù? left public pending any explicit reverse decision.
+- Founder asked to gate Field Notes / instructional depth that ÔøΩgives things away,ÔøΩ while preserving an open-standard credibility story. Gating the dictionary would contradict the free-grammar posture and look like a standards paywall ÔøΩ? left public pending any explicit reverse decision.
 
 ### Files touched
 - `src/pages/articles/[slug].astro`, `articles.astro`, `field-notes.json.js`, `sign-in.astro`
@@ -464,7 +947,7 @@
 - Archive twin: `la-frontend/functions/_lib/foundationOrgAccess.js`, `src/config/foundationOrgAccess.js`
 
 ### Follow-ups / blockers
-- Honest ceiling: full essay still lives in a signed-in-loaded JS chunk (`/_astro/articles.*.js`), not in article HTML ù? not DRM.
+- Honest ceiling: full essay still lives in a signed-in-loaded JS chunk (`/_astro/articles.*.js`), not in article HTML ÔøΩ? not DRM.
 - Optional later: gate Adopt deep instructional packs only if founder still wants; leave grammar public.
 
 ### Links
@@ -477,7 +960,7 @@
 
 
 ### Did
-- Rewrote shared `FIELD_NOTES_NEXT_STEPS` (all 6 published Field Notes) to understated factual pointers: lead with Studio Pilot Kit, quiet Archive for-studios link, Contact ù? no sales opener or membership/pathway pitch.
+- Rewrote shared `FIELD_NOTES_NEXT_STEPS` (all 6 published Field Notes) to understated factual pointers: lead with Studio Pilot Kit, quiet Archive for-studios link, Contact ÔøΩ? no sales opener or membership/pathway pitch.
 - Deployed org Pages (`a8abae83`). Smoke 12/12. No Hub download flags. No Flux. No commit. Did not touch recent-updates (membership card already dropped).
 
 ### Why
@@ -497,17 +980,17 @@
 
 ---
 
-## 2026-07-16 - Drop Archive public membership Whatís new card
+## 2026-07-16 - Drop Archive public membership WhatÔøΩs new card
 
 **Scope:** recent-updates, pages-deploy
 **Status:** done
 
 ### Did
-- Removed ìArchive public membership openù (2026-07-29) from `src/data/recentPublicUpdates.js`.
+- Removed ÔøΩArchive public membership openÔøΩ (2026-07-29) from `src/data/recentPublicUpdates.js`.
 - Deployed org Pages (`231311a4`) so live `/recent-updates.json` no longer lists it (15 items; card absent). No Hub download flags. No Flux. No commit.
 
 ### Why
-- Founder ask: pull that self-serve membership / Hub waitlist / Store card from public Whatís new.
+- Founder ask: pull that self-serve membership / Hub waitlist / Store card from public WhatÔøΩs new.
 
 ### Files touched
 - `src/data/recentPublicUpdates.js`
@@ -528,12 +1011,12 @@
 
 ### Did
 - Cut defensive, passive-aggressive, and sarcastic public copy (soft-launch morality plays, wry digs at institutes/vendors/Hub, smart-arse Field Notes asides).
-- Awards: dominant DRAFT FRAMEWORK banner; streams Aù?D (no Distinguished Practitioner); future tense; consultation CTAs.
-- Field Notes: shared **Next Steps** on all 6 published articles ù? `https://landscapearchive.com.au/for-studios`.
-- Deployed Pages (`61f80262`, production custom domain). Smoke home GET flaked from agent network ù? `SKIP_ORG_SMOKES=1` used once after 10/11 secondary checks passed. No Hub download flags. No Flux. No commit.
+- Awards: dominant DRAFT FRAMEWORK banner; streams AÔøΩ?D (no Distinguished Practitioner); future tense; consultation CTAs.
+- Field Notes: shared **Next Steps** on all 6 published articles ÔøΩ? `https://landscapearchive.com.au/for-studios`.
+- Deployed Pages (`61f80262`, production custom domain). Smoke home GET flaked from agent network ÔøΩ? `SKIP_ORG_SMOKES=1` used once after 10/11 secondary checks passed. No Hub download flags. No Flux. No commit.
 
 ### Why
-- Founder ask: calm professional confidence ù? status facts without attitude, eye-rolls, or ìweíre smarter than the field.ù
+- Founder ask: calm professional confidence ÔøΩ? status facts without attitude, eye-rolls, or ÔøΩweÔøΩre smarter than the field.ÔøΩ
 
 ### Files touched
 - `src/data/{foundationAwardsProgramme,articles,adoptContent,topicPages,governanceContent,recentPublicUpdates,foundationWing,homeContent,purposeContent}.js`
@@ -558,8 +1041,8 @@
 **Status:** done
 
 ### Did
-- Cut defensive ìwe are not Xù walls across public Foundation surfaces (Adopt, Industry & practice, governance CTAs, Field Notes openings, recent-updates blurbs, draft-consultation / director forms) while keeping clear status on incorporation and draft programmes.
-- Awards: dominant draft-status banner; collapsed categories into 4 streams (Aù?D) with future-tense rubrics; removed Distinguished Practitioner; consultation CTA (feedback, not entries).
+- Cut defensive ÔøΩwe are not XÔøΩ walls across public Foundation surfaces (Adopt, Industry & practice, governance CTAs, Field Notes openings, recent-updates blurbs, draft-consultation / director forms) while keeping clear status on incorporation and draft programmes.
+- Awards: dominant draft-status banner; collapsed categories into 4 streams (AÔøΩ?D) with future-tense rubrics; removed Distinguished Practitioner; consultation CTA (feedback, not entries).
 - Field Notes: shared **Next Steps** on all 6 published articles linking apex `https://landscapearchive.com.au/for-studios` (+ Studio Pilot Kit + Archive contact).
 - Deployed Pages when ready. No Hub download flags flipped. No Flux. No commit.
 
@@ -588,12 +1071,12 @@
 
 ### Did
 - Added `/examples/before-after-conformance/index.html` so directory links resolve
-  (was README-only ù? likely 404).
-- Adopt ìcapability grantù CTA ù? public schema dictionary (was auth-walled
+  (was README-only ÔøΩ? likely 404).
+- Adopt ÔøΩcapability grantÔøΩ CTA ÔøΩ? public schema dictionary (was auth-walled
   Archive `/foundation/capability-grant`).
 - Hid `/media` (and events) from public nav + sitemap until press kit ships;
-  Contact press route ù? Archive form + How to cite.
-- Rewrote 29 Jul Whatís new blurb (removed Authenticode ops leak).
+  Contact press route ÔøΩ? Archive form + How to cite.
+- Rewrote 29 Jul WhatÔøΩs new blurb (removed Authenticode ops leak).
 
 ### Why
 - Founder ask: ensure .org links work; placeholders were leaking into nav.
@@ -619,12 +1102,12 @@
 **Status:** done
 
 ### Did
-- Added `/adopt#studio-pilot-outreach`: 3ù?5 cohort tracker + invite email (open reference only; no Hub/Vault pitch).
+- Added `/adopt#studio-pilot-outreach`: 3ÔøΩ?5 cohort tracker + invite email (open reference only; no Hub/Vault pitch).
 - Linked from industry-practice learning modules + studios section; recent-updates row; smoke checks outreach anchor.
 - Soft-launch honesty retained. Deployed with Pages when ready. No commit. No Flux.
 
 ### Why
-- Industry tools roadmap I-1 ù? measurable studio outreach without new product surface.
+- Industry tools roadmap I-1 ÔøΩ? measurable studio outreach without new product surface.
 
 ### Files touched
 - `src/data/adoptContent.js`
@@ -652,7 +1135,7 @@
 - Soft-launch honesty retained (interim Foundation, not ISO / accreditation). Deployed Pages. No commit. No Flux.
 
 ### Why
-- Industry tools roadmap I-2 thin slice ù? Evidence Checker ù? procurement one-pager without new product surface.
+- Industry tools roadmap I-2 thin slice ÔøΩ? Evidence Checker ÔøΩ? procurement one-pager without new product surface.
 
 ### Files touched
 - `src/data/topicPages.js`
@@ -675,12 +1158,12 @@
 **Status:** done
 
 ### Did
-- Rewrote `/industry-practice` (Practice nav) copy to Foundation academic tone: removed ìlogo on a slide deckù, product-tour / essay-list digs, and stacked sales-negation phrasing.
+- Rewrote `/industry-practice` (Practice nav) copy to Foundation academic tone: removed ÔøΩlogo on a slide deckÔøΩ, product-tour / essay-list digs, and stacked sales-negation phrasing.
 - Matched adoption-ladder + Studio Pilot Kit lines on `/adopt`; calmed practice founding-outreach email subject.
 - Soft-launch honesty retained (interim Foundation, not ISO, empty modules OK, dictionary free). Deployed Pages. No commit. No Flux.
 
 ### Why
-- Founder ask: Practice section must read as precise, citeable Foundation prose ù? no passive-aggressive vendor or consultancy dunks.
+- Founder ask: Practice section must read as precise, citeable Foundation prose ÔøΩ? no passive-aggressive vendor or consultancy dunks.
 
 ### Files touched
 - `src/data/topicPages.js`
@@ -707,7 +1190,7 @@
 - Soft-launch honesty preserved (interim Foundation, not ISO; empty modules OK; no invented keys). Deployed Pages. No commit. No Flux.
 
 ### Why
-- Founder YES: user-friendly explainer for LAs / students / procurement ù? Foundation education path, not apex Hub dump; public copy says ìplain languageù, not ìdumbed downù.
+- Founder YES: user-friendly explainer for LAs / students / procurement ÔøΩ? Foundation education path, not apex Hub dump; public copy says ÔøΩplain languageÔøΩ, not ÔøΩdumbed downÔøΩ.
 
 ### Files touched
 - `src/data/topicPages.js`
@@ -723,7 +1206,7 @@
 
 ### Follow-ups / blockers
 - Schema portal deploy picks up dictionary.html notice.
-- Apex already deep-links Industry & practice; optional dedicated ìplain languageù footer link later.
+- Apex already deep-links Industry & practice; optional dedicated ÔøΩplain languageÔøΩ footer link later.
 
 ### Links
 - Live: https://landscapearchive.org/industry-practice#in-plain-language
@@ -764,7 +1247,7 @@
 ---
 
 ### Did
-- Expanded `/industry-practice` into education path: dictionary ù? Studio Pilot ù? Evidence Checker ù? draft consultation; free grammar / paid fill honesty; three thin learning modules.
+- Expanded `/industry-practice` into education path: dictionary ÔøΩ? Studio Pilot ÔøΩ? Evidence Checker ÔøΩ? draft consultation; free grammar / paid fill honesty; three thin learning modules.
 - Dictionary gravity: homepage Specification + Commercial actions, footer Open field dictionary, Studio Pilot citation loop + copy-paste brief.
 - Recent updates title refreshed; smoke + FOUR_DEPLOYMENTS criteria tightened.
 - Deployed Pages. No commit. No Flux.
@@ -832,7 +1315,7 @@
 **Status:** done
 
 ### Did
-- Added `npm run smoke:org` HTTP checks: home, `/adopt` Studio Pilot Kit, withdrawn Field Notes 301ù?/articles, `/recent-updates.json`, Evidence Checker, soft-launch honesty scan (no Hub ops / DocuSign / Workbench leaks).
+- Added `npm run smoke:org` HTTP checks: home, `/adopt` Studio Pilot Kit, withdrawn Field Notes 301ÔøΩ?/articles, `/recent-updates.json`, Evidence Checker, soft-launch honesty scan (no Hub ops / DocuSign / Workbench leaks).
 - Gated `npm run deploy` via `scripts/deploy-org-gated.mjs` (escape: `SKIP_ORG_SMOKES=1` or `deploy:unsafe`).
 - Updated `docs/ops/FOUR_DEPLOYMENTS_SMOKE.md`. Ran smoke **9/9**. No Pages deploy (scripts/docs only). No commit. No Flux.
 
@@ -860,14 +1343,14 @@
 **Status:** done
 
 ### Did
-- Shipped Studio Pilot Kit as `/adopt#studio-pilot` (not a separate `/practice/` route ù? Adopt already owns procurement + validator path).
-- Copy-paste studio brief + three core links (schema portal validator, Evidence Checker, procurement sentence); gaps ù? draft consultation; optional before/after fixtures pointer.
+- Shipped Studio Pilot Kit as `/adopt#studio-pilot` (not a separate `/practice/` route ÔøΩ? Adopt already owns procurement + validator path).
+- Copy-paste studio brief + three core links (schema portal validator, Evidence Checker, procurement sentence); gaps ÔøΩ? draft consultation; optional before/after fixtures pointer.
 - Soft-launch honesty: interim Foundation, open reference only, empty modules OK, no Hub/Vault/Workbench marketing.
 - Wired discoverability: adopt intro CTA + TOC, footer Open standard link, downloads index entry, Recent updates one-liner.
 - Deployed landscapearchive-org Pages. No commit. No Flux.
 
 ### Why
-- Founder YES to Studio Pilot Kit from soft-launch advisory ù? practice-facing handout without inventing registry keys or republishing withdrawn Field Notes.
+- Founder YES to Studio Pilot Kit from soft-launch advisory ÔøΩ? practice-facing handout without inventing registry keys or republishing withdrawn Field Notes.
 
 ### Files touched
 - `src/data/adoptContent.js`
@@ -897,7 +1380,7 @@
 ### Did
 - Removed published Field Notes *Before and after: a sanitised conformance case study* and *Messy landscape metadata and sustainability reporting appendix risk* from `articles.js`.
 - Dropped matching homepage Recent updates rows; LinkedIn marketing copy now points at IFRS/AASB crosswalks only.
-- 301 redirects from withdrawn slugs ù? `/articles`; updated soft-launch smoke checklist.
+- 301 redirects from withdrawn slugs ÔøΩ? `/articles`; updated soft-launch smoke checklist.
 - Deployed landscapearchive-org Pages.
 
 ### Why
@@ -969,12 +1452,12 @@
 **Status:** done
 
 ### Did
-- Renamed essay title from *A shared vocabulary for a fragmented profession* ù? *A shared vocabulary for the profession* (card/H1 source in `articles.js`).
-- Essay body and dek left unchanged (dek already avoided ìfragmentedù).
+- Renamed essay title from *A shared vocabulary for a fragmented profession* ÔøΩ? *A shared vocabulary for the profession* (card/H1 source in `articles.js`).
+- Essay body and dek left unchanged (dek already avoided ÔøΩfragmentedÔøΩ).
 - Deployed `landscapearchive-org` **`7ccd775d`**. No commit. No la-frontend mirror of this title.
 
 ### Why
-- Follow-up to dropping the Field Notes index fragmentation teaser: surface chrome should not still lead with ìfragmented.ù
+- Follow-up to dropping the Field Notes index fragmentation teaser: surface chrome should not still lead with ÔøΩfragmented.ÔøΩ
 
 ### Files touched
 - `src/data/articles.js`
@@ -996,12 +1479,12 @@
 **Status:** done
 
 ### Did
-- Removed Field Notes index lead blurb that framed the profession as ìfragmentedù (redundant with H1 + essay deks).
+- Removed Field Notes index lead blurb that framed the profession as ÔøΩfragmentedÔøΩ (redundant with H1 + essay deks).
 - Left Field Notes article bodies and titles untouched (including *A shared vocabulary for a fragmented profession*).
 - Deployed `landscapearchive-org` **`f22dc5ad`**. No commit.
 
 ### Why
-- Soft-launch institutional tone: avoid marketing ìfragmentationù framing on the index teaser; essay titles stay as published editorial.
+- Soft-launch institutional tone: avoid marketing ÔøΩfragmentationÔøΩ framing on the index teaser; essay titles stay as published editorial.
 
 ### Files touched
 - `src/pages/articles.astro`
@@ -1023,7 +1506,7 @@
 
 ### Did
 - Disabled pixel mosaic chrome and portal entrance animations site-wide (solid header/footer; no ambient waves).
-- Tightened public copy on home, governance, purpose, charter, awards, contact, support, truth-tellers; removed promo eyebrows / hero stats / ìFive standards, one argumentù framing.
+- Tightened public copy on home, governance, purpose, charter, awards, contact, support, truth-tellers; removed promo eyebrows / hero stats / ÔøΩFive standards, one argumentÔøΩ framing.
 - Shortened draft banner; Field Notes / articles untouched.
 - Deployed `landscapearchive-org` **`d7e141b1`**. No commit.
 
@@ -1047,15 +1530,15 @@
 
 ---
 
-## 2026-07-12 - Private /vault gate ù? vault.landscapearchive.org
+## 2026-07-12 - Private /vault gate ÔøΩ? vault.landscapearchive.org
 
 **Scope:** vault-privacy, redirects, pages-deploy
 **Status:** done
 
 ### Did
-- Added noindex `/vault` Astro redirect + `public/_redirects` for `/vault` and `/vault/*` ù? `https://vault.landscapearchive.org` (Access-gated SPA on `m-laririt-m`).
+- Added noindex `/vault` Astro redirect + `public/_redirects` for `/vault` and `/vault/*` ÔøΩ? `https://vault.landscapearchive.org` (Access-gated SPA on `m-laririt-m`).
 - robots.txt Disallow `/vault`; `_headers` noindex + no-referrer; sitemap filter excludes `/vault`.
-- README notes Vault is not Foundation marketing and must not appear in public nav (`SITE_NAV_LINKS` unchanged ù? no Vault link).
+- README notes Vault is not Foundation marketing and must not appear in public nav (`SITE_NAV_LINKS` unchanged ÔøΩ? no Vault link).
 - Deployed `landscapearchive-org` **`902ff8fb`**. No commit.
 
 ### Why
@@ -1081,7 +1564,7 @@
 **Status:** done
 
 ### Did
-- Documented permanent-ID namespace `https://w3id.org/tlaf/` in `docs/FOUNDATION_CHARTER_AND_AWARDS.md` (scheme root `Ö/tlaf/185`); note that `/tla/` is Total Learning Architecture, not Foundation.
+- Documented permanent-ID namespace `https://w3id.org/tlaf/` in `docs/FOUNDATION_CHARTER_AND_AWARDS.md` (scheme root `ÔøΩ/tlaf/185`); note that `/tla/` is Total Learning Architecture, not Foundation.
 
 ### Why
 - Align Foundation charter brief with the dedicated `/tlaf/` w3id registration after #6338 rejection.
@@ -1110,7 +1593,7 @@
 - Added the essay as the newest homepage / feed update (2026-07-11).
 
 ### Why
-- Month-only ìJuly 2026ù labels were too coarse; day dates make the Whatís new strip scannable. Pillars needed a short reflective public home beyond the governance table.
+- Month-only ÔøΩJuly 2026ÔøΩ labels were too coarse; day dates make the WhatÔøΩs new strip scannable. Pillars needed a short reflective public home beyond the governance table.
 
 ### Files touched
 - `src/data/recentPublicUpdates.js`
@@ -1126,7 +1609,7 @@
 - https://landscapearchive.org/articles/four-things-land-art-technology-data
 - https://landscapearchive.org/recent-updates.json
 - https://landscapearchive.org/governance#cultural-pillars
-- Deploy: `986c6db6` ù? https://986c6db6.landscapearchive-org.pages.dev
+- Deploy: `986c6db6` ÔøΩ? https://986c6db6.landscapearchive-org.pages.dev
 
 ---
 
@@ -1166,7 +1649,7 @@
 **Status:** done
 
 ### Did
-- Added founder-facing one-pager `docs/FOUNDATION_CHARTER_AND_AWARDS.md`: public trust layer (art ù? land ù? technology ù? data), product-as-instrument vs Foundation-as-charter, four cultural pillars, awards strands (Evidence / Instrument / Form / Offset) with anti-silo inclusion guidance.
+- Added founder-facing one-pager `docs/FOUNDATION_CHARTER_AND_AWARDS.md`: public trust layer (art ÔøΩ? land ÔøΩ? technology ÔøΩ? data), product-as-instrument vs Foundation-as-charter, four cultural pillars, awards strands (Evidence / Instrument / Form / Offset) with anti-silo inclusion guidance.
 - Aligned explicitly with live `/founding-charter`, `/governance` (five Standards), and `/awards` (detailed categories in preparation); no public UI change.
 
 ### Why
@@ -1182,7 +1665,7 @@
 
 ### Links
 - Doc: `docs/FOUNDATION_CHARTER_AND_AWARDS.md`
-- Live: https://landscapearchive.org/awards ∑ https://landscapearchive.org/founding-charter ∑ https://landscapearchive.org/governance
+- Live: https://landscapearchive.org/awards ÔøΩ https://landscapearchive.org/founding-charter ÔøΩ https://landscapearchive.org/governance
 
 ---
 
@@ -1216,11 +1699,11 @@
 **Status:** done
 
 ### Did
-- Added footer **Foundation tools** column (labelled *Foundation tools ù? not Landscape Archive Hub*) with open artefacts only: TLA-185 schema pack, field registry preview JSON, open-pack zip, adopt kit, charter, UK crosswalk, Evidence Checker, and `/downloads` index.
+- Added footer **Foundation tools** column (labelled *Foundation tools ÔøΩ? not Landscape Archive Hub*) with open artefacts only: TLA-185 schema pack, field registry preview JSON, open-pack zip, adopt kit, charter, UK crosswalk, Evidence Checker, and `/downloads` index.
 - Published `/downloads` (open artefacts index) and `/evidence-checker` (client-side inspector for TLA-185 JSON and Archive Audit Pack `.tlaa`).
 - Inspector refuses commercial Landscape Archive Package (`.tla` / `landscape-archive.tla.json` / `.rfa`) and encrypted `.lapkg` (no decrypt); files stay in-browser.
 - Bundled `public/foundation-wing/tla185-open-pack.zip` (preview JSON + crosswalk MDs + draft constitution).
-- Homepage ìWhatís newù item; README deploy notes for downloads/checker.
+- Homepage ÔøΩWhatÔøΩs newÔøΩ item; README deploy notes for downloads/checker.
 
 ### Why
 - Auditors and adopters need a clear Foundation-side download surface and a lightweight open-package inspector without conflating Hub / commercial `.tla` delivery.
@@ -1256,11 +1739,11 @@
 ### Did
 - Restored white media panel (`#ffffff`) on the homepage EOI popup.
 - Confirmed `/images/director-invite-globe-dots.png` is black dots + alpha on transparent; render without `filter: invert(1)` so the globe reads black-on-white.
-- Kept the shorter copy (no descriptive lead under ìHelp set the standardù).
+- Kept the shorter copy (no descriptive lead under ÔøΩHelp set the standardÔøΩ).
 - Updated `docs/DIRECTOR_APPLICATIONS.md` popup notes.
 
 ### Why
-- Prior ìblack panelù pass misread the ask: the reference is black halftone dots on white, not light dots on a black panel.
+- Prior ÔøΩblack panelÔøΩ pass misread the ask: the reference is black halftone dots on white, not light dots on a black panel.
 
 ### Files touched
 - `src/components/DirectorEasterEgg.astro`
@@ -1282,8 +1765,8 @@
 **Status:** done
 
 ### Did
-- Removed descriptive lead + Singapore italic aside under ìHelp set the standardù on the homepage EOI popup; kept eyebrow, heading, legal note, and CTAs.
-- Pointed `aria-describedby` at the legal note; tightened titleù?note spacing slightly.
+- Removed descriptive lead + Singapore italic aside under ÔøΩHelp set the standardÔøΩ on the homepage EOI popup; kept eyebrow, heading, legal note, and CTAs.
+- Pointed `aria-describedby` at the legal note; tightened titleÔøΩ?note spacing slightly.
 - Globe media panel: black background (`#000`); removed `filter: invert(1)` so `/images/director-invite-globe-dots.png` shows native light dots on black.
 - Updated `docs/DIRECTOR_APPLICATIONS.md` popup notes.
 
@@ -1310,12 +1793,12 @@
 **Status:** done
 
 ### Did
-- Reframed homepage popup + `/directors/apply` as founding board / director **expression of interest** (not appointment/job offer); kept not-yet-incorporated disclaimer; added About intended Foundation + privacy notice + clearer consents; CTAs ìApply to express interestù / ìSubmit expression of interestù.
+- Reframed homepage popup + `/directors/apply` as founding board / director **expression of interest** (not appointment/job offer); kept not-yet-incorporated disclaimer; added About intended Foundation + privacy notice + clearer consents; CTAs ÔøΩApply to express interestÔøΩ / ÔøΩSubmit expression of interestÔøΩ.
 - White left panel on invite modal; `filter: invert(1)` on light-on-black globe asset so dark dots read on white.
 - Documented counsel-still-required in `docs/DIRECTOR_APPLICATIONS.md`; softened la-frontend API success/email copy to match EOI tone.
 
 ### Why
-- Comms/product hygiene toward ìas legal as possibleù without claiming compliance; mockup asked for white globe panel.
+- Comms/product hygiene toward ÔøΩas legal as possibleÔøΩ without claiming compliance; mockup asked for white globe panel.
 
 ### Files touched
 - `src/components/DirectorEasterEgg.astro`
@@ -1370,7 +1853,7 @@
 **Status:** done
 
 ### Did
-- Added smaller italic second line under London/DC invite copy: ìor anywhere else, perhaps Singapore.ù
+- Added smaller italic second line under London/DC invite copy: ÔøΩor anywhere else, perhaps Singapore.ÔøΩ
 - Updated `docs/DIRECTOR_APPLICATIONS.md` popup copy note; deployed org Pages.
 
 ### Why
@@ -1449,7 +1932,7 @@
 ### Links
 - Feed: https://landscapearchive.org/field-notes.json
 - Deploy: https://67907f19.landscapearchive-org.pages.dev (`npm run deploy`, commit `0f628b9`)
-- Share smoke: any article section Share button ù? hard-refresh Ctrl+Shift+R
+- Share smoke: any article section Share button ÔøΩ? hard-refresh Ctrl+Shift+R
 
 ---
 ## 2026-07-09 - Foundation browser tab title pattern

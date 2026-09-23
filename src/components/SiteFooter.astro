@@ -1,24 +1,36 @@
 ---
 import {
   ARCHIVE_ORIGIN,
-  SITE_NAV_LINKS,
-  LANDSCAPE_ARCHIVE_GEOGRAPHIC_SCOPE_NOTICE
+  FOUNDATION_MISSION,
+  LANDSCAPE_ARCHIVE_GEOGRAPHIC_SCOPE_NOTICE,
+  SITE_FOOTER_STANDARD_LINKS,
+  siteFooterFoundationLinks
 } from '../data/site.js'
 import TlaLettermark from './TlaLettermark.astro'
 import FoundationNewsletterSignup from './FoundationNewsletterSignup.astro'
 import {
-  buildFoundationCopyrightLine,
+  buildFoundationCopyrightName,
   ARCHIVE_CITATIONS_PATH,
-  FEDERATION_SCHEMA_PORTAL_URL,
+  FOUNDATION_AUTHORSHIP_NOTICE,
   FOUNDATION_HOSTING_NOTICE,
+  FOUNDATION_IP_HOLDING_NOTICE,
   FOUNDATION_LICENCE_LABEL,
+  FOUNDATION_LICENCE_NOT_ASSIGNMENT_NOTICE,
   FOUNDATION_LICENCE_SUMMARY,
   FOUNDATION_LICENCE_URL,
   OPEN_STANDARD_GITHUB_URL,
   OPEN_STANDARD_GITHUB_UNAVAILABLE_NOTICE,
-  REGISTRY_PATH,
+  TLA169_DISPLAY_ID,
+  TLA185_AUTHOR_CREDIT,
+  TLA185_DISPLAY_ID,
   isOpenStandardGithubPubliclyAvailable
 } from '../data/foundationWing.js'
+import {
+  TLAVIS_DISPLAY_ID,
+  TLAVIS_LICENCE_LABEL,
+  TLAVIS_LICENCE_URL,
+  TLAVIS_PATH
+} from '../data/tlaVis.js'
 import {
   FOUNDATION_DOWNLOAD_FOOTER_LINKS,
   FOUNDATION_SELF_SERVE_TOOLS_PAUSED,
@@ -27,9 +39,19 @@ import {
   FOUNDATION_TOOLS_PAUSED_NOTICE
 } from '../data/foundationDownloads.js'
 import { LICENCE_PATH } from '../data/licenceScopeContent.js'
+import {
+  FOUNDATION_FAQ_PATH,
+  FOUNDATION_PRIVACY_PATH,
+  FOUNDATION_TERMS_PATH
+} from '../data/foundationLegalPages.js'
+import {
+  ARCHIVE_MEMBERS_BOARD_URL,
+  ARCHIVE_MEMBERS_LEARNING_URL,
+  ORG_SIGN_IN_PATH
+} from '../data/memberAccess.js'
 
 const year = new Date().getFullYear()
-const copyrightLine = buildFoundationCopyrightLine(year)
+const copyrightName = buildFoundationCopyrightName(year)
 const githubAvailable = isOpenStandardGithubPubliclyAvailable()
 ---
 
@@ -38,18 +60,24 @@ const githubAvailable = isOpenStandardGithubPubliclyAvailable()
     <div class="site-footer__brand">
       <TlaLettermark class="site-footer__mark" size={34} title="The Landscape Archive Foundation" />
       <p class="site-footer__name">The Landscape Archive Foundation</p>
-      <p class="site-footer__licence">
-        {FOUNDATION_LICENCE_SUMMARY} Published under
-        <a href={FOUNDATION_LICENCE_URL} rel="license noopener" target="_blank">{FOUNDATION_LICENCE_LABEL}</a>.
-        {' '}
-        <a href={LICENCE_PATH}>Licence &amp; scope</a>.
-      </p>
+      <p class="site-footer__mission">{FOUNDATION_MISSION}</p>
+      <aside class="site-footer__licence-panel" aria-labelledby="footer-licence-heading">
+        <h2 id="footer-licence-heading" class="site-footer__licence-title">Licence &amp; scope</h2>
+        <p class="site-footer__licence">
+          {FOUNDATION_LICENCE_SUMMARY} {TLA185_DISPLAY_ID} / {TLA169_DISPLAY_ID} are published under
+          <a href={FOUNDATION_LICENCE_URL} rel="license noopener" target="_blank">{FOUNDATION_LICENCE_LABEL}</a>;
+          <a href={TLAVIS_PATH}>{TLAVIS_DISPLAY_ID}</a> under
+          <a href={TLAVIS_LICENCE_URL} rel="license noopener" target="_blank">{TLAVIS_LICENCE_LABEL}</a>.
+          {' '}{TLA185_AUTHOR_CREDIT}
+        </p>
+        <a class="site-footer__licence-cta" href={LICENCE_PATH}>Read the full licence page</a>
+      </aside>
       <FoundationNewsletterSignup />
     </div>
 
     <nav class="site-footer__col" aria-label="Foundation">
       <h2 class="site-footer__heading">Foundation</h2>
-      {SITE_NAV_LINKS.filter((link) => !link.hidden).map((link) => (
+      {siteFooterFoundationLinks().map((link) => (
         <a href={link.href} data-member-only={link.requiresLogin ? '' : undefined} hidden={link.requiresLogin ? true : undefined}>
           {link.label}
         </a>
@@ -67,21 +95,15 @@ const githubAvailable = isOpenStandardGithubPubliclyAvailable()
           </span>
         )
       }
-      <a href={FEDERATION_SCHEMA_PORTAL_URL} rel="noopener" target="_blank">Schema portal</a>
-      <a href={`${FEDERATION_SCHEMA_PORTAL_URL}/dictionary`} rel="noopener" target="_blank">Open field dictionary</a>
-      <a href="/adopt">Adopt the standard</a>
-      <a href="/adopt#studio-pilot">Studio Pilot Kit</a>
-      <a href="/industry-practice">Industry &amp; practice</a>
-      <a href="/industry-practice#in-plain-language">Dictionary in plain language</a>
-      <a href={REGISTRY_PATH}>Field registry</a>
-      <a href="/standards">Draft orbits (SYN / EVID / ML)</a>
-      <a href="/governance#standards-constellation">Standards constellation</a>
-      <a href="/governance#institutional-asks">Institutional asks (EBDA / ELDX)</a>
-      <a href="/governance#draft-consultation">Draft consultation</a>
-      <a href="/propose-term">Propose a dictionary term</a>
-      <a href="/governance#citation-guidance">Citation guidance</a>
-      <a href="/governance#founding-alliance">Founding alliance</a>
-      <a href="/volunteers#technical-reviewers">Technical reviewers</a>
+      {SITE_FOOTER_STANDARD_LINKS.map((link) => (
+        <a
+          href={link.href}
+          rel={link.external ? 'noopener' : undefined}
+          target={link.external ? '_blank' : undefined}
+        >
+          {link.label}
+        </a>
+      ))}
     </nav>
 
     <nav class="site-footer__col" aria-label="Foundation tools downloads">
@@ -107,20 +129,45 @@ const githubAvailable = isOpenStandardGithubPubliclyAvailable()
     <nav class="site-footer__col" aria-label="Commercial">
       <h2 class="site-footer__heading">Landscape Archive</h2>
       <a href={ARCHIVE_ORIGIN} rel="noopener" target="_blank">Commercial site</a>
+      <a href={ARCHIVE_MEMBERS_BOARD_URL} rel="noopener" target="_blank">Members board</a>
+      <a href={ARCHIVE_MEMBERS_LEARNING_URL} rel="noopener" target="_blank">Members learning</a>
       <a href="/seal-verifier">Archive Seal</a>
       <a href="/foundation-approved">Foundation Approved</a>
       <a href={`${ARCHIVE_ORIGIN}/authorised`} rel="noopener" target="_blank">Authorised organisations</a>
       <a href={`${ARCHIVE_ORIGIN}/archive-seal`} rel="noopener" target="_blank">Purchase Archive Seal</a>
       <a href={`${ARCHIVE_ORIGIN}/shop`} rel="noopener" target="_blank">Products & licensing</a>
       <a href={ARCHIVE_CITATIONS_PATH} rel="noopener" target="_blank">Citation guidance</a>
-      <a href="/support">Support status</a>
+      <a href="/support">Support the standard</a>
     </nav>
   </div>
 
   <div class="page site-footer__base">
-    <p class="site-footer__notice">{FOUNDATION_HOSTING_NOTICE}</p>
-    <p class="site-footer__notice">{LANDSCAPE_ARCHIVE_GEOGRAPHIC_SCOPE_NOTICE}</p>
-    <p class="site-footer__copy">{copyrightLine}</p>
+    <details class="site-footer__disclaimer">
+      <summary class="site-footer__disclaimer-summary">
+        <span class="site-footer__copy">{copyrightName}</span>
+        <span class="site-footer__legal-sep" aria-hidden="true">·</span>
+        <span class="site-footer__disclaimer-label">Disclaimer</span>
+      </summary>
+      <div class="site-footer__disclaimer-body">
+        <p class="site-footer__notice">{FOUNDATION_HOSTING_NOTICE}</p>
+        <p class="site-footer__notice">{FOUNDATION_AUTHORSHIP_NOTICE}</p>
+        <p class="site-footer__notice">{TLA185_AUTHOR_CREDIT}</p>
+        <p class="site-footer__notice">{FOUNDATION_IP_HOLDING_NOTICE}</p>
+        <p class="site-footer__notice">{FOUNDATION_LICENCE_NOT_ASSIGNMENT_NOTICE}</p>
+        <p class="site-footer__notice">{LANDSCAPE_ARCHIVE_GEOGRAPHIC_SCOPE_NOTICE}</p>
+      </div>
+    </details>
+    <p class="site-footer__legal-row">
+      <a href={FOUNDATION_PRIVACY_PATH}>Privacy</a>
+      <span class="site-footer__legal-sep" aria-hidden="true">·</span>
+      <a href={FOUNDATION_TERMS_PATH}>Terms</a>
+      <span class="site-footer__legal-sep" aria-hidden="true">·</span>
+      <a href={FOUNDATION_FAQ_PATH}>FAQ</a>
+      <span class="site-footer__legal-sep" aria-hidden="true">·</span>
+      <a href={LICENCE_PATH}>Licence</a>
+      <span class="site-footer__legal-sep" aria-hidden="true">·</span>
+      <a href={ORG_SIGN_IN_PATH}>Sign in</a>
+    </p>
   </div>
 </footer>
 
@@ -155,11 +202,51 @@ const githubAvailable = isOpenStandardGithubPubliclyAvailable()
     color: #ffffff;
   }
 
+  .site-footer__mission {
+    margin: 0 0 0.35rem;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: #eef2ee;
+  }
+
+  .site-footer__licence-panel {
+    margin: 0.85rem 0 0;
+    padding: 0.85rem 0.95rem 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-left: 4px solid #ffffff;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .site-footer__licence-title {
+    margin: 0 0 0.45rem;
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #ffffff;
+  }
+
   .site-footer__licence {
-    font-size: 0.82rem;
+    font-size: 0.92rem;
     line-height: 1.55;
-    color: #c4cfc6;
+    color: #f3f6f3;
     margin: 0;
+  }
+
+  .site-footer__licence-cta {
+    display: inline-block;
+    margin-top: 0.7rem;
+    color: #ffffff;
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+
+  .site-footer__licence-cta:hover {
+    color: #ffffff;
   }
 
   .site-footer__col {
@@ -224,6 +311,96 @@ const githubAvailable = isOpenStandardGithubPubliclyAvailable()
     margin: 0;
     font-size: 0.74rem;
     color: #a9b8ac;
+  }
+
+  .site-footer__legal-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 0.55rem;
+    margin: 0;
+    font-size: 0.74rem;
+    color: #a9b8ac;
+    width: 100%;
+  }
+
+  .site-footer__legal-row a {
+    color: #dfe6e0;
+    text-decoration: none;
+  }
+
+  .site-footer__legal-row a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+
+  .site-footer__legal-sep {
+    opacity: 0.45;
+    user-select: none;
+  }
+
+  .site-footer__disclaimer {
+    flex: 1 1 18rem;
+    min-width: min(100%, 18rem);
+    margin: 0;
+  }
+
+  .site-footer__disclaimer-summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 0.55rem;
+    cursor: pointer;
+    list-style: none;
+    color: #a9b8ac;
+    font-size: 0.74rem;
+    line-height: 1.5;
+  }
+
+  .site-footer__disclaimer-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .site-footer__disclaimer-summary::marker {
+    content: '';
+  }
+
+  .site-footer__disclaimer-label {
+    color: #dfe6e0;
+  }
+
+  .site-footer__disclaimer-summary:hover .site-footer__disclaimer-label,
+  .site-footer__disclaimer-summary:focus-visible .site-footer__disclaimer-label {
+    color: #ffffff;
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+
+  .site-footer__disclaimer-summary:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 3px;
+  }
+
+  .site-footer__disclaimer-body {
+    display: grid;
+    gap: 0.55rem;
+    margin-top: 0.7rem;
+  }
+
+  .site-footer__disclaimer-body .site-footer__notice {
+    max-width: 46rem;
+  }
+
+  .site-footer__legal-row {
+    width: auto;
+    flex: 0 1 auto;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-footer__disclaimer-body {
+      transition: none;
+    }
   }
 
   a[rel~='license'] {

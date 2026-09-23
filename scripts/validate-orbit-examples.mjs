@@ -106,6 +106,21 @@ const ORBITS = [
     schema: 'public/schemas/orbits/tla-syn.required.schema.json'
   },
   {
+    slug: 'tla-syn-teaching-lod100',
+    example: 'public/examples/lod100-synthetic-provenance/tla-syn-workbench-lod100.json',
+    schema: 'public/schemas/orbits/tla-syn.required.schema.json'
+  },
+  {
+    slug: 'tla-lod-teaching-concept',
+    example: 'public/examples/lod100-synthetic-provenance/tla-lod-concept-gate.json',
+    schema: 'public/schemas/orbits/tla-lod.required.schema.json'
+  },
+  {
+    slug: 'tla-evid-teaching-schedule',
+    example: 'public/examples/before-after-conformance/tla-evid-schedule-qa.json',
+    schema: 'public/schemas/orbits/tla-evid.required.schema.json'
+  },
+  {
     slug: 'tla-evid',
     example: 'public/examples/orbits/tla-evid-example.json',
     schema: 'public/schemas/orbits/tla-evid.required.schema.json'
@@ -114,6 +129,46 @@ const ORBITS = [
     slug: 'tla-ml',
     example: 'public/examples/orbits/tla-ml-example.json',
     schema: 'public/schemas/orbits/tla-ml.required.schema.json'
+  },
+  {
+    slug: 'tla-sub',
+    example: 'public/examples/orbits/tla-sub-example.json',
+    schema: 'public/schemas/orbits/tla-sub.required.schema.json'
+  },
+  {
+    slug: 'tla-life',
+    example: 'public/examples/orbits/tla-life-example.json',
+    schema: 'public/schemas/orbits/tla-life.required.schema.json'
+  },
+  {
+    slug: 'tla-care',
+    example: 'public/examples/orbits/tla-care-example.json',
+    schema: 'public/schemas/orbits/tla-care.required.schema.json'
+  },
+  {
+    slug: 'tla-soil',
+    example: 'public/examples/orbits/tla-soil-example.json',
+    schema: 'public/schemas/orbits/tla-soil.required.schema.json'
+  },
+  {
+    slug: 'tla-hydro',
+    example: 'public/examples/orbits/tla-hydro-example.json',
+    schema: 'public/schemas/orbits/tla-hydro.required.schema.json'
+  },
+  {
+    slug: 'tla-perf',
+    example: 'public/examples/orbits/tla-perf-example.json',
+    schema: 'public/schemas/orbits/tla-perf.required.schema.json'
+  },
+  {
+    slug: 'tla-lod',
+    example: 'public/examples/orbits/tla-lod-example.json',
+    schema: 'public/schemas/orbits/tla-lod.required.schema.json'
+  },
+  {
+    slug: 'tla-truth',
+    example: 'public/examples/orbits/tla-truth-example.json',
+    schema: 'public/schemas/orbits/tla-truth.required.schema.json'
   }
 ]
 

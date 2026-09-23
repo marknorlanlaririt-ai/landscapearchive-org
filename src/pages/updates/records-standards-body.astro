@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import DocsSection from '../../components/DocsSection.astro'
+import { RECORDS_STANDARDS_UPDATE, RECORDS_STANDARDS_UPDATE_PATH } from '../../data/foundationUpdates.js'
+
+const update = RECORDS_STANDARDS_UPDATE
+---
+
+<BaseLayout
+  title={update.title}
+  description={update.description}
+  path={RECORDS_STANDARDS_UPDATE_PATH}
+>
+  <div class="page update">
+    <div class="update__intro prose">
+      <p class="update__kicker">Foundation Update</p>
+      <p class="update__date">
+        <time datetime={update.date}>22 August 2026</time>
+      </p>
+      <h1>{update.title}</h1>
+      <p class="update__lead">{update.description}</p>
+    </div>
+
+    {update.sections.map((section) => (
+      <DocsSection {...section} sharePagePath={RECORDS_STANDARDS_UPDATE_PATH} />
+    ))}
+
+    <div class="action-row">
+      <a class="btn btn--primary" href="/founding-charter#draft-objects">Draft objects</a>
+      <a class="btn" href="/governance#draft-mission">Mission</a>
+      <a class="btn" href="/">Overview</a>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .update__intro {
+    padding-block: clamp(2.6rem, 6vw, 4rem) 0.5rem;
+  }
+
+  .update__kicker {
+    margin: 0 0 0.45rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-faint, var(--ink-soft));
+  }
+
+  .update__date {
+    margin: 0 0 0.85rem;
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+  }
+
+  .update__lead {
+    font-size: 1.15rem;
+    color: var(--ink-soft);
+    max-width: 40rem;
+  }
+
+  .action-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    padding: 0.5rem 0 3rem;
+  }
+</style>

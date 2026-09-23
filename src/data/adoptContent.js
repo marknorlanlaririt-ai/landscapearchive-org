@@ -34,6 +34,80 @@ export const ADOPT_SYLLABUS_SENTENCE =
 export const ADOPT_TENDER_MICRO_CLAUSE =
   'Landscape metadata interchange shall reference the open TLA-185 registry at schema.landscapearchive.org (CC BY-NC-ND 4.0). Commercial Library, Hub, Studio+™, and Archive Seal remain separately licensed where the tender requires Archive-attested packages from an authorised organisation.'
 
+const INSTITUTION_JOIN_ANCHOR_URL = 'https://landscapearchive.org/adopt#institution-join'
+const START_HERE_ANCHOR_URL = 'https://landscapearchive.org/adopt#start-here'
+
+/**
+ * Institute / professional-body join brief.
+ * Same published keys; local binding. Empty stays empty.
+ */
+export function formatInstitutionJoinKitPlainText() {
+  return [
+    'INSTITUTION JOIN KIT — open TLA-185 reference',
+    'The Landscape Archive Foundation (interim stewardship pending incorporation)',
+    '',
+    'PURPOSE',
+    'A national institute, university standards office, or municipal landscape unit',
+    'cites one international dictionary and binds local flora, climate products, and',
+    'procurement rules to published field IDs. One dictionary; local binding.',
+    'Australia is origin and live commercial fill.',
+    '',
+    'WHICH DOOR',
+    '1. Institute — this kit, then TLA Institute (desktop).',
+    '2. Studio / practice — Studio Pilot Kit (cite one brief).',
+    '3. Model plants — on the Australian Hub.',
+    '4. Buy AU fill — Membership / Library on landscapearchive.com.au.',
+    `   Map: ${START_HERE_ANCHOR_URL}`,
+    '',
+    'WHAT THE INSTITUTION HOLDS',
+    '1. Cite TLA-185 as published (schema.landscapearchive.org/dictionary, CC BY-NC-ND 4.0).',
+    '2. Use published keys only: species key, taxon ID, quantity, climate claim slots,',
+    '   LOD, cultural sensitivity, and the rest of TLA-185 / TLA-169.',
+    '3. Bind a Layer-2 jurisdiction pack (country / subnational codes, dataset pointers,',
+    '   disclosure crosswalk). AU is the reference pack; others are starters.',
+    '4. Nursery lists, municipal standing, cultural protocol, and professional',
+    '   sign-off stay with the local profession.',
+    '5. Teach the four-way line: local inspect ≠ Archive Seal ≠ Foundation Approved',
+    '   ≠ government approval.',
+    '6. If a term is missing, propose it into the one dictionary.',
+    '',
+    'MANDATED DELIVERABLE (choose one)',
+    '1. Cite the open field dictionary URL in an institute brief, policy note, or RFQ.',
+    '2. Cite the published procurement sentence in an institute brief or tender appendix.',
+    '3. Document one mapping gap, or a proposed pack binding, for draft consultation.',
+    '',
+    'REMAP RULE',
+    'Empty stays empty. Claims occupy published slots. Teaching examples that use',
+    'Australian taxa illustrate fill. The remap rule applies in every jurisdiction.',
+    '',
+    'SCOPE',
+    '• Commercial Library and overseas Hubs remain AU Hub licences.',
+    '• Institute standing stays with the institute.',
+    '• ISO / buildingSMART / OGC remain Layer 3 — future work for an incorporated Foundation.',
+    '• Nursery lists, cultural authority, and professional sign-off stay local.',
+    '',
+    'OPTIONAL AND SEPARATE',
+    'Citing TLA-185 is free. Commercial Library, Hub, Studio+™, and Archive Seal stay',
+    'on the Australian Hub (landscapearchive.com.au) as separately licensed products.',
+    '',
+    'CORE LINKS',
+    `• Which door: ${START_HERE_ANCHOR_URL}`,
+    `• Institution Join Kit: ${INSTITUTION_JOIN_ANCHOR_URL}`,
+    `• One international dictionary: https://landscapearchive.org/governance#one-dictionary`,
+    `• Open field dictionary: ${SCHEMA_PORTAL_URL}/dictionary`,
+    '• Jurisdiction packs: https://landscapearchive.org/jurisdiction-packs',
+    '• Propose a dictionary term: https://landscapearchive.org/propose-term',
+    '• Licence & scope: https://landscapearchive.org/licence',
+    `• Procurement sentence: ${PROCUREMENT_ANCHOR_URL}`,
+    '• Studio Pilot Kit (practices): https://landscapearchive.org/adopt#studio-pilot',
+    '',
+    'Desktop (optional, offline): TLA Institute, TLA Dictionary, TLA Procurement,',
+    'TLA Evidence, TLA Teaching. Local inspect remains a local file check.',
+    '',
+    `Institution Join Kit page: ${INSTITUTION_JOIN_ANCHOR_URL}`
+  ].join('\n')
+}
+
 const EVIDENCE_CHECKER_URL = 'https://landscapearchive.org/evidence-checker'
 const PROCUREMENT_ANCHOR_URL = 'https://landscapearchive.org/adopt#procurement-sentence'
 const SYLLABUS_ANCHOR_URL = 'https://landscapearchive.org/adopt#syllabus-methods'
@@ -61,13 +135,14 @@ export function formatStudioPilotBriefPlainText() {
     '3. Document one mapping gap against the draft registry (send to draft consultation).',
     '',
     'NOTE',
-    'Self-serve validator and Evidence Checker tools are paused pending stewardship clarity.',
-    'Draft dictionary and registry remain available for citation.',
+    'Public validator and Evidence Checker inspect files locally. They are not Archive Seal,',
+    'Foundation Approved, or government approval. Draft dictionary and registry remain available for citation.',
     '',
     'CORE LINKS',
     `• Open field dictionary (free grammar): ${SCHEMA_PORTAL_URL}/dictionary`,
     `• Schema manifest (draft): ${SCHEMA_MANIFEST_URL}`,
-    `• Evidence Checker status (paused): ${EVIDENCE_CHECKER_URL}`,
+    `• Evidence Checker: ${EVIDENCE_CHECKER_URL}`,
+    `• Public validator: ${SCHEMA_PORTAL_URL}/validate`,
     `• Licence & scope: https://landscapearchive.org/licence`,
     `• Procurement sentence: ${PROCUREMENT_ANCHOR_URL}`,
     `• Syllabus / methods line: ${SYLLABUS_ANCHOR_URL}`,
@@ -77,10 +152,10 @@ export function formatStudioPilotBriefPlainText() {
     `• Dictionary & schema in plain language: https://landscapearchive.org/industry-practice#in-plain-language`,
     `• Procurement / RFQ checklist: https://landscapearchive.org/industry-practice#rfq-checklist`,
     '',
-    'PRACTICE CITATION LOOP (honest path while validators are paused)',
+    'PRACTICE CITATION LOOP',
     'Cite the open field dictionary → paste one procurement sentence into a deliverable',
     '→ document any mapping gap for draft consultation. Do not invent registry field keys.',
-    'When self-serve validators return, re-add structural check + Evidence Checker inspect.',
+    'Optional: run a local structural check in the public validator or Evidence Checker.',
     '',
     'PROCUREMENT REFERENCE LANGUAGE (verbatim or adapt)',
     ADOPT_PROCUREMENT_SENTENCE,
@@ -89,9 +164,10 @@ export function formatStudioPilotBriefPlainText() {
     '• Empty or draft JSON Schema modules are acceptable for a pilot — document gaps;',
     '  do not invent registry field keys.',
     '• Mapping gaps → draft consultation / review pack (prefer public feedback over private forks).',
-    '• Optional teaching artefacts (messy schedule excerpt + sample open bundle):',
+        '• Optional teaching artefacts (messy schedule remap + LOD 100 synthetic provenance):',
     `  https://landscapearchive.org${BEFORE_AFTER_PACK_PATH}`,
-    '  Conformance examples only (not Field Notes essays).',
+    '  https://landscapearchive.org/examples/lod100-synthetic-provenance/',
+    '  Teaching loops only (not Field Notes essays; not Archive Seal).',
     '',
     `Studio Pilot Kit page: ${STUDIO_PILOT_ANCHOR_URL}`
   ].join('\n')
@@ -128,7 +204,7 @@ export function formatStudioPilotOutreachPlainText() {
     'I am writing from The Landscape Archive Foundation (interim stewardship pending',
     'incorporation). We publish an open field dictionary for landscape metadata interchange',
     '(TLA-185). This is free public grammar for citation — available without purchase of a',
-    'commercial product. Self-serve validators are paused for now.',
+    'commercial product. Public validator and Evidence Checker inspect files locally.',
     '',
     'Would [Studio / University] run a single Studio Pilot deliverable this term?',
     'Choose one:',
@@ -159,11 +235,40 @@ export function formatStudioPilotOutreachPlainText() {
 export function buildAdoptSections() {
   return Object.freeze([
     {
+      id: 'start-here',
+      heading: 'Which door',
+      paragraphs: [
+        'Four jobs. Four doors. One international dictionary.',
+        'Citing the grammar is free. Commercial Library, Hub, and Archive Seal stay on the Australian Hub.'
+      ],
+      bullets: [
+        '<strong>Institute</strong> — <a href="#institution-join">Institution Join Kit</a>, then TLA Institute on the desktop. Cite one dictionary; bind a jurisdiction pack.',
+        '<strong>Studio / practice</strong> — <a href="#studio-pilot">Studio Pilot Kit</a>. Cite the dictionary or procurement sentence in one brief.',
+        '<strong>Model plants</strong> — <a href="https://landscapearchive.com.au/plant-workbench">on the Australian Hub</a>.',
+        '<strong>Buy AU fill</strong> — <a href="https://landscapearchive.com.au/pricing/plans?plan=professional-membership">Professional Membership</a> on landscapearchive.com.au for commercial documentation rights and AU Library depth. Citing the grammar stays free.'
+      ],
+      actions: [
+        { label: 'Institution Join Kit', href: '#institution-join' },
+        { label: 'Studio Pilot Kit', href: '#studio-pilot' },
+        { label: 'Paste into a brief', href: '#procurement-sentence' },
+        {
+          label: 'Model plants (AU Hub)',
+          href: 'https://landscapearchive.com.au/plant-workbench',
+          external: true
+        },
+        {
+          label: 'Professional Membership (AU Hub)',
+          href: 'https://landscapearchive.com.au/pricing/plans?plan=professional-membership',
+          external: true
+        }
+      ]
+    },
+    {
       id: 'why-people-dont',
       heading: 'Why open specifications remain unused',
       paragraphs: [
         'Open metadata specifications often stall when teams lack a mandated first use case, accessible validation tooling, and procurement-ready citation language. Governance documentation alone rarely changes day-to-day export workflows when BIM, GIS, and spreadsheet tools already define their own field vocabularies.',
-        'Practical adoption requires <strong>one concrete deliverable per pilot</strong>: cite the registry in a studio brief or procurement clause, paste the published procurement sentence, and document any mapping gap for draft consultation. Interactive validators remain temporarily unavailable.'
+        'Practical adoption requires <strong>one concrete deliverable per pilot</strong>: cite the registry in a studio brief or procurement clause, paste the published procurement sentence, and document any mapping gap for draft consultation. Public validator and Evidence Checker inspect files locally — they are not Archive Seal or Foundation Approved.'
       ],
       bullets: [
         'Tooling gap — no clear download, worked example, or citation path in the first session',
@@ -190,7 +295,7 @@ export function buildAdoptSections() {
       id: 'three-steps',
       heading: 'Reference adoption path',
       paragraphs: [
-        'Follow three steps to reference the open specification. No account is required. Academic citation, studio briefs, and public-procurement reference language are free — the Foundation does not charge for the grammar. The Foundation operates under interim stewardship pending incorporation. Draft dictionary, registry, and schema documentation are available for citation; interactive validators and package inspectors are temporarily unavailable.'
+        'Follow three steps to reference the open specification. No account is required. Academic citation, studio briefs, and public-procurement reference language are free — the Foundation does not charge for the grammar. The Foundation operates under interim stewardship pending incorporation. Draft dictionary, registry, and schema documentation are available for citation. Public validator and Evidence Checker inspect files locally — they are not Archive Seal or Foundation Approved.'
       ],
       facts: [
         {
@@ -218,8 +323,8 @@ export function buildAdoptSections() {
       id: 'studio-pilot',
       heading: 'Studio Pilot Kit',
       paragraphs: [
-        'A copy-paste brief for landscape architectural studios and practices running a single pilot deliverable against the open specification — packaged for a studio handout. Full education path (dictionary → citation → consultation) lives on Industry & practice.',
-        '<strong>Open reference (draft).</strong> Empty or draft schema modules are acceptable for a pilot — document gaps and use published registry keys only. Self-serve validator and Evidence Checker tools are paused. New to the vocabulary? Start with <a href="/industry-practice#in-plain-language">dictionary &amp; schema in plain language</a>.'
+        'Studio / practice door. A copy-paste brief for one pilot deliverable against the open specification. Institutes use the <a href="#institution-join">Institution Join Kit</a>. Full education path lives on Industry &amp; practice.',
+        '<strong>Open reference (draft).</strong> Empty or draft schema modules are acceptable for a pilot — document gaps and use published registry keys only. Public validator and Evidence Checker inspect files locally. New to the vocabulary? Start with <a href="/industry-practice#in-plain-language">dictionary &amp; schema in plain language</a>.'
       ],
       facts: [
         {
@@ -229,7 +334,7 @@ export function buildAdoptSections() {
         },
         {
           label: 'Open field dictionary',
-          value: `Start with the free public grammar — ${SCHEMA_PORTAL_URL}/dictionary — do not invent registry keys`
+          value: `Start with the free public grammar — ${SCHEMA_PORTAL_URL}/dictionary — published registry keys only`
         },
         {
           label: 'Schema manifest (draft)',
@@ -237,7 +342,7 @@ export function buildAdoptSections() {
         },
         {
           label: 'Self-serve tools',
-          value: 'Validator and Evidence Checker are paused pending stewardship clarity'
+          value: 'Public validator and Evidence Checker inspect files locally — not Archive Seal or Foundation Approved'
         },
         {
           label: 'Procurement sentence',
@@ -247,21 +352,17 @@ export function buildAdoptSections() {
       bullets: [
         'Practice citation loop: cite dictionary → one procurement sentence in a deliverable → draft consultation for gaps',
         'Gaps in mapping or missing fields → draft consultation / review pack (prefer public feedback over private forks)',
-        `Optional teaching fixtures (messy schedule excerpt + sample open bundle): <a href="${BEFORE_AFTER_PACK_PATH}">${BEFORE_AFTER_PACK_PATH}</a> — draft examples`
+        `Optional teaching fixtures: <a href="${BEFORE_AFTER_PACK_PATH}">messy schedule → TLA-185 remap</a> and <a href="/examples/lod100-synthetic-provenance/">LOD 100 + TLA-SYN</a> — empty fields stay empty; generated massing stays synthetic`
       ],
       plainText: formatStudioPilotBriefPlainText(),
       plainTextLabel: 'Studio Pilot Kit — copy-paste brief',
       actions: [
-        { label: 'In plain language', href: '/industry-practice#in-plain-language' },
+        { label: 'Which door', href: '#start-here' },
         { label: 'Open field dictionary', href: `${SCHEMA_PORTAL_URL}/dictionary`, external: true },
-        { label: 'Schema manifest (draft)', href: SCHEMA_MANIFEST_URL, external: true },
-        { label: 'Licence & scope', href: '/licence' },
-        { label: 'RFQ checklist', href: '/industry-practice#rfq-checklist' },
-        { label: 'Outreach pack', href: '#studio-pilot-outreach' },
         { label: 'Procurement sentence', href: '#procurement-sentence' },
-        { label: 'Draft consultation', href: '/governance#draft-consultation' },
+        { label: 'Outreach pack', href: '#studio-pilot-outreach' },
         { label: 'Industry & practice path', href: '/industry-practice' },
-        { label: 'Before/after fixtures', href: BEFORE_AFTER_PACK_PATH }
+        { label: 'Licence & scope', href: '/licence' }
       ]
     },
     {
@@ -301,10 +402,61 @@ export function buildAdoptSections() {
       ]
     },
     {
+      id: 'institution-join',
+      heading: 'Institution Join Kit',
+      paragraphs: [
+        'Institute door. See <a href="#start-here">which door</a>. The institution cites <strong>one international dictionary</strong> and binds local flora, climate products, and procurement rules to published field IDs.',
+        'Australia is origin and live commercial fill. TLA Institute is the desktop workstation (Join, Dictionary, Evidence, Procurement, Teaching). Institute standing stays with the institute.'
+      ],
+      facts: [
+        {
+          label: 'Cite the one dictionary',
+          value: `Published keys only — ${SCHEMA_PORTAL_URL}/dictionary — CC BY-NC-ND 4.0`
+        },
+        {
+          label: 'Bind a jurisdiction pack',
+          value: 'Same field IDs; local country codes, climate products, and disclosure crosswalk. AU is the reference pack; others are starters'
+        },
+        {
+          label: 'Keep the profession',
+          value: 'Nursery lists, municipal standing, cultural protocol, and professional sign-off stay with the local institute'
+        },
+        {
+          label: 'Four-way line',
+          value: 'Local inspect ≠ Archive Seal ≠ Foundation Approved ≠ government approval'
+        },
+        {
+          label: 'Missing term',
+          value: 'Propose the term into the one dictionary'
+        }
+      ],
+      bullets: [
+        'Mandated deliverable: cite the dictionary URL, or the procurement sentence, or document one mapping / pack-binding gap',
+        'Remap rule: empty stays empty; claims occupy published slots — the rule applies in every jurisdiction',
+        'Citing TLA-185 is free. Commercial Library, Hub, and Archive Seal remain AU Hub licences',
+        'Layer 3 (ISO, buildingSMART, OGC) remains future work for an incorporated Foundation'
+      ],
+      plainText: formatInstitutionJoinKitPlainText(),
+      plainTextLabel: 'Institution Join Kit — copy-paste brief',
+      actions: [
+        { label: 'Which door', href: '#start-here' },
+        {
+          label: 'Download Institution Join Kit (.txt)',
+          href: '/examples/tla185-institution-join-kit.txt',
+          external: true
+        },
+        { label: 'One international dictionary', href: '/governance#one-dictionary' },
+        { label: 'Jurisdiction packs', href: '/jurisdiction-packs' },
+        { label: 'Propose a dictionary term', href: '/propose-term' },
+        { label: 'Procurement sentence', href: '#procurement-sentence' },
+        { label: 'Studio Pilot Kit (practices)', href: '#studio-pilot' }
+      ]
+    },
+    {
       id: 'procurement-sentence',
       heading: 'Procurement reference language (RFQ / brief)',
       paragraphs: [
-        'Use verbatim or adapt for your jurisdiction. Full RFQ / studio-brief paste block — same honesty as the syllabus and tender micro-clauses below. Self-serve validators remain paused; citation does not require them.'
+        'Use verbatim or adapt for your jurisdiction. Full RFQ / studio-brief paste block — same honesty as the syllabus and tender micro-clauses below. Public validator and Evidence Checker inspect files locally; citation does not require them.'
       ],
       bullets: [ADOPT_PROCUREMENT_SENTENCE],
       plainText: ADOPT_PROCUREMENT_SENTENCE,
@@ -347,7 +499,7 @@ export function buildAdoptSections() {
         },
         {
           label: 'Honesty',
-          value: 'Validators paused; Foundation Approved is not a live self-serve product; Archive Seal is separate commercial attestation'
+          value: 'Local inspect is not Foundation Approved; Archive Seal is separate commercial attestation'
         }
       ],
       actions: [
@@ -391,7 +543,7 @@ export function buildAdoptSections() {
       id: 'adoption-ladder',
       heading: 'Adoption ladder',
       paragraphs: [
-        'Move one rung at a time. Each step should yield a durable artefact — a cited brief, dictionary URL, or documented mapping gap — suitable for methods sections, studio assessment, or procurement files. Interactive validators are temporarily unavailable.'
+        'Move one rung at a time. Each step should yield a durable artefact — a cited brief, dictionary URL, or documented mapping gap — suitable for methods sections, studio assessment, or procurement files. Public validator and Evidence Checker inspect files locally.'
       ],
       facts: [
         { label: 'Read', value: 'Skim the field registry and one crosswalk relevant to your disclosure or procurement context' },
@@ -422,7 +574,7 @@ export function buildAdoptSections() {
       ],
       bullets: [
         'Draft schema portal dictionary, field registry, and example bundles — no login',
-        'Interactive validators and Evidence Checker — temporarily unavailable while stewardship arrangements are clarified',
+        'Public validator and Evidence Checker — local inspect; not Archive Seal or Foundation Approved',
         'Jurisdiction crosswalks (Australia AASB S2, UK IFRS S2, EU CSRD, US SEC climate) mapping disclosure concepts to field slots',
         'Briefing call for university studios and public procurement teams — clear status on draft governance',
         'Pilot feedback channel into RFC comment periods — mapping gaps become specification issues for public review',
@@ -443,7 +595,7 @@ export function buildAdoptSections() {
       heading: 'Current status',
       paragraphs: [
         FOUNDATION_DRAFT_BANNER,
-        `${TLA185_DISPLAY_ID} is an open landscape metadata specification under interim stewardship pending Foundation incorporation. Use draft dictionary and citation guidance; interactive tools are temporarily unavailable. Treat founding-alliance language as draft consultation until registration completes.`
+        `${TLA185_DISPLAY_ID} is an open landscape metadata specification under interim stewardship pending Foundation incorporation. Use draft dictionary, citation guidance, and local inspect tools. Treat founding-alliance language as draft consultation until registration completes.`
       ],
       actions: [
         { label: 'Full governance', href: '/governance' },

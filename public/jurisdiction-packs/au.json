@@ -21,7 +21,7 @@
     {
       "slot": "climate",
       "label": "SILO / CCIA (Australian climate products)",
-      "note": "Live reference bindings in the AU dictionary profile — not universal."
+      "note": "Live reference bindings in the AU dictionary profile."
     }
   ],
   "crosswalks": [

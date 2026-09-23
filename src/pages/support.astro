@@ -1,42 +1,44 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro'
+import DocsSection from '../components/DocsSection.astro'
 import { FOUNDATION_SUPPORT_CONTACT_PATH, TLA185_DISPLAY_ID, TLA169_DISPLAY_ID } from '../data/foundationWing.js'
+import { TLAVIS_DISPLAY_ID, TLAVIS_LICENCE_LABEL, TLAVIS_PATH } from '../data/tlaVis.js'
 import { ARCHIVE_ORIGIN } from '../data/site.js'
+import { buildFoundationHomeSections } from '../data/homeContent.js'
+
+const support = buildFoundationHomeSections().find((section) => section.id === 'support')
 ---
 
 <BaseLayout
   title="Support the standard"
-  description="Voluntary contribution intake for The Landscape Archive Foundation is paused while incorporation status is resolved. Referencing the open TLA-185 / TLA-169 specification under CC BY-NC-ND 4.0 requires no payment."
+  description="Voluntary support for The Landscape Archive Foundation: sustaining the open plant-model, BIM, and landscape digital-twin standard. Support is optional and is not required to reference TLA-185 / TLA-169 or to implement TLA-VIS."
   path="/support"
 >
   <div class="page support">
     <div class="support__intro prose">
+      <p class="eyebrow">The Landscape Archive Foundation</p>
       <h1>Support the standard</h1>
-      <p class="support__status" role="status">
-        Due to our incorporation status, voluntary contribution intake has been taken down.
-      </p>
-      <p>
-        The Landscape Archive Foundation is not yet an independent incorporated entity. Until
-        that structure is in place, we are not accepting bank transfers, donations, or public
-        fundraising on this site.
-      </p>
       <p>
         Referencing {TLA185_DISPLAY_ID} or {TLA169_DISPLAY_ID} under CC BY-NC-ND 4.0 remains free
-        and does not require payment. Commercial products and datasets stay separately licensed
-        through
+        and does not require payment. Implementing
+        <a href={TLAVIS_PATH}>{TLAVIS_DISPLAY_ID}</a> under {TLAVIS_LICENCE_LABEL}, including
+        commercially, is also free and requires only attribution. Commercial products, the plant
+        engine, and populated datasets stay separately licensed through
         <a href={ARCHIVE_ORIGIN} rel="noopener" target="_blank">The Landscape Archive</a>.
+        Intellectual property is held by The Landscape Vault Pty Ltd and commercially licensed
+        by The Landscape Archive Pty Ltd. Support sustains public stewardship of the open
+        standard; it does not assign ownership to any institute or working group.
       </p>
+    </div>
+    {support && <DocsSection {...support} />}
+    <div class="support__follow prose">
       <p>
-        For institutional partnerships, grants, or sponsorship conversations after incorporation,
-        use a foundation enquiry — not a donation form.
-      </p>
-      <p>
+        Questions about larger gifts, invoicing, or institutional partnerships:
         <a
-          class="support__cta"
           href={FOUNDATION_SUPPORT_CONTACT_PATH}
           rel="noopener"
           target="_blank"
-        >Foundation enquiry</a>
+        >foundation enquiry</a>.
       </p>
     </div>
   </div>
@@ -44,25 +46,23 @@ import { ARCHIVE_ORIGIN } from '../data/site.js'
 
 <style>
   .support__intro {
-    padding-block: clamp(2.6rem, 6vw, 4rem) 2rem;
+    padding-block: clamp(2.6rem, 6vw, 4rem) 0.5rem;
     max-width: 40rem;
   }
 
-  .support__status {
-    margin: 0 0 1.1rem;
-    padding: 0.85rem 1rem;
-    border: 0.5px solid rgba(20, 28, 24, 0.14);
-    border-radius: 4px;
-    background: rgba(20, 28, 24, 0.04);
-    font-size: 0.95rem;
-    line-height: 1.5;
+  .support__follow {
+    max-width: 40rem;
+    padding-bottom: 2.5rem;
   }
 
-  .support__cta {
-    display: inline-block;
-    margin-top: 0.35rem;
-    font-weight: 600;
-    text-decoration: underline;
-    text-underline-offset: 0.14em;
+  .eyebrow {
+    margin: 0 0 0.65rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.72;
   }
 </style>
+
+
+

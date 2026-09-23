@@ -1,18 +1,20 @@
 import {
   BUILT_ENVIRONMENT_EXPORTS_PORTAL_URL
 } from './builtEnvironmentExports.js'
+import { PUBLISHED_FIELD_NOTES } from './articles.js'
 
 /**
- * Homepage "What's new" items — interim public milestones only.
+ * Homepage "What's new" items — interim public milestones, plus the latest
+ * published Field Notes (same card, own block on the homepage strip).
  * Plain language; no internal TLA profile codes; draft/incorporation caution where needed.
  *
- * SOURCE OF TRUTH for apex marketing "Recent public updates".
- * Edit this list, deploy landscapearchive-org, then apex mirrors via
- * /recent-updates.json → landscapearchive.com.au /api/marketing/recent-public-updates.
+ * SOURCE OF TRUTH for Foundation homepage "What's new".
+ * Field Notes prose stays in articles.js. This file only surfaces the latest
+ * published notes beside the milestone cards.
  *
  * `date` is ISO YYYY-MM-DD (display as e.g. "11 Jul 2026" via formatShortDate).
  *
- * @typedef {{ date: string, title: string, summary: string, href: string, external?: boolean }} PublicUpdateItem
+ * @typedef {{ date: string, title: string, summary: string, href: string, external?: boolean, kind?: 'field-note' }} PublicUpdateItem
  */
 
 /**
@@ -23,25 +25,18 @@ import {
  */
 const FOUNDATION_RECENT_PUBLIC_UPDATES_SOURCE = [
   {
-    date: '2026-08-27',
-    title: 'Save me and save yourself and your company',
+    date: '2026-09-23',
+    title: 'Above the record and the plant',
     summary:
-      'Field Note: honest institutions are not a side project to the visible product. On leadership, sole founders, reality, poor planning, ego, and building companies that can be corrected.',
-    href: '/articles/save-me-and-save-yourself-and-your-company'
+      'Field Note: planting compositions sit above TLA-185 and TLA-VIS — many instances on a site, not more species fields.',
+    href: '/articles/above-the-record-and-the-plant'
   },
   {
-    date: '2026-08-04',
-    title: 'From analogue to digital: collaboration, validation, and the centre twice removed',
+    date: '2026-09-07',
+    title: 'TLA-VIS published',
     summary:
-      'Field Note: digital work lengthens the chain of custody for meaning. On contact, stand-ins, belief as craft, and why collaboration is not the same verb as validation.',
-    href: '/articles/from-analogue-to-digital-centre-twice-removed'
-  },
-  {
-    date: '2026-07-31',
-    title: 'Outsourcing truths: the nail and the agent',
-    summary:
-      'Field Note: a nail extends the hand; agentic software proposes what the hand should mean. On tools, budgets, labour, politics, time, and the line between living nature and digital nature.',
-    href: '/articles/outsourcing-truths-nail-and-agent'
+      'The Foundation publishes TLA-VIS, a plant visualisation grammar: 330 terms across eight modules. Sibling to TLA-185. Vocabulary and specification under CC BY 4.0.',
+    href: '/standards/tla-vis'
   },
   {
     date: '2026-07-30',
@@ -63,20 +58,6 @@ const FOUNDATION_RECENT_PUBLIC_UPDATES_SOURCE = [
     summary:
       'Foundation programme under consultation: innovative in-studio coding knowledge and landscape architectural native software for the future of the industry, with open grammar so records stay citable across practices.',
     href: '/governance#platform-adoption'
-  },
-  {
-    date: '2026-07-28',
-    title: 'What automation replaces in landscape practice',
-    summary:
-      'AI absorbs repetitive hygiene and generic drafting so the profession keeps judgment liability and the open systems that make records trustworthy.',
-    href: '/articles/what-automation-replaces-and-cannot-sign-for'
-  },
-  {
-    date: '2026-07-27',
-    title: 'Consequential data, time, and the infrastructure we cannot postpone',
-    summary:
-      'Landscape records do not become consequential because they are digital. They become consequential when time, infrastructure, and professional obligation meet, and that meeting is no longer optional.',
-    href: '/articles/consequential-data-time-and-infrastructure'
   },
   {
     date: '2026-07-26',
@@ -119,13 +100,6 @@ const FOUNDATION_RECENT_PUBLIC_UPDATES_SOURCE = [
     summary:
       'TLA-185 remains the published spine. Draft orbits TLA-SYN, TLA-EVID, and TLA-ML are named for consultation.',
     href: '/governance#standards-constellation'
-  },
-  {
-    date: '2026-07-21',
-    title: 'Meaning between data and computation',
-    summary:
-      'Raw records and generative models face opposite directions on the same coin; neither yields consequence without interpretive work. A note on art, overclaim, labour, and the profession landscape architecture must become, not merely automate.',
-    href: '/articles/meaning-between-data-and-computation'
   },
   {
     date: '2026-07-13',
@@ -173,7 +147,7 @@ const FOUNDATION_RECENT_PUBLIC_UPDATES_SOURCE = [
     date: '2026-07-13',
     title: 'Draft consultation — request a review pack',
     summary:
-      'Critique invite for the open TLA-185 schema pack: governance and awards CTAs, on-site review-pack form, and Field Notes / Evidence Checker links.',
+      'Critique invite for the open TLA-185 schema pack: governance and awards CTAs, on-site review-pack form, and Evidence Checker.',
     href: '/governance#draft-consultation'
   },
   {
@@ -185,24 +159,10 @@ const FOUNDATION_RECENT_PUBLIC_UPDATES_SOURCE = [
   },
   {
     date: '2026-07-11',
-    title: 'Four things: land, art, technology, data',
-    summary:
-      'A short Field Note on the Foundation’s cultural frame — why land, art, technology, and data hold together.',
-    href: '/articles/four-things-land-art-technology-data'
-  },
-  {
-    date: '2026-07-11',
     title: 'Foundation downloads & Evidence Checker',
     summary:
       'Open artefacts index and a browser inspector for TLA-185 JSON and Archive Audit Packs (.tlaa). Commercial Landscape Archive Packages (.tla) and encrypted .lapkg are out of scope for Foundation tooling.',
     href: '/evidence-checker'
-  },
-  {
-    date: '2026-07-08',
-    title: 'Institutions, standards, and the infrastructure gap',
-    summary:
-      'Field Note on how governance and endorsement roles relate to sustained botanical and BIM pipelines — and how open definitions plus automation can widen access to citable infrastructure.',
-    href: '/articles/institutions-standards-and-the-infrastructure-gap'
   },
   {
     date: '2026-07-08',
@@ -235,11 +195,57 @@ const FOUNDATION_RECENT_PUBLIC_UPDATES_SOURCE = [
   }
 ]
 
+function isFieldNoteUpdate(item = {}) {
+  return /\/(articles|field-notes)(\/|$)/i.test(String(item.href || ''))
+}
+
+/** Latest published notes shown in the homepage strip. Full index stays at /articles. */
+export const FIELD_NOTES_IN_UPDATES_LIMIT = 6
+
+/**
+ * Published Field Notes as homepage cards. Drafts and planned commissions are omitted.
+ * Dek is used as the card summary; prose is not rewritten here.
+ *
+ * @param {number} [limit]
+ * @returns {readonly PublicUpdateItem[]}
+ */
+export function fieldNotesAsPublicUpdates(limit = FIELD_NOTES_IN_UPDATES_LIMIT) {
+  const cap = Number.isFinite(limit) ? limit : FIELD_NOTES_IN_UPDATES_LIMIT
+  return Object.freeze(
+    [...PUBLISHED_FIELD_NOTES]
+      .filter((note) => note && note.status === 'published' && note.slug && note.title && note.date)
+      .map((note, index) => ({ note, index }))
+      .sort((a, b) => {
+        const byDate = String(b.note.date).localeCompare(String(a.note.date))
+        if (byDate !== 0) return byDate
+        // Same calendar day: keep articles.js order (newest listed first).
+        return a.index - b.index
+      })
+      .map(({ note }) => note)
+      .slice(0, Math.max(0, cap))
+      .map((note) => ({
+        date: note.date,
+        title: note.title,
+        summary: String(note.dek || '').replace(/\s+/g, ' ').trim(),
+        href: `/articles/${note.slug}`,
+        kind: 'field-note'
+      }))
+  )
+}
+
 /** @type {readonly PublicUpdateItem[]} */
 export const FOUNDATION_RECENT_PUBLIC_UPDATES = Object.freeze(
-  [...FOUNDATION_RECENT_PUBLIC_UPDATES_SOURCE].sort((a, b) => {
-    const byDate = String(b.date).localeCompare(String(a.date))
-    if (byDate !== 0) return byDate
-    return String(a.title).localeCompare(String(b.title))
-  })
+  [...FOUNDATION_RECENT_PUBLIC_UPDATES_SOURCE]
+    .filter((item) => !isFieldNoteUpdate(item))
+    .sort((a, b) => {
+      const byDate = String(b.date).localeCompare(String(a.date))
+      if (byDate !== 0) return byDate
+      return String(a.title).localeCompare(String(b.title))
+    })
 )
+
+/** Milestones plus the latest Field Notes, notes first. Used by /recent-updates.json. */
+export const FOUNDATION_UPDATES_FEED = Object.freeze([
+  ...fieldNotesAsPublicUpdates(),
+  ...FOUNDATION_RECENT_PUBLIC_UPDATES
+])

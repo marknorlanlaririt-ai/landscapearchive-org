@@ -1,0 +1,153 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import {
+  JURISDICTION_PACKS_INDEX_PATH,
+  jurisdictionPackJsonPath,
+  loadJurisdictionIndex,
+  loadJurisdictionPack
+} from '../../data/jurisdictionPacks.js'
+import { TLA185_DISPLAY_ID } from '../../data/foundationWing.js'
+
+export function getStaticPaths() {
+  const catalogue = loadJurisdictionIndex()
+  return catalogue.packs.map((pack) => ({
+    params: { pack: pack.packId }
+  }))
+}
+
+const packId = String(Astro.params.pack || '').toLowerCase()
+const pack = loadJurisdictionPack(packId)
+const pagePath = `${JURISDICTION_PACKS_INDEX_PATH}/${packId}`
+const jsonPath = jurisdictionPackJsonPath(packId)
+const subnational = pack.subnational || null
+const bindings = Array.isArray(pack.datasetBindings) ? pack.datasetBindings : []
+const crosswalks = Array.isArray(pack.crosswalks) ? pack.crosswalks : []
+---
+
+<BaseLayout
+  title={`${pack.label} jurisdiction pack`}
+  description={`${TLA185_DISPLAY_ID} ${pack.label} jurisdiction pack — local codes and dataset pointers for project records. ${pack.status} pack. Australia remains the live commercial Library fill.`}
+  path={pagePath}
+>
+  <article class="page jp-pack">
+    <header class="jp-pack__head prose">
+      <p class="eyebrow">
+        <a href={JURISDICTION_PACKS_INDEX_PATH}>Jurisdiction packs</a>
+        {' · '}
+        {pack.country}
+      </p>
+      <h1>{pack.label}</h1>
+      <p>
+        Status: <strong>{pack.status}</strong>. This pack binds local codes to {TLA185_DISPLAY_ID}
+        jurisdiction fields. Same field IDs everywhere;
+        <a href="/governance#one-dictionary">one international dictionary</a>.
+        Australia remains the live commercial Library fill.
+      </p>
+      <p class="jp-pack__banner" role="note">{pack.honesty}</p>
+      <p>
+        <a href={jsonPath}>Machine-readable JSON</a>
+        {' · '}
+        <a href={JURISDICTION_PACKS_INDEX_PATH}>All packs</a>
+      </p>
+    </header>
+
+    {
+      subnational && (
+        <section class="section-block prose" aria-labelledby="jp-codes-heading">
+          <h2 id="jp-codes-heading">{subnational.label || 'Subnational codes'}</h2>
+          <p>
+            Field: <code>{subnational.fieldKey}</code>
+          </p>
+          <ul class="jp-pack__codes">
+            {(subnational.codes || []).map((row) => (
+              <li>
+                <code>{row.code}</code>
+                <span>{row.label}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    {
+      bindings.length > 0 && (
+        <section class="section-block prose" aria-labelledby="jp-bind-heading">
+          <h2 id="jp-bind-heading">Dataset pointers</h2>
+          <ul>
+            {bindings.map((row) => (
+              <li>
+                <strong>{row.label}</strong>
+                {row.slot && (
+                  <>
+                    {' '}
+                    (<code>{row.slot}</code>)
+                  </>
+                )}
+                {row.note && <p>{row.note}</p>}
+                {row.href && (
+                  <p>
+                    <a href={row.href} rel="noopener" target="_blank">
+                      Source
+                    </a>
+                  </p>
+                )}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    {
+      crosswalks.length > 0 && (
+        <section class="section-block prose" aria-labelledby="jp-cross-heading">
+          <h2 id="jp-cross-heading">Climate disclosure crosswalks</h2>
+          <ul>
+            {crosswalks.map((row) => (
+              <li>
+                <a href={row.href}>{row.label}</a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+  </article>
+</BaseLayout>
+
+<style>
+  .jp-pack__head {
+    padding-block: clamp(2.6rem, 6vw, 4rem) 1rem;
+  }
+
+  .jp-pack__banner {
+    padding: 0.85rem 1rem;
+    margin: 1rem 0 1.25rem;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--accent-strong);
+    background: var(--paper-raised);
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+  }
+
+  .jp-pack__codes {
+    list-style: none;
+    margin: 0.75rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 0.35rem;
+    grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  }
+
+  .jp-pack__codes li {
+    display: flex;
+    gap: 0.55rem;
+    align-items: baseline;
+    font-size: 0.92rem;
+  }
+
+  .jp-pack__codes code {
+    min-width: 3.2rem;
+  }
+</style>

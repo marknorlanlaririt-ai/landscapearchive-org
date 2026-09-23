@@ -37,6 +37,12 @@
   --foundation-sticky-chrome-height: 6rem;
   --draft-banner-collapsed-max: 2.75rem;
 
+  /* Scrollbars — thin, fade into paper; stay usable (never fully hidden). */
+  --la-scrollbar-size: 8px;
+  --la-scrollbar-track: var(--paper);
+  --la-scrollbar-thumb: rgba(28, 31, 34, 0.16);
+  --la-scrollbar-thumb-hover: rgba(28, 31, 34, 0.28);
+
   color-scheme: light;
 }
 
@@ -59,6 +65,35 @@ html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
   scroll-padding-top: var(--foundation-sticky-chrome-height, 6rem);
+  scrollbar-width: thin;
+  scrollbar-color: var(--la-scrollbar-thumb) var(--la-scrollbar-track);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--la-scrollbar-thumb) var(--la-scrollbar-track);
+}
+
+::-webkit-scrollbar {
+  width: var(--la-scrollbar-size);
+  height: var(--la-scrollbar-size);
+}
+
+::-webkit-scrollbar-track {
+  background: var(--la-scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--la-scrollbar-thumb);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--la-scrollbar-thumb-hover);
+}
+
+::-webkit-scrollbar-corner {
+  background: var(--la-scrollbar-track);
 }
 
 body {

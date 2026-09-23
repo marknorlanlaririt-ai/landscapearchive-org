@@ -26,6 +26,18 @@
 /events.html
   X-Robots-Tag: noindex, nofollow
 
+/media
+  X-Robots-Tag: noindex, nofollow
+
+/media.html
+  X-Robots-Tag: noindex, nofollow
+
+/directors/apply
+  X-Robots-Tag: noindex, nofollow
+
+/directors/apply.html
+  X-Robots-Tag: noindex, nofollow
+
 # Private Vault redirect gate — never index; no referrer leak to Vault host.
 /vault
   X-Robots-Tag: noindex, nofollow, noarchive

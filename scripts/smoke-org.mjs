@@ -216,28 +216,55 @@ async function main() {
     })
   }
 
-  // 3b. Published Field Note — guests get a short preview, members read the rest
+  // 3b. Field Notes — guests receive the full essay
   {
-    const sample = await probe(`${base}/articles/four-things-land-art-technology-data`)
-    const hasGate = /Members only/i.test(sample.bodyText)
-      && /Sign in to read the rest of this Field Note/i.test(sample.bodyText)
-    const hasPreview = /We keep returning to four words/i.test(sample.bodyText)
-    const hasBody = /None of the four is enough alone/i.test(sample.bodyText)
+    const sample = await probe(`${base}/articles/four-things-land-art-technology-data`, {
+      redirect: 'manual'
+    })
+    const loc = String(sample.location || '')
+    const hasEssay = /None of the four is enough alone/i.test(sample.bodyText || '')
+      || /We keep returning to four words/i.test(sample.bodyText || '')
+    const redirectedAway = /app\.landscapearchive\.com\.au\/field-notes/i.test(loc)
     const pass =
       !sample.error
       && sample.status === 200
-      && hasGate
-      && hasPreview
-      && hasBody
+      && hasEssay
+      && !redirectedAway
     checks.push({
-      id: 'field-notes-member-preview',
-      label: 'GET /articles/:slug member preview',
+      id: 'field-notes-public-essay',
+      label: 'GET /articles/:slug is a public essay',
       pass,
       detail: sample.error
         ? sample.error
         : pass
-          ? 'HTTP 200 · short preview + Members only gate'
-          : `HTTP ${sample.status || 0} · gate=${hasGate} · preview=${hasPreview} · body=${hasBody}`
+          ? `HTTP 200 · essay present`
+          : `Expected HTTP 200 with essay body, got HTTP ${sample.status || 0} Location=${loc || '(none)'} essay=${hasEssay}`
+    })
+  }
+
+  {
+    const feed = await probe(`${base}/field-notes.json`, { accept: 'application/json' })
+    const count = Number(feed.json?.count ?? -1)
+    const articles = Array.isArray(feed.json?.articles) ? feed.json.articles : null
+    const first = articles?.[0]
+    const hasBody = Boolean(first?.title && Array.isArray(first?.sections) && first.sections.length > 0)
+    const pass =
+      !feed.error
+      && feed.status === 200
+      && feed.json?.membersOnly !== true
+      && count > 0
+      && Array.isArray(articles)
+      && articles.length > 0
+      && hasBody
+    checks.push({
+      id: 'field-notes-json-public',
+      label: 'GET /field-notes.json lists public essays',
+      pass,
+      detail: feed.error
+        ? feed.error
+        : pass
+          ? `HTTP 200 · count ${count}`
+          : `HTTP ${feed.status || 0} · count=${count} · articles=${articles ? articles.length : 'missing'} · body=${hasBody}`
     })
   }
 
@@ -257,6 +284,9 @@ async function main() {
           String(u?.href || '')
         )
       )
+    const hasFieldNoteListing = updates.some((u) =>
+      /\/articles\/just-the-tip-of-the-iceberg\/?$/i.test(String(u?.href || ''))
+    )
     const pass =
       !feed.error
       && feed.status === 200
@@ -264,6 +294,7 @@ async function main() {
       && hasStudioPilot
       && hasIndustryPractice
       && !hasWithdrawn
+      && hasFieldNoteListing
     checks.push({
       id: 'recent-updates-json',
       label: 'GET /recent-updates.json',
@@ -271,8 +302,8 @@ async function main() {
       detail: feed.error
         ? feed.error
         : pass
-          ? `HTTP 200 · ${updates.length} items · Studio Pilot + Industry & practice present · withdrawn notes absent`
-          : `HTTP ${feed.status || 0} · studioPilot=${hasStudioPilot} · industryPractice=${hasIndustryPractice} · withdrawnLeak=${hasWithdrawn} · count=${updates.length}`
+          ? `HTTP 200 · ${updates.length} items · Studio Pilot + Industry & practice + iceberg Field Note present`
+          : `HTTP ${feed.status || 0} · studioPilot=${hasStudioPilot} · industryPractice=${hasIndustryPractice} · withdrawnLeak=${hasWithdrawn} · fieldNoteListing=${hasFieldNoteListing} · count=${updates.length}`
     })
   }
 

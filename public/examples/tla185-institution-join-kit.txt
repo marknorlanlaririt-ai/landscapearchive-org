@@ -1,0 +1,62 @@
+INSTITUTION JOIN KIT — open TLA-185 reference
+The Landscape Archive Foundation (interim stewardship pending incorporation)
+https://landscapearchive.org
+
+A national institute, university standards office, or municipal landscape unit
+cites one international dictionary and binds local flora, climate products, and
+procurement rules to published field IDs. One dictionary; local binding.
+Australia is origin and live commercial fill.
+
+WHICH DOOR
+1. Institute — this kit, then TLA Institute (desktop).
+2. Studio / practice — Studio Pilot Kit (cite one brief).
+3. Model plants — on the Australian Hub.
+4. Buy AU fill — Membership / Library on landscapearchive.com.au.
+   Map: https://landscapearchive.org/adopt#start-here
+
+---
+
+WHAT THE INSTITUTION HOLDS
+1. Cite TLA-185 as published (schema.landscapearchive.org/dictionary, CC BY-NC-ND 4.0).
+2. Use published keys only: species key, taxon ID, quantity, climate claim slots,
+   LOD, cultural sensitivity, and the rest of TLA-185 / TLA-169.
+3. Bind a Layer-2 jurisdiction pack (country / subnational codes, dataset pointers,
+   disclosure crosswalk). AU is the reference pack; others are starters.
+4. Nursery lists, municipal standing, cultural protocol, and professional
+   sign-off stay with the local profession.
+5. Teach the four-way line: local inspect ≠ Archive Seal ≠ Foundation Approved
+   ≠ government approval.
+6. If a term is missing, propose it into the one dictionary.
+
+MANDATED DELIVERABLE (choose one)
+1. Cite the open field dictionary URL in an institute brief, policy note, or RFQ.
+2. Cite the published procurement sentence in an institute brief or tender appendix.
+3. Document one mapping gap, or a proposed pack binding, for draft consultation.
+
+REMAP RULE
+Empty stays empty. Claims occupy published slots. Teaching examples that use
+Australian taxa illustrate fill. The remap rule applies in every jurisdiction.
+
+SCOPE
+• Commercial Library and overseas Hubs remain AU Hub licences.
+• Institute standing stays with the institute.
+• ISO / buildingSMART / OGC remain Layer 3 — future work for an incorporated Foundation.
+• Nursery lists, cultural authority, and professional sign-off stay local.
+
+OPTIONAL AND SEPARATE
+Citing TLA-185 is free. Commercial Library, Hub, Studio+™, and Archive Seal stay
+on the Australian Hub (landscapearchive.com.au) as separately licensed products.
+
+Canonical links
+• Which door: https://landscapearchive.org/adopt#start-here
+• Institution Join Kit: https://landscapearchive.org/adopt#institution-join
+• One international dictionary: https://landscapearchive.org/governance#one-dictionary
+• Field dictionary: https://schema.landscapearchive.org/dictionary
+• Jurisdiction packs: https://landscapearchive.org/jurisdiction-packs
+• Propose a term: https://landscapearchive.org/propose-term
+• Licence: https://landscapearchive.org/licence
+• Procurement sentence: https://landscapearchive.org/adopt#procurement-sentence
+• Studio Pilot Kit (practices): https://landscapearchive.org/adopt#studio-pilot
+
+Desktop (optional, offline): TLA Institute, TLA Dictionary, TLA Procurement,
+TLA Evidence, TLA Teaching. Local inspect remains a local file check.

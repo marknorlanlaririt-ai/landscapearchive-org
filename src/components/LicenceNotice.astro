@@ -3,8 +3,17 @@ import {
   FOUNDATION_COMMERCIAL_LICENCE_REMINDER,
   FOUNDATION_LICENCE_LABEL,
   FOUNDATION_LICENCE_SUMMARY,
-  FOUNDATION_LICENCE_URL
+  FOUNDATION_LICENCE_URL,
+  TLA169_DISPLAY_ID,
+  TLA185_AUTHOR_CREDIT,
+  TLA185_DISPLAY_ID
 } from '../data/foundationWing.js'
+import {
+  TLAVIS_DISPLAY_ID,
+  TLAVIS_LICENCE_LABEL,
+  TLAVIS_LICENCE_URL,
+  TLAVIS_PATH
+} from '../data/tlaVis.js'
 
 interface Props {
   /** When true, omit top border (e.g. directly under page content). */
@@ -14,26 +23,34 @@ interface Props {
 const { compact = false } = Astro.props
 ---
 
-<aside class:list={['licence-notice', compact && 'licence-notice--compact']} aria-label="Open specification licence">
+<aside class:list={['licence-notice', compact && 'licence-notice--compact']} aria-labelledby="licence-notice-heading">
+  <p class="licence-notice__eyebrow">Open specification</p>
+  <h2 id="licence-notice-heading" class="licence-notice__title">Licence &amp; scope</h2>
   <p>
-    {FOUNDATION_LICENCE_SUMMARY} Published under
-    <a href={FOUNDATION_LICENCE_URL} rel="license noopener" target="_blank">{FOUNDATION_LICENCE_LABEL}</a>.
+    {FOUNDATION_LICENCE_SUMMARY} {TLA185_DISPLAY_ID} / {TLA169_DISPLAY_ID} are published under
+    <a href={FOUNDATION_LICENCE_URL} rel="license noopener" target="_blank">{FOUNDATION_LICENCE_LABEL}</a>;
+    <a href={TLAVIS_PATH}>{TLAVIS_DISPLAY_ID}</a> under
+    <a href={TLAVIS_LICENCE_URL} rel="license noopener" target="_blank">{TLAVIS_LICENCE_LABEL}</a>.
     Populated datasets, trait values, Library, Hub, Landscape Archive Tools desktop apps, Archive Seal,
-    Studio+™, Data API, and commercial implementation require separate licences from The Landscape
+    Studio+™, Data API, and the plant engine require separate licences from The Landscape
     Archive Pty Ltd and are not offered under Creative Commons. Open grammar citation is not a
     licensed Archive package or Seal.
     {' '}
-    {FOUNDATION_COMMERCIAL_LICENCE_REMINDER}
+    {TLA185_AUTHOR_CREDIT}
     {' '}
-    <a href="/licence">Licence &amp; scope</a>.
+    {FOUNDATION_COMMERCIAL_LICENCE_REMINDER}
+  </p>
+  <p class="licence-notice__action">
+    <a class="btn" href="/licence">Read licence &amp; scope</a>
   </p>
 </aside>
 
 <style>
   .licence-notice {
     margin: 2rem 0 0;
-    padding: 1rem 1.1rem;
-    border: 1px solid var(--line-soft);
+    padding: 1.15rem 1.25rem 1.25rem;
+    border: 1px solid var(--accent-strong);
+    border-left-width: 4px;
     border-radius: var(--radius-sm);
     background: var(--paper-raised);
   }
@@ -42,16 +59,38 @@ const { compact = false } = Astro.props
     margin-top: 1.5rem;
   }
 
+  .licence-notice__eyebrow {
+    margin: 0 0 0.2rem;
+    font-family: var(--font-sans);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent-strong);
+  }
+
+  .licence-notice__title {
+    margin: 0 0 0.65rem;
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
   .licence-notice p {
     margin: 0;
-    font-size: 0.82rem;
+    font-size: 0.95rem;
     line-height: 1.6;
-    color: var(--ink-soft);
+    color: var(--ink);
     max-width: var(--measure);
   }
 
   .licence-notice a {
     color: var(--accent-strong);
     font-weight: 600;
+  }
+
+  .licence-notice__action {
+    margin: 0.85rem 0 0;
   }
 </style>

@@ -80,7 +80,7 @@ const exampleJson = readFileSync(examplePath, 'utf8').trim()
     </section>
 
     {
-      orbit.enumerations.length > 0 ? (
+      orbit.enumerations && orbit.enumerations.length > 0 ? (
         <section class="orbit__section prose" id="enumerations">
           <h2>Enumerations (draft — freeze later)</h2>
           <div class="orbit-table-wrap">

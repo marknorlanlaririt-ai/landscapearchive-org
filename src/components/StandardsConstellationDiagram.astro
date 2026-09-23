@@ -25,7 +25,9 @@ const { id = 'standards-constellation', heading = STANDARDS_CONSTELLATION_TITLE 
       STANDARDS_CONSTELLATION.map((item) => (
         <li class:list={['constellation__item', `constellation__item--${item.role}`]}>
           <div class="constellation__head">
-            <span class="constellation__role">{item.role === 'spine' ? 'Spine' : 'Orbit'}</span>
+            <span class="constellation__role">
+              {item.role === 'spine' ? 'Records spine' : item.role === 'sibling' ? 'Visualisation' : 'Orbit'}
+            </span>
             <h3 class="constellation__name">
               {item.href ? <a href={item.href}>{item.shortName}</a> : item.shortName}
             </h3>
@@ -44,7 +46,11 @@ const { id = 'standards-constellation', heading = STANDARDS_CONSTELLATION_TITLE 
           {
             item.href && item.maturity === 'draft' ? (
               <p class="constellation__link">
-                <a href={item.href}>Draft page — not normative</a>
+                <a href={item.href}>Draft consultation page</a>
+              </p>
+            ) : item.href && item.id === 'tla-vis' ? (
+              <p class="constellation__link">
+                <a href={item.href}>Open published grammar</a>
               </p>
             ) : null
           }
@@ -75,7 +81,8 @@ const { id = 'standards-constellation', heading = STANDARDS_CONSTELLATION_TITLE 
     background: var(--paper-raised);
   }
 
-  .constellation__item--spine {
+  .constellation__item--spine,
+  .constellation__item--sibling {
     border-color: var(--accent);
     background: var(--paper);
   }

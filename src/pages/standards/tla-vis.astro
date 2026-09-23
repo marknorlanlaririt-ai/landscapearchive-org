@@ -1,0 +1,224 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import SectionShareLinks from '../../components/SectionShareLinks.astro'
+import TlaVisLockup from '../../components/TlaVisLockup.astro'
+import { GOVERNANCE_PATH, REGISTRY_PATH, TLA185_AUTHOR_CREDIT, TLA185_DISPLAY_ID } from '../../data/foundationWing.js'
+import {
+  TLAVIS_DESCRIPTION,
+  TLAVIS_DISPLAY_ID,
+  TLAVIS_LICENCE_LABEL,
+  TLAVIS_LICENCE_URL,
+  TLAVIS_MODULE_COUNT,
+  TLAVIS_ONE_LINE,
+  TLAVIS_PATH,
+  TLAVIS_SPEC_HREF,
+  TLAVIS_TERM_COUNT,
+  TLAVIS_TITLE,
+  TLAVIS_VERSION,
+  TLAVIS_VOCABULARY_HREF
+} from '../../data/tlaVis.js'
+import { readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
+
+const vocabPath = fileURLToPath(
+  new URL(`../../../public${TLAVIS_VOCABULARY_HREF}`, import.meta.url)
+)
+const vocabulary = JSON.parse(readFileSync(vocabPath, 'utf8'))
+const modules = Array.isArray(vocabulary.modules) ? vocabulary.modules : []
+---
+
+<BaseLayout title={TLAVIS_TITLE} description={TLAVIS_DESCRIPTION} path={TLAVIS_PATH}>
+  <section class="vis-hero" aria-labelledby="tla-vis-heading">
+    <div class="page vis-hero__inner">
+      <p class="eyebrow vis-hero__eyebrow">
+        <a href="/">Foundation</a>
+        {' · '}
+        <a href={`${GOVERNANCE_PATH}#standards-constellation`}>Constellation</a>
+        {' · '}
+        <a href="/standards">Draft orbits</a>
+      </p>
+      <p class="vis__maturity" role="status">Published · {TLAVIS_VERSION}</p>
+      <h1 id="tla-vis-heading" class="visually-hidden">{TLAVIS_TITLE}</h1>
+      <TlaVisLockup href={null} />
+    </div>
+  </section>
+  <article class="page vis">
+    <header class="vis__head prose">
+      <p class="vis__dek">{TLAVIS_ONE_LINE}</p>
+      <p>
+        {TLA185_DISPLAY_ID} is the records and disclosure spine
+        ({<a href={REGISTRY_PATH}>field registry</a>}). {TLAVIS_DISPLAY_ID} is the
+        visualisation grammar: habit, foliage, lamina, surface, reproductive structure,
+        condition, temporal state, and provenance. It does not replace {TLA185_DISPLAY_ID},
+        and it is not a draft orbit.
+      </p>
+      <p class="vis__meta">
+        {TLAVIS_TERM_COUNT} terms · {TLAVIS_MODULE_COUNT} modules · licence
+        <a href={TLAVIS_LICENCE_URL} rel="license noopener noreferrer" target="_blank">{TLAVIS_LICENCE_LABEL}</a>
+        {' · '}
+        trademark retained for the name and conformance mark
+      </p>
+      <div class="action-row">
+        <a class="btn btn--primary" href={TLAVIS_VOCABULARY_HREF}>Download vocabulary JSON</a>
+        <a class="btn" href={TLAVIS_SPEC_HREF}>Specification (markdown)</a>
+        <a class="btn" href={REGISTRY_PATH}>{TLA185_DISPLAY_ID} registry</a>
+      </div>
+      <SectionShareLinks title={TLAVIS_TITLE} pagePath={TLAVIS_PATH} anchorId="tla-vis" />
+    </header>
+
+    <section class="vis__section prose" id="what-it-is">
+      <h2>What it is</h2>
+      <p>
+        A controlled vocabulary that maps botanical form and individual condition to
+        renderable parameters. Plant Ontology describes anatomy for genomics. glTF and
+        USD carry a mesh. Nothing between them names a phyllode, a bottlebrush, or a
+        stag-headed crown. {TLAVIS_DISPLAY_ID} is that layer.
+      </p>
+      <p>
+        The term list is generated from the live plant engine so the document cannot
+        drift from the renderer. Definitions for each term are the remaining botanical
+        work. A name with no definition is an index entry, not a finished standard.
+      </p>
+    </section>
+
+    <section class="vis__section prose" id="licence">
+      <h2>Licence</h2>
+      <p>
+        Vocabulary and specification are published under
+        <a href={TLAVIS_LICENCE_URL} rel="license noopener noreferrer" target="_blank">{TLAVIS_LICENCE_LABEL}</a>:
+        attribution required; commercial implementation and derivative profiles are permitted.
+        The “{TLAVIS_DISPLAY_ID}” name and conformance mark stay with the steward.
+        Curated species records, meshes, stills, and the Archive engine are separately
+        licensed and are not covered by this grant.
+      </p>
+      <p>
+        {TLA185_DISPLAY_ID} remains <strong>CC BY-NC-ND 4.0</strong>. Cite it freely;
+        commercial use of that records grammar still needs an Archive licence.
+        {TLA185_AUTHOR_CREDIT}
+        The two instruments are siblings with different jobs, so they carry different
+        licences on purpose.
+      </p>
+    </section>
+
+    <section class="vis__section prose" id="modules">
+      <h2>Modules</h2>
+      <ol class="vis__modules">
+        {
+          modules.map((mod) => (
+            <li>
+              <h3>
+                {mod.label}
+                <span class="vis__count">{mod.termCount} terms</span>
+              </h3>
+              <p>{mod.what}</p>
+              <p class="vis__slots">
+                {mod.slots.map((slot) => slot.label).join(' · ')}
+              </p>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <section class="vis__section prose" id="honesty">
+      <h2>Honesty</h2>
+      <ul>
+        <li>A term with no provenance basis is not conformant.</li>
+        <li>Condition terms are modelled scenarios unless the basis is observed.</li>
+        <li>Implementations must not invent a term to fill a gap.</li>
+        <li>A growth form that cannot express a declared term must omit it; applying a stag-headed crown to a grass is non-conformant.</li>
+      </ul>
+    </section>
+  </article>
+</BaseLayout>
+
+<style>
+  .vis-hero {
+    background: #f5f4ef;
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  .vis-hero__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-block: clamp(2.8rem, 7vw, 5rem) clamp(2.2rem, 5vw, 3.4rem);
+  }
+
+  .vis-hero__eyebrow {
+    align-self: flex-start;
+    margin: 0 0 1.1rem;
+  }
+
+  .vis-hero .vis__maturity {
+    align-self: flex-start;
+  }
+
+  .vis__head {
+    padding-block: clamp(1.8rem, 4vw, 2.6rem) 1rem;
+  }
+
+  .vis__maturity {
+    display: inline-block;
+    margin: 0 0 0.6rem;
+    padding: 0.2rem 0.55rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink);
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+  }
+
+  .vis__dek {
+    font-size: 1.2rem;
+    max-width: 38rem;
+  }
+
+  .vis__meta {
+    font-size: 0.92rem;
+    color: var(--ink-muted);
+  }
+
+  .vis__section {
+    padding-block: 0.4rem 1.4rem;
+  }
+
+  .vis__modules {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.85rem;
+  }
+
+  .vis__modules li {
+    padding: 1rem 1.15rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--paper-raised);
+  }
+
+  .vis__modules h3 {
+    margin: 0 0 0.35rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem 0.85rem;
+    font-size: 1.05rem;
+  }
+
+  .vis__count {
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    font-weight: 500;
+  }
+
+  .vis__slots {
+    margin: 0.45rem 0 0;
+    font-size: 0.88rem;
+    color: var(--ink-muted);
+  }
+</style>

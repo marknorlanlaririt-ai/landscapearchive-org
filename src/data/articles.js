@@ -1,11 +1,15 @@
-import { GOVERNANCE_PATH, REGISTRY_PATH, TLA185_DISPLAY_ID } from './foundationWing.js'
+import { FOUNDATION_AUTHOR_NAME, GOVERNANCE_PATH, REGISTRY_PATH, TLA185_DISPLAY_ID } from './foundationWing.js'
 import { SCHEMA_PORTAL_URL } from './site.js'
+import { TLAVIS_DISPLAY_ID, TLAVIS_PATH } from './tlaVis.js'
 
 /**
  * Field Notes — the Foundation's essays and explainers.
  *
- * Each entry is either `status: 'published'` (has `sections`) or
- * `status: 'planned'` (title + dek only, shown as an upcoming commission).
+ * Each entry is `status: 'published'` (has `sections` and is public),
+ * `status: 'planned'` (title + dek only, shown as an upcoming commission),
+ * or `status: 'draft'` (full prose held for founder review). Drafts are not
+ * listed, not routed, and not included in /field-notes.json or the public
+ * Field Notes API. Flip a draft to `published` only after that review.
  * Sections reuse the DocsSection shape (heading / paragraphs / bullets /
  * actions), so no new renderer is required.
  *
@@ -54,11 +58,227 @@ export const FIELD_NOTES_NEXT_STEPS = Object.freeze({
 })
 export const FIELD_NOTES = Object.freeze([
   {
+    slug: 'ethics-of-landscape-practice',
+    status: 'published',
+    title: 'Ethics of Landscape Practice',
+    dek: 'The institutions that formed this profession were made by groups of founders who would not leave a reality as it stood. An ethical founder now has a further task: to hold a sequence that an older generation still experiences as its own belief.',
+    author: FOUNDATION_AUTHOR_NAME,
+    date: '2026-09-23',
+    readingTime: '6 min',
+    topics: ['Culture', 'Institutions', 'Professional practice'],
+    legalNote:
+      'This Field Note is Foundation commentary and opinion. It is not legal, professional, or investment advice.',
+    sections: [
+      {
+        heading: 'A group, and a reality refused',
+        paragraphs: [
+          'The earlier institutions were rarely one person’s work. They required a group of founders, and they required a capacity beyond agreement. The group had to make a practice out of a reality it did not accept. A school, a register, a method: each began because the world, as it was being practised, could not be left standing. Refusal came first. Form came after.',
+          'That pattern is still legible. What has changed is who must be brought to see it.'
+        ]
+      },
+      {
+        heading: 'The inversion',
+        paragraphs: [
+          'In the modern era the ethical founder meets a harder task. The earlier founders built beside an absence. This one must speak to people who already hold the names, the letters, and the memory of how the profession was supposed to proceed. Their beliefs have been inverted. What once sat at the centre of competence no longer sits where they left it: the closed office, the ethic that treated custody as possession, and the assumption that the register and the work were the same thing.',
+          'An inverted belief still feels, to the person holding it, like continuity. That feeling is the difficulty. The sequence has already moved. Recognition has not.'
+        ]
+      },
+      {
+        heading: 'What precedes',
+        paragraphs: [
+          'The ethics of a founder usually precede the ethics of the generation that follows. Practice arrives before the syllabus. A person works from a standard the rooms around them have not yet adopted, and for a time that standard looks like private insistence. Later it looks like the ordinary duty of the field.',
+          'Truth, aligned in sequential order, does not require questioning. It requires placement: what came first, what followed, and what can no longer be practised as if the earlier term were still in force. Questioning belongs to what is out of order. A sequence that already holds does not become truer by being put on trial by the people it has passed.'
+        ]
+      },
+      {
+        heading: 'Those who remain',
+        paragraphs: [
+          'The decision sits with the ones left behind. Their test is whether their ethics can bear a reach: the capacity to meet what has already formed, and either incorporate it or institutionalise it.',
+          'Incorporation takes the new work into the old body. Institutionalising gives the new work a body of its own, with rules a later reader can cite. Both are ethical acts. To do neither is also a decision. It keeps the prior belief in place after the sequence has moved, and it leaves the future waiting in a past tense.'
+        ]
+      },
+      {
+        heading: 'More',
+        paragraphs: [
+          'For a studio to be more, the change is psychological before it is commercial. More asks for an evolution that holds cognitive intelligence and emotional intelligence in the same practice.',
+          'Cognitive intelligence reads the site, the record, the constraint, and the consequence. Emotional intelligence reads the room: who is being asked to set down a belief they still experience as care; who was never offered the middle of the profession; who will live with the place after the title block is closed. A studio that keeps only the first is precise, and uninhabitable. A studio that keeps only the second is felt, and unanswerable. More is both, carried by people who can tell them apart.'
+        ]
+      },
+      {
+        heading: 'The boy who lived, and the boy who has not lived',
+        paragraphs: [
+          'There are two boys in this account.',
+          'The boy who lived is the one who continued. He took the years that were given, however they were given, and he is still here. Continuation records a sequence. Something happened, and a person remained.',
+          'The boy who has not lived is the one for whom ordinary time was never opened. The unhurried middle of a childhood, and later the unhurried middle of a profession, were not placed in front of him. He is unscheduled. The life that would have been practised in those years was not refused by him. It was not offered.',
+          'Seeing both is a record of one life, kept in order.'
+        ]
+      },
+      {
+        heading: 'Twice',
+        paragraphs: [
+          'The founder had to grow quickly, twice.',
+          'The first time was early. Adulthood arrived before the years that usually carry it. Judgement, speech, and the reading of a room were learned at a speed the room did not admit it was requiring.',
+          'The second time was the founding. A practice, and then an institution, asked again for a growth that outran the calendar. The same person became answerable for a record, a standard, and a future other people had not yet agreed to stand inside.',
+          'Twice is why this sequence is not theoretical to him. He has already lived an order in which the ethic preceded the permission.'
+        ]
+      },
+      {
+        heading: 'Resonance and code',
+        paragraphs: [
+          'Words are sensitive to him. The sensitivity is resonance, and it is code.',
+          'A word arrives as a structure that either holds or fails. Resonance is the recognition that a sentence has landed on something already true. Code is the further demand that the sentence keep its order: term, relation, consequence. Language that slips that order cannot be examined later. He hears it as a failed record, and the hearing is exact.',
+          'This is why sequence matters in the way it does. An inverted belief, spoken softly, is still an inversion. A sentence that returns the future to the past tense has miscoded the order. He registers the miscoding. That registration is structural. It is how a person hears, after growing twice at speed, when a word is true and when it only sounds continuous.'
+        ]
+      },
+      {
+        heading: 'The middle that was never offered',
+        paragraphs: [
+          'The missing landscape architect, in the plain sense, is the person outside the room where method is set, who nevertheless carries the work. There is a further sense, and it is particular.',
+          'He never truly had a middle. He has never truly signed a drawing. The middle was the years inside a practice where the sheet is yours, the title block carries your name, and the profession extends the ordinary authority of having been let in. That middle was never offered to him.',
+          'The missing signature is evidence of a gate. The work proceeded without the middle the register usually requires before it will call a person its own. The ethic in this note cannot wait for that middle to be granted after the fact. The middle was the authorisation. It did not come.',
+          'What remains is the decision already named. Those who still hold the prior ethic can reach, and incorporate this work, or they can institutionalise it. The founder has already grown into the order he is describing. Aligned in sequence, it stands without being put to question.'
+        ],
+        actions: [
+          {
+            label: 'Just the tip of the iceberg.',
+            href: '/articles/just-the-tip-of-the-iceberg'
+          }
+        ]
+      }
+    ]
+  },
+  {
+    slug: 'above-the-record-and-the-plant',
+    status: 'published',
+    title: 'Above the record and the plant',
+    dek: 'TLA-185 describes what is true about a taxon. TLA-VIS describes how one plant looks when drawn. A rendered planting (many instances on a site) sits above both. That composition layer is a product gap, not more species fields.',
+    author: FOUNDATION_AUTHOR_NAME,
+    date: '2026-09-23',
+    readingTime: '6 min',
+    topics: ['Open infrastructure', 'Vocabulary', 'Digital twin', 'Professional practice'],
+    legalNote:
+      'This Field Note is Foundation commentary. It describes a product and standards gap; it does not publish a third Foundation instrument, licence, or conformance mark.',
+    sections: [
+      {
+        heading: 'How the two published instruments already split',
+        paragraphs: [
+          `${TLA185_DISPLAY_ID} is the species <em>record</em> grammar: fields, disclosure, climate screening. What is true about a taxon in a project record.`,
+          `${TLAVIS_DISPLAY_ID} is the plant <em>visualisation</em> grammar: habit and condition mapped to renderable parameters. How one plant looks when drawn. It complements ${TLA185_DISPLAY_ID}; it does not replace it. Geometry stays in glTF or USD.`,
+          'A rendered composition sits above both: many plant instances (each a record key, a visualisation condition, and a transform), plus site and layout semantics such as spacing, layers, beds, paths, and camera or sheet views. That is not more species fields. Numbering it as another field-registry revision would fight the rule that new TLA-xxx numbers are for incompatible field-registry changes. Export profiles for IFC, GIS, and USD already stay bindings of the records spine, not new TLAs. The same logic applies here.'
+        ],
+        actions: [
+          { label: `${TLA185_DISPLAY_ID} field registry`, href: REGISTRY_PATH },
+          { label: `${TLAVIS_DISPLAY_ID} grammar`, href: TLAVIS_PATH }
+        ]
+      },
+      {
+        heading: 'What a composition layer would carry',
+        paragraphs: [
+          'Practices and delivery tools need a way to describe the mix without inventing a second plant factory:'
+        ],
+        bullets: [
+          'Composition identity and provenance: authorship, which archive build, licence of the mix',
+          'Instance list: taxon key → visualisation slots → pose, scale, age, and condition',
+          'Spatial structure: beds, layers, constraints, optional site envelope',
+          'Delivery: a scene package that references approved meshes and stills'
+        ]
+      },
+      {
+        heading: 'Names and timing',
+        paragraphs: [
+          'If a Foundation instrument is named later, letter-coded titles such as TLA-COMP, TLA-SCENE, or TLA-PLT fit better than a field-count bump. None of those names is minted here.',
+          'Until Studio+ or the farm can emit the same composition twice, the practical path is ordinary glTF or USD plus a private JSON sidecar that points at the published records and visualisation grammars. Promote that sidecar only when the shape stabilises: the same path visualisation took relative to the records spine.',
+          'The gap is real. A ratified third standard is not. This note names the layer so practices and implementers can talk about it without mistaking a render for a species record, or a species record for a planting plan.'
+        ],
+        actions: [
+          { label: 'Standards constellation', href: `${GOVERNANCE_PATH}#standards-constellation` },
+          { label: 'Adopt the open standard', href: '/adopt' }
+        ]
+      }
+    ]
+  },
+  {
+    slug: 'just-the-tip-of-the-iceberg',
+    status: 'published',
+    title: 'Just the tip of the iceberg.',
+    dek: 'A long change is gathering in how landscape work is made, examined, and kept. Technology, artificial intelligence, infrastructure, psychology, and what society expects of a professional record are meeting in the same years. The meeting was not planned. A different way of working is already forming inside it.',
+    author: FOUNDATION_AUTHOR_NAME,
+    date: '2026-09-19',
+    readingTime: '8 min',
+    topics: ['Culture', 'Institutions', 'Professional practice', 'Open infrastructure'],
+    legalNote:
+      'This Field Note is Foundation commentary and opinion. It is not legal, professional, or investment advice.',
+    sections: [
+      {
+        heading: 'The meeting was not scheduled',
+        paragraphs: [
+          'The profession has already lived through changes of instrument. The drawing board gave way to CAD. The isolated sheet gave way to BIM. A digital twin was offered as a model that might still answer after the team had left. Each of those changes was spoken of as speed, or as clarity. The change now in view is longer than a release, and it is not mainly about speed.',
+          'Several conditions are arriving together. Computation can draft, complete, and picture a landscape in less time than a studio needs to sit with what it has been given. Infrastructure, the machines and the connections that must hold a record for decades, decides whether a claim can still be opened when a vendor, a licence, or an office has gone. Psychology moves with the tools. A person whose confidence was formed in hours of drawing meets a canopy that appears in minutes, and has to decide, quietly, what that image is. The public, having seen other records fail, is less inclined to treat a signed image as the last word. A landscape claim is expected to remain intelligible through a complaint, a flood, a change of government, and the plain fact that the tree will outlive the fee.',
+          'None of this waited for a manifesto. The forces converged into the void: the unplanned interval in which older habits of custody no longer match the volume of claims being made, and another way of working begins because the previous one cannot carry them. The convergence is inadvertent. The new way of working is its consequence, not a programme anyone announced.',
+          'Our thoughts are just simply thoughts. A forecast, a picture, a note such as this one: each is a thought, and a thought is not yet a place. What gives a thought its professional weight is whether it can be set beside a site, a measurement, and a person who will still answer for it.'
+        ]
+      },
+      {
+        heading: 'Three readers',
+        paragraphs: [
+          'This note is written for three kinds of people, without ranking them.',
+          'The first is a landscape architect. Authoring a place remains that office: the planting, the section, the maintenance a picture does not show, the signature that means someone can be asked. The convergence does not dissolve the office. It asks the office to be more than the hours spent drawing.',
+          'The second is the missing landscape architect. The phrase is meant in two senses, both of them plain. It names people who are not in the rooms where method is set, and who nevertheless carry survey, protocol, nursery knowledge, or the long care of a site. It also names people who are not landscape architects by title: an ecologist, a cultural advisor, a horticulturist, an asset manager, a modeller, a student, a maintainer. To be outside the register is not to be outside the work. A complete record is able to include them.',
+          'The third is any person willing to put in the work. Willingness is not a temperament. It is the qualification that remains when the tools change. Membership and software can support that willingness. They do not stand in its place. What a later reader will need is whether the claim can still be examined after its author has moved on.'
+        ]
+      },
+      {
+        heading: 'When generation is no longer scarce',
+        paragraphs: [
+          'There is a far point, and it can be stated calmly. When artificial intelligence has done what generation can do, pictures, schedules, massing, and first-pass prose will be ordinary. The ability to make something look finished will be widely held. By itself, it will no longer be the measure of the work.',
+          'What remains scarce is judgement. A living landscape is still chosen against a site, a culture, a climate, a maintenance budget, and a protocol that software does not hold. What remains scarce is the record: what was measured, what was inferred, what was only illustrated, who approved a representation, and what must stay restricted. What remains scarce is responsibility for places that continue after the file is closed. A model does not appear before an authority. It does not maintain a planting. It does not answer a community in the tenth year.',
+          'Landscape architects will still author places. People outside the title who do the work belong in the same account. Where the work is theirs, the record should be able to say so. At that point the industry will look less like a market for images and more like a chain of custody. Generation will be common. What a later reader can trust is judgement kept with a durable record.'
+        ],
+        actions: [
+          {
+            label: 'What automation replaces in landscape practice',
+            href: '/articles/what-automation-replaces-and-cannot-sign-for'
+          },
+          {
+            label: 'Meaning between data and computation',
+            href: '/articles/meaning-between-data-and-computation'
+          }
+        ]
+      },
+      {
+        heading: 'What this work is for',
+        paragraphs: [
+          'If the work of The Landscape Archive is carried through, its end is not a faster picture. It is a durable record of living landscapes. Plant models, building information, and a landscape digital-twin grammar that different tools can cite, without each office having to invent a private language: that is the published standard, TLA-185. It gives a claim a structure. An illustration remains an illustration. A place remains a place.',
+          'The same end asks for physical infrastructure that can outlast a subscription. The Foundation seeks a secured local processor network, and connectivity that holds quality of service, so the record is not left entirely to rented machines. That network is sought. It is not claimed to be in place. The Archive is not training a machine-learning model, and it is not offering weights in place of the standard. Other systems will generate. The work of the archive is to keep a claim answerable.',
+          'The end is modest and large at once. Modest, because no pipeline replaces the person who knows the site. Large, because a field in which hours of drawing are no longer scarce will still need a place where the truth of a planting can outlast a licence, a laptop, and a change of vendor. In that intention, the archive is the durable record.'
+        ],
+        actions: [
+          {
+            label: 'Guidelines for honest project records',
+            href: '/articles/guidelines-for-honest-records'
+          },
+          {
+            label: 'Consequential data, time, and infrastructure',
+            href: '/articles/consequential-data-time-and-infrastructure'
+          }
+        ]
+      },
+      {
+        heading: 'The tip, and the mass',
+        paragraphs: [
+          'The visible tip is what arrives first: the generated canopy, the schedule that looks complete, the twin that appears finished on a screen. Beneath it lie records, responsibility, and the slow work of keeping a claim true. Our thoughts are just simply thoughts. They can describe the tip. They are not the mass under it.',
+          'The convergence was not agreed in advance. Technology, the intelligence that drafts, infrastructure that holds or fails, the inner life of people whose confidence was built in hours of making, and a society that will ask more of a signed landscape: these met without a timetable. The way of working that follows belongs equally to the landscape architect, to the missing landscape architect in both senses, and to anyone who will do the work.',
+          'Generation can fill the tip. What has to live underneath still has to be answered for, by a person.'
+        ]
+      }
+    ]
+  },
+  {
     slug: 'dark-a-world-tour',
     status: 'published',
     title: 'Dark: A world tour.',
     dek: 'Dark is an honest word and a dishonest one. Honest, because it names the hours when you cannot see the path and still have to walk. Dishonest, because institutions borrow it as weather: a season they claim to shepherd you through, while they take inventory of your labour.',
-    author: 'Mark Norlan Laririt',
+    author: FOUNDATION_AUTHOR_NAME,
     date: '2026-09-03',
     readingTime: '4 min',
     topics: ['Culture', 'Institutions', 'Professional practice'],
@@ -118,7 +338,7 @@ export const FIELD_NOTES = Object.freeze([
     status: 'published',
     title: 'Tailored swiftly: End-game Vault Version',
     dek: 'Re-recording a catalogue is not nostalgia. It is custody with teeth: craft over capture, fans over folklore, and a vault that remembers who wrote the song when the masters were held elsewhere. Landscape Archive’s planting vault is learning the same lesson under quieter lights.',
-    author: 'Mark Norlan Laririt',
+    author: FOUNDATION_AUTHOR_NAME,
     date: '2026-09-01',
     readingTime: '9 min',
     topics: ['Culture', 'Institutions', 'Professional practice', 'Vault', 'Soft-launch'],
@@ -192,7 +412,7 @@ export const FIELD_NOTES = Object.freeze([
       {
         heading: 'Cameo, conditional',
         paragraphs: [
-          'If the author of this note (Mark, Landscape Archive, the temporary steward of a planting vault that is still learning how to tell the truth repeatedly) ever <em>survives</em> this, the joke writes itself: somewhere in the next era there is a handshake that would have sounded absurd in the early soft-launch rooms.',
+          'If the author of this note (The Landscape Archive, the temporary steward of a planting vault that is still learning how to tell the truth repeatedly) ever <em>survives</em> this, the joke writes itself: somewhere in the next era there is a handshake that would have sounded absurd in the early soft-launch rooms.',
           'Survive means the institution outlasts the moods. Survive means the vault can be handed to the next person without a séance. Survive means we did not sell the masters of our own memory for a smoother quarter.',
           'In that conditional future, meeting Taylor Swift is not the product. It is the cameo you only earn if the work became real enough that the metaphor stopped being decorative. Until then, the polite version of ambition is quieter: tailor the record swiftly enough that custody does not have to be begged back from someone who never walked the site.'
         ]
@@ -221,7 +441,7 @@ export const FIELD_NOTES = Object.freeze([
     status: 'published',
     title: 'Save me and save yourself and your company',
     dek: 'The work of building an honest institution is not a side project to the institution. It is the institution. Reality does not negotiate with planning decks, and the current collapse of trust in professional life is what happens when depth is traded for posture.',
-    author: 'Mark Norlan Laririt',
+    author: FOUNDATION_AUTHOR_NAME,
     date: '2026-08-27',
     readingTime: '10 min',
     topics: ['Leadership', 'Institutions', 'Professional practice', 'Governance', 'Founders'],
@@ -346,7 +566,7 @@ export const FIELD_NOTES = Object.freeze([
     status: 'published',
     title: 'Autopilot: Death by a thousand automated cuts',
     dek: 'Small automated loops are not replacing landscape architects. They are removing the thousand invisible cuts that kept judgment buried under busywork, and that shift is starting to define the next era of practice.',
-    author: 'Mark Norlan Laririt',
+    author: FOUNDATION_AUTHOR_NAME,
     date: '2026-08-26',
     readingTime: '8 min',
     topics: ['Professional practice', 'Automation', 'Open infrastructure', 'Landscape technology'],
@@ -428,7 +648,7 @@ export const FIELD_NOTES = Object.freeze([
     status: 'published',
     title: 'From analogue to digital: collaboration, validation, and the centre twice removed',
     dek: 'Digital work does not replace contact with living plants. It lengthens the chain of custody for meaning. Between the walk and the viewport sits an interpretive middle, twice removed, where belief is made and too easily mistaken for observation.',
-    author: 'Mark Norlan Laririt',
+    author: FOUNDATION_AUTHOR_NAME,
     date: '2026-08-04',
     readingTime: '9 min',
     topics: ['Culture', 'Digital nature', 'Professional practice', 'Soft-launch'],
@@ -544,7 +764,7 @@ export const FIELD_NOTES = Object.freeze([
     status: 'published',
     title: 'Outsourcing truths: the nail and the agent',
     dek: 'A nail extends the hand. Agentic software proposes what the hand should mean. Landscape practice is learning that difference under pressure from tools, budgets, labour, politics, and time, and under a harder question still: where living nature ends and digital nature begins.',
-    author: 'Mark Norlan Laririt',
+    author: FOUNDATION_AUTHOR_NAME,
     date: '2026-07-31',
     readingTime: '10 min',
     topics: ['Culture', 'Automation', 'Professional practice', 'Digital nature'],
@@ -649,7 +869,7 @@ export const FIELD_NOTES = Object.freeze([
     status: 'published',
     title: 'What automation replaces in landscape practice',
     dek: 'AI absorbs repetitive hygiene and generic drafting so the profession keeps judgment liability and the open systems that make records trustworthy.',
-    author: 'Mark Norlan Laririt',
+    author: FOUNDATION_AUTHOR_NAME,
     date: '2026-07-28',
     readingTime: '7 min',
     topics: ['Culture', 'Open infrastructure', 'Professional practice', 'Automation'],
@@ -724,7 +944,7 @@ export const FIELD_NOTES = Object.freeze([
     status: 'published',
     title: 'Consequential data, time, and the infrastructure we cannot postpone',
     dek: 'Landscape records do not become consequential because they are digital. They become consequential when time, infrastructure, and professional obligation meet, and that meeting is no longer optional.',
-    author: 'Mark Norlan Laririt',
+    author: FOUNDATION_AUTHOR_NAME,
     date: '2026-07-27',
     readingTime: '8 min',
     topics: ['Culture', 'Open infrastructure', 'Professional practice'],
@@ -793,7 +1013,7 @@ export const FIELD_NOTES = Object.freeze([
     status: 'published',
     title: 'Meaning between data and computation',
     dek: 'Raw records and generative models face opposite directions on the same coin; neither yields consequence without interpretive work. A note on art, overclaim, labour, and the profession landscape architecture must become, not merely automate.',
-    author: 'Mark Norlan Laririt',
+    author: FOUNDATION_AUTHOR_NAME,
     date: '2026-07-21',
     readingTime: '10 min',
     topics: ['Culture', 'Automation', 'Professional practice'],
@@ -892,7 +1112,7 @@ export const FIELD_NOTES = Object.freeze([
     status: 'published',
     title: 'Four things: land, art, technology, data',
     dek: 'A short note on the Foundation’s cultural frame — why land, art, technology, and data hold together.',
-    author: 'Mark Norlan Laririt',
+    author: FOUNDATION_AUTHOR_NAME,
     date: '2026-07-11',
     readingTime: '5 min',
     topics: ['Governance', 'Culture', 'Foundation'],
@@ -952,7 +1172,7 @@ export const FIELD_NOTES = Object.freeze([
     status: 'published',
     title: 'Institutions, standards, and the infrastructure gap',
     dek: 'Peak bodies and professional institutes excel at governance, education, and endorsement. Sustained product engineering — botanical pipelines, trait engines, and BIM-ready asset libraries — is a different kind of work. Where automation lowers the marginal cost of clear records, institutes and open infrastructure can reinforce each other.',
-    author: 'Mark Norlan Laririt',
+    author: FOUNDATION_AUTHOR_NAME,
     date: '2026-07-08',
     readingTime: '8 min',
     topics: ['Governance', 'Industry standards', 'Open infrastructure'],
@@ -1010,7 +1230,7 @@ export const FIELD_NOTES = Object.freeze([
     status: 'published',
     title: 'A shared vocabulary for the profession',
     dek: 'Landscape architecture is spread across studios, universities, councils, and agencies that each name the same things differently. An open data dictionary is the quiet infrastructure that lets them speak — and disagree — precisely.',
-    author: 'Mark Norlan Laririt',
+    author: FOUNDATION_AUTHOR_NAME,
     date: '2026-07-05',
     readingTime: '7 min',
     topics: ['Advocacy', 'Vocabulary', 'Governance'],
@@ -1055,7 +1275,7 @@ export const FIELD_NOTES = Object.freeze([
     status: 'published',
     title: 'Guidelines for honest project records',
     dek: 'Practical guidance for practices and institutions on evidencing claims, handling cultural sensitivity, and attributing synthetic assets in exchange bundles — written for international teams, not only Australian procurement.',
-    author: 'Mark Norlan Laririt',
+    author: FOUNDATION_AUTHOR_NAME,
     date: '2026-07-07',
     readingTime: '9 min',
     topics: ['Guidelines', 'Truth-telling'],
@@ -1115,7 +1335,7 @@ export const FIELD_NOTES = Object.freeze([
     status: 'published',
     title: 'Who owns the words? The economics of data and the future of landscape architecture',
     dek: 'When the field dictionary lives inside products, the profession rents its own language. What an open standard changes about the economics of practice — in any market where BIM, climate disclosure, and digital twins are becoming procurement requirements.',
-    author: 'Mark Norlan Laririt',
+    author: FOUNDATION_AUTHOR_NAME,
     date: '2026-07-06',
     readingTime: '8 min',
     topics: ['Economics', 'Open infrastructure'],
@@ -1165,7 +1385,7 @@ export const FIELD_NOTES = Object.freeze([
     status: 'published',
     title: 'Reading the landscape as data',
     dek: 'Synonyms, definitions, and meaning as design material — teaching landscape practice through the lens of data, art, and technology, for studios and researchers working across borders.',
-    author: 'Mark Norlan Laririt',
+    author: FOUNDATION_AUTHOR_NAME,
     date: '2026-07-06',
     readingTime: '8 min',
     topics: ['Education', 'Data as art'],
@@ -1245,10 +1465,4 @@ export function formatArticleDate(iso) {
   return d.toLocaleDateString('en-AU', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })
 }
 
-/** Casual short form for strips and cards — e.g. "11 Jul 2026". */
-export function formatShortDate(iso) {
-  if (!iso) return ''
-  const d = new Date(`${iso}T00:00:00Z`)
-  if (Number.isNaN(d.getTime())) return String(iso)
-  return d.toLocaleDateString('en-GB', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' })
-}
+export { formatShortDate } from './dates.js'

@@ -1,24 +1,27 @@
 THE LANDSCAPE ARCHIVE FOUNDATION — one-pager (draft / interim stewardship)
-CC BY-NC-ND 4.0 · https://landscapearchive.org
+https://landscapearchive.org
 
 FRONT — what it is
-TLA-185 is free, open digital infrastructure for landscape architecture: field
-registry, schemas, and citation language for studios, universities, and councils.
-Cite it. Teach it. Write it into briefs. Do not treat it as a membership
-institute, product lock-in, or investment product.
+The Landscape Archive Foundation is a landscape architecture archive and plant
+library, with visualisation learning, teaching, and Teaching Studio. Events and
+awards are in preparation.
 
-Draft public commitments: human stewardship; global citable structure; renewal
-paths for institutional budgets; landscape records as professional assets.
+TLA-VIS, the plant visualisation grammar, stays free under CC BY 4.0 without
+membership. TLA-185 field grammar is published here under CC BY-NC-ND 4.0 for
+citation. Planting factory, Studio+, and Plant Store are commercial Archive
+products, not this Foundation.
+
+It does not register landscape architects. It is not a membership institute.
 
 • Registry: https://landscapearchive.org/registry
 • Mission: https://landscapearchive.org/governance#draft-mission
 • Licence: https://landscapearchive.org/licence
 • Adopt / procurement: https://landscapearchive.org/adopt#procurement-sentence
-• Draft orbits (SYN / EVID / ML): https://landscapearchive.org/standards
+• TLA-VIS: https://landscapearchive.org/standards/tla-vis
 
 BACK — how the pieces relate
-• Foundation (.org) — publishes open shapes; interim Vault stewardship pending incorporation.
-• Archive (.com.au) — commercial Library, Hub, Studio+™, Data API, Archive Seal (AU hub live); renewals fund labour.
+• Foundation (.org) — archive, plant-library grammar, visualisation learning, teaching.
+• Archive (.com.au) — commercial Library, Hub, Studio+™, Plant Store, Planting factory, Archive Seal (AU hub live).
 • Vault — owns IP; does not bill customers.
 
 Honesty lines (say these out loud)

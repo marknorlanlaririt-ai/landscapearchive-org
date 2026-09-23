@@ -5,6 +5,7 @@ import {
   buildFoundingCharterSections,
   FOUNDING_CHARTER_DOC_PATH
 } from '../data/foundingCharterContent.js'
+import { TLA185_AUTHOR_CREDIT } from '../data/foundationWing.js'
 import { readFileSync } from 'node:fs'
 
 const sections = buildFoundingCharterSections()
@@ -14,19 +15,19 @@ const constitutionMarkdown = readFileSync(constitutionPath, 'utf8')
 
 <BaseLayout
   title="Founding charter consultation"
-  description="Draft constitution consultation for The Landscape Archive Foundation — company limited by guarantee (proposed). Not incorporated; not legal advice. Review the draft charter and respond via founding alliance consultation."
+  description="Draft constitution consultation for The Landscape Archive Foundation, a company limited by guarantee (proposed). Not incorporated; not legal advice. Review the draft charter and respond via founding alliance consultation."
   path="/founding-charter"
 >
   <div class="page charter">
     <div class="charter__intro prose">
       <h1>Founding charter consultation</h1>
       <p class="charter__banner" role="note">
-        <strong>Draft for lawyer review — incorporation pending.</strong>
+        <strong>Draft for lawyer review. Incorporation pending.</strong>
         Not legal advice and not filing-ready. ASIC or ACNC status follows registration.
       </p>
       <p>
-        Draft constitution for The Landscape Archive Foundation — intended independent steward
-        of TLA-185 / TLA-169. Published for founding-alliance review before lawyer adaptation
+        Draft constitution for The Landscape Archive Foundation, the intended independent steward
+        of TLA-185 / TLA-169. {TLA185_AUTHOR_CREDIT} Published for founding-alliance review before lawyer adaptation
         and ASIC registration.
       </p>
       <p>

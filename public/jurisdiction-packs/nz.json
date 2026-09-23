@@ -30,7 +30,7 @@
       "slot": "climate",
       "label": "NIWA climate layers (indicative)",
       "href": "https://niwa.co.nz/climate-and-weather",
-      "note": "Starter pointer only — bind via published climate crosswalk; not a live NZ commercial hub."
+      "note": "Indicative climate pointer. Bind via the published climate crosswalk."
     },
     {
       "slot": "projections",
@@ -42,7 +42,7 @@
       "slot": "flood",
       "label": "Regional council flood hazard (indicative)",
       "href": "https://www.lgnz.co.nz/",
-      "note": "Planning-grade flood pointer via regional councils — method note required; not a live hub join."
+      "note": "Planning-grade flood pointer via regional councils. Method note required."
     }
   ],
   "crosswalks": [

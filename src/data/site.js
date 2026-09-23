@@ -12,6 +12,9 @@ export const SCHEMA_PORTAL_URL = 'https://schema.landscapearchive.org'
 export const FOUNDATION_DISPLAY_NAME = 'The Landscape Archive Foundation'
 export const FOUNDATION_SHORT_NAME = 'The Foundation'
 
+/** Public chrome / collapsed footer copyright — not the IP-holder legal name. */
+export const BRAND_PROSE_NAME = 'The Landscape Archive'
+
 /**
  * The Landscape Vault — passive IP holding company (custodian / licensor of the
  * software, databases, APIs, and trademarks). It stewards and powers The
@@ -63,7 +66,7 @@ export const LANDSCAPE_ARCHIVE_INDEPENDENCE_NOTICE =
 
 /** Mirror la-frontend/src/config/brandPublic.js — Foundation relation + incorporation honesty. */
 export const LANDSCAPE_ARCHIVE_FOUNDATION_RELATION_NOTICE =
-  'The Landscape Archive Foundation is intended to be the separate steward of the open TLA-185 landscape metadata standard (not yet incorporated as an independent entity; stewarded and powered by The Landscape Vault in the interim), published at https://landscapearchive.org/. If and when The Landscape Archive Foundation is incorporated as an independent entity, it will remain a separate non-commercial steward of that open specification — incorporation does not make The Landscape Archive Pty Ltd or the Foundation an industry association or professional institute. Reference to that specification, participation in Foundation governance, or use of Foundation Approved conformance criteria does not create membership, accreditation, registration, or agency on our part unless expressly agreed in writing.'
+  'The Landscape Archive Foundation is intended to be the separate steward of the open TLA-185 landscape metadata standard (not yet incorporated as an independent entity; stewarded and powered by The Landscape Vault in the interim), published at https://landscapearchive.org/. If and when The Landscape Archive Foundation is incorporated as an independent entity, it will remain a separate non-commercial steward of that open specification. Incorporation does not make The Landscape Archive Pty Ltd or the Foundation an industry association or professional institute. Reference to that specification, participation in Foundation governance, or use of Foundation Approved conformance criteria does not create membership, accreditation, registration, or agency on our part unless expressly agreed in writing.'
 
 export const LANDSCAPE_ARCHIVE_GEOGRAPHIC_SCOPE_NOTICE =
   'Made in Australia. The open TLA-185 standard is international; landscapearchive.com.au is the live commercial hub; additional regional hubs are planned and not live until published. We do not claim ownership of landscapearchive.com.'
@@ -73,26 +76,65 @@ export const FOUNDATION_WORDMARK_LINES = Object.freeze(['THE', 'LANDSCAPE', 'ARC
 
 /** Primary site navigation (header + docs rail). Paths are apex-rooted. */
 export const SITE_NAV_LINKS = Object.freeze([
-  { id: 'overview', label: 'Overview', href: '/' },
-  { id: 'governance', label: 'Governance', href: '/governance' },
-  { id: 'registry', label: 'Registry', href: '/registry' },
-  { id: 'adopt', label: 'Adopt', href: '/adopt' },
-  { id: 'industry-practice', label: 'Practice', href: '/industry-practice' },
-  { id: 'seal-verifier', label: 'Archive Seal', href: '/seal-verifier' },
-  { id: 'foundation-approved', label: 'Foundation Approved', href: '/foundation-approved' },
-  { id: 'licence', label: 'Licence', href: '/licence' },
-  { id: 'truth-tellers', label: 'Truth-tellers', href: '/truth-tellers' },
-  { id: 'awards', label: 'Awards', href: '/awards' },
-  { id: 'volunteers', label: 'Volunteers', href: '/volunteers' },
-  { id: 'articles', label: 'Field Notes', href: '/articles' },
+  { id: 'overview', label: 'Overview', href: '/', inHeader: true, inFooter: true },
+  { id: 'adopt', label: 'Adopt', href: '/adopt', inHeader: true, inFooter: true },
+  { id: 'registry', label: 'Registry', href: '/registry', inHeader: true, inFooter: true },
+  { id: 'governance', label: 'Governance', href: '/governance', inHeader: true, inFooter: true },
+  { id: 'industry-practice', label: 'Practice', href: '/industry-practice', inHeader: true, inFooter: true },
+  { id: 'licence', label: 'Licence', href: '/licence', inHeader: true, inFooter: true },
+  { id: 'articles', label: 'Field Notes', href: '/articles', inHeader: true, inFooter: true },
+  { id: 'awards', label: 'Awards', href: '/awards', inHeader: false, inFooter: true },
+  { id: 'volunteers', label: 'Volunteers', href: '/volunteers', inHeader: false, inFooter: true },
+  { id: 'truth-tellers', label: 'Truth-tellers', href: '/truth-tellers', inHeader: false, inFooter: true },
+  { id: 'seal-verifier', label: 'Archive Seal', href: '/seal-verifier', inHeader: false, inFooter: false },
+  { id: 'foundation-approved', label: 'Foundation Approved', href: '/foundation-approved', inHeader: false, inFooter: false },
+  { id: 'contact', label: 'Contact', href: '/contact', inHeader: true, inFooter: true },
   // Media page remains reachable at /media but stays out of public nav until press kit ships.
   { id: 'media', label: 'Media', href: '/media', hidden: true },
-  { id: 'contact', label: 'Contact', href: '/contact' },
   { id: 'events', label: 'Events', href: '/events', requiresLogin: true, hidden: true }
 ])
 
-export const SITE_TAGLINE =
-  'Open digital infrastructure for landscape architecture.'
+/** Header: short doors + records. Kits live on /adopt. */
+export function siteHeaderNavLinks() {
+  return SITE_NAV_LINKS.filter((link) => !link.hidden && link.inHeader && link.id !== 'contact')
+}
+
+/** Footer Foundation column — pages stay live; chrome stays short. */
+export function siteFooterFoundationLinks() {
+  return SITE_NAV_LINKS.filter((link) => !link.hidden && link.inFooter)
+}
+
+/** Footer Open standard column — one Adopt door instead of every kit. */
+export const SITE_FOOTER_STANDARD_LINKS = Object.freeze([
+  { label: 'Schema portal', href: SCHEMA_PORTAL_URL, external: true },
+  { label: 'Open field dictionary', href: `${SCHEMA_PORTAL_URL}/dictionary`, external: true },
+  { label: 'Adopt the standard', href: '/adopt' },
+  { label: 'Industry & practice', href: '/industry-practice' },
+  { label: 'Field registry', href: '/registry' },
+  { label: 'TLA-VIS grammar', href: '/standards/tla-vis' },
+  { label: 'Jurisdiction packs', href: '/jurisdiction-packs' },
+  { label: 'Draft orbits', href: '/standards' },
+  { label: 'Propose a dictionary term', href: '/propose-term' },
+  { label: 'Draft consultation', href: '/governance#draft-consultation' }
+])
+
+/** Public mission — one statement, reused on home, About, footer, meta, JSON-LD. */
+export const FOUNDATION_MISSION =
+  'The Landscape Archive Foundation is a landscape architecture archive and plant library, with visualisation learning, teaching, and Teaching Studio.'
+
+export const FOUNDATION_MISSION_SUPPORT =
+  'TLA-VIS stays free under CC BY 4.0 without membership. Field Notes are published on this site. Planting factory, Studio+, and Plant Store are commercial Archive products.'
+
+/**
+ * Institutional requirement for global-scale operation of the standard.
+ * Not a claim that hardware, a site, a budget, or incorporation exists.
+ */
+export const FOUNDATION_SCALE_INFRASTRUCTURE =
+  'The Landscape Archive Foundation stewards the open plant-model, BIM, and landscape digital-twin standard. Long-term operation of that standard at global scale requires physical infrastructure the Foundation owns or directs: a secured local processor network, and connectivity that holds quality of service. Rented cloud alone does not meet that requirement. No such network is claimed to be in place.'
+
+export const FOUNDATION_HERO_TITLE = 'A landscape architecture archive and plant library.'
+
+export const SITE_TAGLINE = 'Visualisation learning, teaching, and Teaching Studio.'
 
 export const SITE_DESCRIPTION =
-  'The Landscape Archive Foundation stewards open, citable digital infrastructure for landscape architecture — TLA-185 / TLA-169 field registry, schemas, and conformance criteria under CC BY-NC-ND 4.0. Human stewardship, global structure, institutional renewal, and records as professional assets. Not a securities offer.'
+  'The Landscape Archive Foundation is a landscape architecture archive and plant library, with visualisation learning, teaching, and Teaching Studio. TLA-VIS stays free under CC BY 4.0 without membership. TLA-185 / TLA-169 are published under CC BY-NC-ND 4.0. Not a practitioner registration board. Planting factory, Studio+, and Plant Store are commercial Archive products.'

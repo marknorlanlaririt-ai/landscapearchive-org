@@ -143,6 +143,7 @@
       const key = node.getAttribute('data-i18n')
       if (!key) return
       const value = t(locale, key)
+      if (!value || value === key) return
       if (node.tagName === 'INPUT' || node.tagName === 'TEXTAREA') {
         if (node.hasAttribute('placeholder')) node.setAttribute('placeholder', value)
       } else {

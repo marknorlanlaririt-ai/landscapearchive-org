@@ -4,6 +4,8 @@
  * Accepts:
  *   - TLA-185 JSON (*.json / *.tla185.bundle.json)
  *   - TLA-EVID draft JSON (`schema_id: la.archive.audit-pack.v1`)
+ *   - TLA-SYN draft JSON (`schema_id: la.archive.synthetic-nature.v1`)
+ *   - TLA-LOD draft JSON (`schema_id: la.archive.softscape-lod.v1`)
  *   - Archive Audit Pack (.tlaa) — ZIP with landscape-archive.tlaa.json
  *
  * Refuses:
@@ -23,6 +25,8 @@
   const AUDIT_PACKAGE_TYPE = 'landscape-archive-audit-pack'
   const ENCRYPTED_PACKAGE_TYPE = 'landscape-archive-encrypted-package'
   const TLA_EVID_SCHEMA_ID = 'la.archive.audit-pack.v1'
+  const TLA_SYN_SCHEMA_ID = 'la.archive.synthetic-nature.v1'
+  const TLA_LOD_SCHEMA_ID = 'la.archive.softscape-lod.v1'
   const TLA_EVID_TOPICS = new Set([
     'botanical',
     'climate',
@@ -37,6 +41,15 @@
     'partial',
     'asserted_without_uri',
     'unknown'
+  ])
+  const TLA_SYN_NATURE = new Set(['surveyed', 'modelled', 'synthetic', 'composite', 'unknown'])
+  const TLA_LOD_GATES = new Set([
+    'concept',
+    'design_intent',
+    'tender',
+    'construction_issue',
+    'as_built',
+    'maintenance'
   ])
 
   const FORBIDDEN_EXTENSIONS = [
@@ -262,6 +275,88 @@
     }
   }
 
+  function summarizeTlaSyn(payload, fileName) {
+    const issues = []
+    if (payload.schema_id !== TLA_SYN_SCHEMA_ID) {
+      issues.push(`Expected schema_id "${TLA_SYN_SCHEMA_ID}"`)
+    }
+    if (payload.schema_version !== 1 && payload.schema_version !== undefined) {
+      issues.push(`Unexpected schema_version: ${payload.schema_version}`)
+    }
+    if (!payload.pack_id) issues.push('Missing pack_id')
+    if (!payload.asset || typeof payload.asset !== 'object') issues.push('Missing asset object')
+    if (!payload.nature_class) issues.push('Missing nature_class')
+    else if (!TLA_SYN_NATURE.has(payload.nature_class)) {
+      issues.push(`Unexpected nature_class: ${payload.nature_class}`)
+    }
+    if (payload.disclosure && payload.disclosure.marked_synthetic !== true && payload.nature_class === 'synthetic') {
+      issues.push('nature_class is synthetic but disclosure.marked_synthetic is not true')
+    }
+
+    return {
+      ok: issues.length === 0,
+      kind: 'tla-syn',
+      title: 'TLA-SYN draft synthetic-nature pack (open shape)',
+      fileName,
+      distinction:
+        'Open provenance shape only. Local structure check ≠ survey authority ≠ Archive Seal ≠ Foundation Approved.',
+      summary: {
+        schema_id: payload.schema_id || '(missing)',
+        pack_id: payload.pack_id || '(missing)',
+        nature_class: payload.nature_class || '(missing)',
+        generation_method: payload.generation?.method || '—',
+        generation_tool: payload.generation?.tool || '—',
+        marked_synthetic: String(payload.disclosure?.marked_synthetic ?? '—'),
+        viewer_facing_label: payload.disclosure?.viewer_facing_label || '—',
+        lod_gate: payload.lod?.gate || payload.lod?.value || '—'
+      },
+      issues,
+      contents: [{ name: fileName, role: 'tla-syn-json', sizeLabel: 'JSON document' }]
+    }
+  }
+
+  function summarizeTlaLod(payload, fileName) {
+    const issues = []
+    if (payload.schema_id !== TLA_LOD_SCHEMA_ID) {
+      issues.push(`Expected schema_id "${TLA_LOD_SCHEMA_ID}"`)
+    }
+    if (payload.schema_version !== 1 && payload.schema_version !== undefined) {
+      issues.push(`Unexpected schema_version: ${payload.schema_version}`)
+    }
+    if (!payload.pack_id) issues.push('Missing pack_id')
+    if (!payload.lod || typeof payload.lod !== 'object') {
+      issues.push('Missing lod object')
+    } else if (payload.lod.gate && !TLA_LOD_GATES.has(payload.lod.gate)) {
+      issues.push(`Unexpected lod.gate: ${payload.lod.gate}`)
+    }
+
+    return {
+      ok: issues.length === 0,
+      kind: 'tla-lod',
+      title: 'TLA-LOD draft softscape LOD pack (open shape)',
+      fileName,
+      distinction:
+        'Open LOD gate only. Concept / skeletal massing must not travel into construction issue as surveyed.',
+      summary: {
+        schema_id: payload.schema_id || '(missing)',
+        pack_id: payload.pack_id || '(missing)',
+        lod_gate: payload.lod?.gate || '(missing)',
+        delivery_phase: payload.lod?.delivery_phase || '—',
+        completeness: payload.lod?.completeness || '—',
+        record_id: payload.tla185_refs?.record_id || '—'
+      },
+      issues,
+      contents: [{ name: fileName, role: 'tla-lod-json', sizeLabel: 'JSON document' }]
+    }
+  }
+
+  function inspectOpenJson(payload, fileName) {
+    if (payload.schema_id === TLA_EVID_SCHEMA_ID) return summarizeTlaEvid(payload, fileName)
+    if (payload.schema_id === TLA_SYN_SCHEMA_ID) return summarizeTlaSyn(payload, fileName)
+    if (payload.schema_id === TLA_LOD_SCHEMA_ID) return summarizeTlaLod(payload, fileName)
+    return summarizeTla185(payload, fileName)
+  }
+
   function summarizeTla185(payload, fileName) {
     const issues = []
     const standardId = String(payload.standardId ?? payload.standard ?? '').trim()
@@ -424,7 +519,7 @@
         if (payload.packageType === AUDIT_PACKAGE_TYPE) {
           return summarizeAuditManifest(payload, entries, fileName)
         }
-        return summarizeTla185(payload, jsonEntry.name)
+        return inspectOpenJson(payload, jsonEntry.name)
       }
 
       return {
@@ -492,11 +587,7 @@
     if (payload.packageType === AUDIT_PACKAGE_TYPE || payload.formatExtension === '.tlaa') {
       return summarizeAuditManifest(payload, [], fileName)
     }
-    if (payload.schema_id === TLA_EVID_SCHEMA_ID) {
-      return summarizeTlaEvid(payload, fileName)
-    }
-
-    return summarizeTla185(payload, fileName)
+    return inspectOpenJson(payload, fileName)
   }
 
   async function inspectFile(file) {
@@ -640,7 +731,7 @@
           </table>
         </div>
         <p class="ec-naming">
-          Open TLA-185, TLA-EVID draft (<code>la.archive.audit-pack.v1</code>), and Archive Audit Pack (<code>.tlaa</code>) only.
+          Open TLA-185, TLA-EVID, TLA-SYN, TLA-LOD (draft orbits), and Archive Audit Pack (<code>.tlaa</code>).
           Commercial Landscape Archive Package (<code>.tla</code>) and encrypted <code>.lapkg</code> are refused.
           Local check ≠ Seal.
         </p>

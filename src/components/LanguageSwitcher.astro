@@ -10,15 +10,28 @@ const { compact = false } = Astro.props
 ---
 
 <div class:list={['lang-switcher', { 'lang-switcher--compact': compact }]}>
-  <label class="lang-switcher__label" for="foundation-language">
-    <span data-i18n="lang.label">Language</span>
-  </label>
+  <span class="lang-switcher__label" id="foundation-language-label" data-i18n="lang.label">
+    Language
+  </span>
+  <button
+    type="button"
+    class="lang-switcher__trigger"
+    id="foundation-language-trigger"
+    aria-labelledby="foundation-language-label foundation-language-current"
+    aria-haspopup="listbox"
+    aria-expanded="false"
+    aria-controls="foundation-language-panel"
+  >
+    <span id="foundation-language-current" class="lang-switcher__current">English</span>
+  </button>
   <select
     id="foundation-language"
     class="lang-switcher__select"
     name="language"
     data-i18n-select
     autocomplete="off"
+    tabindex="-1"
+    aria-hidden="true"
   >
     {
       SUPPORTED_LOCALES.map((locale) => (
@@ -26,10 +39,122 @@ const { compact = false } = Astro.props
       ))
     }
   </select>
+  <div
+    id="foundation-language-panel"
+    class="lang-switcher__panel"
+    role="listbox"
+    aria-labelledby="foundation-language-label"
+    hidden
+  >
+    {
+      SUPPORTED_LOCALES.map((locale) => (
+        <button
+          type="button"
+          class="lang-switcher__option"
+          role="option"
+          data-locale={locale.code}
+          aria-selected={locale.code === 'en' ? 'true' : 'false'}
+        >
+          {locale.nativeLabel}
+        </button>
+      ))
+    }
+  </div>
 </div>
+
+<script>
+  function bindLanguageSwitcher(root) {
+    const trigger = root.querySelector('.lang-switcher__trigger')
+    const panel = root.querySelector('.lang-switcher__panel')
+    const select = root.querySelector('[data-i18n-select]')
+    const current = root.querySelector('.lang-switcher__current')
+
+    if (!(trigger instanceof HTMLButtonElement) || !(panel instanceof HTMLElement)) {
+      return
+    }
+
+    if (!(select instanceof HTMLSelectElement)) {
+      return
+    }
+
+    function syncFromSelect() {
+      const value = select.value
+      const option = [...select.options].find((entry) => entry.value === value)
+
+      if (current && option) {
+        current.textContent = option.textContent
+      }
+
+      panel.querySelectorAll('[data-locale]').forEach((button) => {
+        const active = button.getAttribute('data-locale') === value
+        button.setAttribute('aria-selected', active ? 'true' : 'false')
+        button.classList.toggle('is-active', active)
+      })
+    }
+
+    function setOpen(open) {
+      root.classList.toggle('is-open', open)
+      trigger.setAttribute('aria-expanded', open ? 'true' : 'false')
+      panel.hidden = !open
+
+      if (open) {
+        const active = panel.querySelector('[aria-selected="true"]')
+        if (active instanceof HTMLElement) {
+          active.focus()
+        }
+      }
+    }
+
+    trigger.addEventListener('click', () => {
+      setOpen(panel.hidden)
+    })
+
+    panel.addEventListener('click', (event) => {
+      const target = event.target
+      const button = target instanceof Element ? target.closest('[data-locale]') : null
+      if (!(button instanceof HTMLElement)) {
+        return
+      }
+
+      select.value = button.getAttribute('data-locale') || select.value
+      select.dispatchEvent(new Event('change', { bubbles: true }))
+      syncFromSelect()
+      setOpen(false)
+      trigger.focus()
+    })
+
+    document.addEventListener('pointerdown', (event) => {
+      const target = event.target
+      if (!(target instanceof Node) || root.contains(target)) {
+        return
+      }
+
+      setOpen(false)
+    })
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || panel.hidden) {
+        return
+      }
+
+      setOpen(false)
+      trigger.focus()
+    })
+
+    document.addEventListener('la-foundation-locale', syncFromSelect)
+    syncFromSelect()
+  }
+
+  document.querySelectorAll('.lang-switcher').forEach((root) => {
+    if (root instanceof HTMLElement) {
+      bindLanguageSwitcher(root)
+    }
+  })
+</script>
 
 <style>
   .lang-switcher {
+    position: relative;
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
@@ -49,6 +174,19 @@ const { compact = false } = Astro.props
   }
 
   .lang-switcher__select {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+    pointer-events: none;
+  }
+
+  .lang-switcher__trigger {
     appearance: none;
     min-width: 7.5rem;
     max-width: 10rem;
@@ -64,20 +202,80 @@ const { compact = false } = Astro.props
     font: inherit;
     font-size: 0.82rem;
     font-weight: 500;
+    text-align: start;
     cursor: pointer;
   }
 
-  .lang-switcher__select:focus-visible {
+  .lang-switcher__current {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .lang-switcher__trigger:focus-visible {
     outline: 2px solid #ffffff;
     outline-offset: 2px;
   }
 
-  .lang-switcher__select option {
-    color: #1c1f22;
-    background: #fff;
+  .lang-switcher__panel {
+    position: absolute;
+    top: calc(100% + 0.4rem);
+    right: 0;
+    z-index: 30;
+    min-width: 168px;
+    max-height: calc(100dvh - 5.25rem);
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding: 0.22rem;
+    display: grid;
+    gap: 0.04rem;
+    border-radius: 5px;
+    border: 1px solid rgba(238, 240, 244, 0.12);
+    background: rgba(18, 18, 17, 0.98);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
   }
 
-  /* Header placement: small select beside Sign in — never full-width. */
+  .lang-switcher__panel[hidden] {
+    display: none;
+  }
+
+  .lang-switcher__option {
+    width: 100%;
+    padding: 0.32rem 0.58rem;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: #f2f2f0;
+    font: inherit;
+    font-size: 0.72rem;
+    line-height: 1.25;
+    font-weight: 500;
+    text-align: start;
+    cursor: pointer;
+  }
+
+  .lang-switcher__option:hover,
+  .lang-switcher__option:focus-visible,
+  .lang-switcher__option.is-active {
+    outline: none;
+    background: rgba(242, 242, 240, 0.06);
+    color: #f2f2f0;
+  }
+
+  .lang-switcher__option:focus-visible {
+    outline: 2px solid rgba(255, 255, 255, 0.42);
+    outline-offset: 2px;
+  }
+
+  @media (max-height: 640px) {
+    .lang-switcher__panel {
+      grid-template-columns: 1fr 1fr;
+      min-width: min(20.5rem, calc(100vw - 1.5rem));
+    }
+  }
+
+  /* Header placement: small trigger beside Sign in — never full-width. */
   .lang-switcher--compact {
     gap: 0;
     padding: 0;
@@ -97,7 +295,7 @@ const { compact = false } = Astro.props
     border: 0;
   }
 
-  .lang-switcher--compact .lang-switcher__select {
+  .lang-switcher--compact .lang-switcher__trigger {
     min-width: 5.75rem;
     max-width: 7.25rem;
     padding: 0.22rem 1.35rem 0.22rem 0.4rem;
@@ -113,7 +311,7 @@ const { compact = false } = Astro.props
       justify-content: space-between;
     }
 
-    .lang-switcher:not(.lang-switcher--compact) .lang-switcher__select {
+    .lang-switcher:not(.lang-switcher--compact) .lang-switcher__trigger {
       flex: 1 1 auto;
       max-width: none;
     }
@@ -123,7 +321,7 @@ const { compact = false } = Astro.props
       max-width: none;
     }
 
-    .lang-switcher--compact .lang-switcher__select {
+    .lang-switcher--compact .lang-switcher__trigger {
       flex: 0 1 auto;
       min-width: 5.25rem;
       max-width: 6.75rem;

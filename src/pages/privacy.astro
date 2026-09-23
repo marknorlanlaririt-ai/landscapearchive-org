@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import DocsSection from '../components/DocsSection.astro'
+import { foundationPrivacyPage, FOUNDATION_PRIVACY_PATH } from '../data/foundationLegalPages.js'
+
+const page = foundationPrivacyPage
+---
+
+<BaseLayout
+  title={page.title}
+  description={page.description}
+  path={FOUNDATION_PRIVACY_PATH}
+>
+  <div class="page legal-simple">
+    <header class="legal-simple__intro prose">
+      <p class="eyebrow">Foundation</p>
+      <h1>{page.title}</h1>
+      {page.intro.map((paragraph) => <p>{paragraph}</p>)}
+    </header>
+
+    {page.sections.map((section) => <DocsSection {...section} sharePagePath={FOUNDATION_PRIVACY_PATH} />)}
+  </div>
+</BaseLayout>
+
+<style>
+  .legal-simple__intro {
+    padding-block: clamp(2.6rem, 6vw, 4rem) 1rem;
+  }
+</style>

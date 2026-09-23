@@ -5,6 +5,41 @@
 
 const NOTES = [
   {
+    slug: 'ethics-of-landscape-practice',
+    en: {
+      title: 'Ethics of Landscape Practice',
+      dek: 'The institutions that formed this profession were made by groups of founders who would not leave a reality as it stood. An ethical founder now has a further task: to hold a sequence that an older generation still experiences as its own belief.'
+    }
+  },
+  {
+    slug: 'above-the-record-and-the-plant',
+    en: {
+      title: 'Above the record and the plant',
+      dek: 'TLA-185 describes what is true about a taxon. TLA-VIS describes how one plant looks when drawn. A rendered planting (many instances on a site) sits above both. That composition layer is a product gap, not more species fields.'
+    }
+  },
+  {
+    slug: 'just-the-tip-of-the-iceberg',
+    en: {
+      title: 'Just the tip of the iceberg.',
+      dek: 'A long change is gathering in how landscape work is made, examined, and kept. Technology, artificial intelligence, infrastructure, psychology, and what society expects of a professional record are meeting in the same years. The meeting was not planned. A different way of working is already forming inside it.'
+    }
+  },
+  {
+    slug: 'dark-a-world-tour',
+    en: {
+      title: 'Dark: A world tour.',
+      dek: 'Dark is an honest word and a dishonest one. Honest, because it names the hours when you cannot see the path and still have to walk. Dishonest, because institutions borrow it as weather: a season they claim to shepherd you through, while they take inventory of your labour.'
+    }
+  },
+  {
+    slug: 'tailored-swiftly-end-game-vault-version',
+    en: {
+      title: 'Tailored swiftly: End-game Vault Version',
+      dek: 'Re-recording a catalogue is not nostalgia. It is custody with teeth: craft over capture, fans over folklore, and a vault that remembers who wrote the song when the masters were held elsewhere. Landscape Archive’s planting vault is learning the same lesson under quieter lights.'
+    }
+  },
+  {
     slug: 'save-me-and-save-yourself-and-your-company',
     en: {
       title: 'Save me and save yourself and your company',

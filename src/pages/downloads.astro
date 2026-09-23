@@ -15,12 +15,13 @@ import { LICENCE_PATH } from '../data/licenceScopeContent.js'
 const referenceLinks = FOUNDATION_DOWNLOAD_LINKS.filter(
   (link) => link.kind !== 'tool' && link.id !== 'evidence-checker' && link.id !== 'validator'
 )
-const pausedToolLinks = FOUNDATION_DOWNLOAD_LINKS.filter((link) => link.kind === 'tool' || link.paused)
+const toolLinks = FOUNDATION_DOWNLOAD_LINKS.filter((link) => link.kind === 'tool')
+const pausedToolLinks = toolLinks.filter((link) => link.paused)
 ---
 
 <BaseLayout
   title="Foundation downloads"
-  description={`Draft open artefacts for ${TLA185_DISPLAY_ID}: schema pack, field registry preview, crosswalks, and draft charter. Self-serve interactive tools are paused. Not Landscape Archive Hub.`}
+  description={`Open artefacts for ${TLA185_DISPLAY_ID} and TLA-VIS: schema pack, field registry preview, visualisation vocabulary, crosswalks, draft charter, public validator, and Evidence Checker. Not Landscape Archive Hub.`}
   path={DOWNLOADS_PATH}
 >
   <div class="page downloads">
@@ -81,7 +82,7 @@ const pausedToolLinks = FOUNDATION_DOWNLOAD_LINKS.filter((link) => link.kind ===
     </section>
 
     {
-      FOUNDATION_SELF_SERVE_TOOLS_PAUSED && (
+      FOUNDATION_SELF_SERVE_TOOLS_PAUSED ? (
         <section class="section-block downloads__list" aria-labelledby="paused-tools-heading">
           <div class="prose">
             <h2 id="paused-tools-heading">Self-serve tools (paused)</h2>
@@ -100,6 +101,33 @@ const pausedToolLinks = FOUNDATION_DOWNLOAD_LINKS.filter((link) => link.kind ===
               <a href={EVIDENCE_CHECKER_PATH}>Evidence Checker status</a>
               <span class="downloads__note">Paused — not available yet</span>
             </li>
+          </ul>
+        </section>
+      ) : (
+        <section class="section-block downloads__list" aria-labelledby="live-tools-heading">
+          <div class="prose">
+            <h2 id="live-tools-heading">Self-serve tools</h2>
+            <p>
+              Local inspect only. Neither tool issues Archive Seal, Foundation Approved, or government
+              approval.
+            </p>
+          </div>
+          <ul class="downloads__items">
+            {
+              toolLinks.map((link) => (
+                <li>
+                  <a
+                    href={link.href}
+                    rel={link.external ? 'noopener' : undefined}
+                    target={link.external ? '_blank' : undefined}
+                  >
+                    {link.label}
+                    {link.external && <span class="btn__ext" aria-hidden="true"> ↗</span>}
+                  </a>
+                  {link.note && <span class="downloads__note">{link.note}</span>}
+                </li>
+              ))
+            }
           </ul>
         </section>
       )

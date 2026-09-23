@@ -4,7 +4,7 @@
 
 **Document type:** Draft Constitution (Company Limited by Guarantee)  
 **Entity name (proposed):** The Landscape Archive Foundation Limited  
-**Version:** 0.1 — consultation draft  
+**Version:** 0.1.1 — consultation draft  
 **Status:** NOT legally binding. Operative only after lawyer review, member adoption, ASIC registration, and (if applicable) ACNC registration.
 
 **Companion materials:** [federation/CHARTER.md](../federation/CHARTER.md), [federation/GOVERNANCE.md](../federation/GOVERNANCE.md), [FOUNDATION_PUBLIC_NAMING_AND_LEGAL_SAFETY.md](./FOUNDATION_PUBLIC_NAMING_AND_LEGAL_SAFETY.md)
@@ -23,19 +23,19 @@
 
 ## 2. Objects
 
-The objects of the Company are:
+The Company is a not-for-profit landscape architecture archive and plant library, with visualisation learning, teaching, and Teaching Studio. Its objects are to:
 
-2.1 **Open standard stewardship** — to maintain, publish, and govern an open, vendor-neutral metadata standard for landscape architecture and allied built-environment practice (presently **TLA-185** and **TLA-169**), including field dictionaries, JSON Schema modules, JSON-LD context, reference validator rules, and semantic versioning releases.
+2.1 publish and maintain open, citable digital infrastructure for the profession — a shared field dictionary, Library-facing grammar, TLA-185 / TLA-169 interchange, tools, jurisdiction packs, and evidence shapes;
 
-2.2 **Education and research infrastructure** — to provide neutral shared infrastructure (schema portal, worked examples, conformance criteria, and open assessment tools) suitable for teaching, citation, and independent review.
+2.2 act as an independent **standards and conformance board for landscape project records** (taxon, site context, climate disclosure, cultural protocol, synthetic lineage), including versioning, RFC process, and Foundation Approved criteria;
 
-2.3 **RFC governance** — to operate a transparent request-for-comment process for specification change, with published thresholds for minor and major releases.
+2.3 educate practices, educators, and agencies in that grammar;
 
-2.4 **National and international advocacy** — to advance climate-positive design, open planting data, and Connection to Country protocols in public metadata — without absorbing or controlling the internal operations of any member organisation.
+2.4 upon capacity, help steward a digital twin commons for open landscape metadata;
 
-2.5 **Conformance programme** — to publish and maintain **Foundation Approved** badge criteria as machine-checkable conformance against the open specification (distinct from commercial practitioner credentials).
+**provided that** the Company does not register, license, or accredit landscape architects; does not sell commercial Library, Hub, Tools, Archive Seal, or Studio+ products; does not control member practices; and applies surplus only to these objects.
 
-2.6 The Company must act consistently with its not-for-profit character and must not carry on activities that would disqualify it from charitable or deductible-gift-recipient status if such status is sought (subject to legal advice).
+2.5 The Company must act consistently with its not-for-profit character and must not carry on activities that would disqualify it from charitable or deductible-gift-recipient status if such status is sought (subject to legal advice). This clause is draft consultation only and is not a claim of incorporated or DGR status.
 
 ---
 

@@ -1,10 +1,10 @@
-import { FOUNDATION_RECENT_PUBLIC_UPDATES } from '../data/recentPublicUpdates.js'
+import { FOUNDATION_UPDATES_FEED } from '../data/recentPublicUpdates.js'
 import { SITE_ORIGIN } from '../data/site.js'
 
 /**
  * Public "Recent public updates" feed for apex marketing mirror and other consumers.
- * Static JSON at /recent-updates.json — curated homepage milestones only.
- * Source of truth: src/data/recentPublicUpdates.js (same list as RecentUpdatesStrip).
+ * Static JSON at /recent-updates.json — homepage milestones plus the latest Field Notes.
+ * Source of truth: src/data/recentPublicUpdates.js (same lists as RecentUpdatesStrip).
  * No secrets; safe to cache publicly.
  */
 
@@ -23,12 +23,13 @@ function mapUpdate(item) {
     title: String(item?.title || ''),
     summary: String(item?.summary || ''),
     href,
+    ...(item?.kind === 'field-note' ? { kind: 'field-note' } : {}),
     ...(external ? { external: true } : {})
   }
 }
 
 export async function GET() {
-  const updates = FOUNDATION_RECENT_PUBLIC_UPDATES.map(mapUpdate).filter(
+  const updates = FOUNDATION_UPDATES_FEED.map(mapUpdate).filter(
     (item) => item.title && item.href
   )
   const body = {

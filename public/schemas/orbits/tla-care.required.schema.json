@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://landscapearchive.org/schemas/orbits/tla-care.required.schema.json",
+  "title": "TLA-Care required-keys smoke (Draft — not normative)",
+  "description": "Required-key + enum smoke for la.archive.care-obligations.v1 golden examples. Not a full normative schema; not Archive Seal.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "schema_id",
+    "schema_version",
+    "pack_id",
+    "created_at",
+    "obligations",
+    "tla185_refs"
+  ],
+  "properties": {
+    "schema_id": { "const": "la.archive.care-obligations.v1" },
+    "schema_version": { "type": "integer", "const": 1 },
+    "pack_id": { "type": "string", "minLength": 1 },
+    "created_at": { "type": "string", "minLength": 1 },
+    "obligations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["obligation_id", "kind", "description", "cadence"],
+        "properties": {
+          "obligation_id": { "type": "string", "minLength": 1 },
+          "kind": {
+            "type": "string",
+            "enum": ["establishment", "maintenance", "inspection", "replacement", "other"]
+          },
+          "description": { "type": "string", "minLength": 1 },
+          "cadence": {
+            "type": "string",
+            "enum": ["once", "weekly", "monthly", "seasonal", "annual", "event_driven", "other"]
+          }
+        }
+      }
+    },
+    "tla185_refs": { "type": "object" }
+  }
+}

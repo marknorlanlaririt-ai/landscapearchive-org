@@ -26,7 +26,7 @@ export function buildFoundationContactSections() {
       facts: [
         { label: 'Open standard & governance', value: 'Specification stewardship, registry, citation, governance updates.' },
         { label: 'Commercial licensing', value: 'Enterprise use, TLA Brain, BIM integration, paid implementation beyond CC BY-NC-ND.' },
-        { label: 'Voluntary support', value: 'Paused — incorporation status (see Support page).' }
+        { label: 'Voluntary support', value: 'Foundation enquiry desk — optional contributions toward stewardship of the open standard (see Support page).' }
       ]
     },
     {
@@ -54,7 +54,7 @@ export function buildFoundationContactSections() {
         { label: 'Field registry', href: REGISTRY_PATH },
         { label: 'Citation', href: `${GOVERNANCE_PATH}#citation-guidance` },
         { label: 'Archive citations', href: ARCHIVE_CITATIONS_PATH, external: true },
-        { label: 'Support status', href: SUPPORT_PATH }
+        { label: 'Support the standard', href: SUPPORT_PATH }
       ]
     },
     {

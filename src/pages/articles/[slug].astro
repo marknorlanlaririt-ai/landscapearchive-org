@@ -1,13 +1,11 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro'
 import DocsSection from '../../components/DocsSection.astro'
-import FieldNoteMemberGate from '../../components/FieldNoteMemberGate.astro'
 import {
   PUBLISHED_FIELD_NOTES,
   FIELD_NOTES_NEXT_STEPS,
   formatArticleDate
 } from '../../data/articles.js'
-import { fieldNotePublicPreview } from '../../data/fieldNoteAccess.js'
 import { SCHEMA_PORTAL_URL } from '../../data/site.js'
 
 export function getStaticPaths() {
@@ -37,7 +35,7 @@ const articleJsonLd = {
   author: isPersonAuthor
     ? { '@type': 'Person', name: article.author }
     : { '@type': 'Organization', name: article.author },
-  isAccessibleForFree: false,
+  isAccessibleForFree: true,
   ...(Array.isArray(article.topics) && article.topics.length
     ? { articleSection: article.topics[0], keywords: article.topics.join(', ') }
     : {}),
@@ -59,7 +57,6 @@ const articleJsonLd = {
   ogType="article"
   articlePublishedTime={article.date}
   articleAuthor={article.author}
-  noindex
 >
   <article class="page essay">
     <div class="essay__head prose">
@@ -79,16 +76,8 @@ const articleJsonLd = {
       }
     </div>
 
-    {
-      article.legalNote && (
-        <p class="essay__legal-note essay__legal-note--lead" role="note">{article.legalNote}</p>
-      )
-    }
-
-    <FieldNoteMemberGate preview={fieldNotePublicPreview(article)} returnPath={articlePath}>
-      {article.sections.map((section) => <DocsSection {...section} sharePagePath={articlePath} />)}
-      <DocsSection {...FIELD_NOTES_NEXT_STEPS} sharePagePath={articlePath} />
-    </FieldNoteMemberGate>
+    {article.sections.map((section) => <DocsSection {...section} sharePagePath={articlePath} />)}
+    <DocsSection {...FIELD_NOTES_NEXT_STEPS} sharePagePath={articlePath} />
 
     <footer class="essay__foot">
       {
@@ -170,12 +159,6 @@ const articleJsonLd = {
     border: 1px solid var(--line-soft);
     border-radius: var(--radius-sm);
     background: var(--paper-raised);
-    color: var(--ink-muted);
-  }
-
-  .essay__legal-note--lead {
-    margin-top: 1.25rem;
-    margin-bottom: 0.25rem;
   }
 
   .essay__foot a {

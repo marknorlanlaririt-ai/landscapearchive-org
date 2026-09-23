@@ -15,13 +15,13 @@
       "slot": "climate",
       "label": "HKO climate layers (indicative)",
       "href": "https://www.hko.gov.hk/en/cis/climat.htm",
-      "note": "Starter pointer only — hub domain TBD; not a live Hong Kong commercial hub."
+      "note": "Indicative climate pointer."
     },
     {
       "slot": "projections",
       "label": "HKO climate projections (indicative)",
       "href": "https://www.hko.gov.hk/en/climate_change/climate_change.htm",
-      "note": "Illustrative projection slot — screening only; not a live hub join."
+      "note": "Illustrative projection slot for TLA-185 scenario fields — screening only."
     }
   ],
   "crosswalks": [],

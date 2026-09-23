@@ -15,10 +15,12 @@ export function getStaticPaths() {
 const { page } = Astro.props
 const pagePath = `/${page.slug}`
 const memberOnly = isMemberOnlyOrgPath(pagePath)
+/** Placeholder topic pages (e.g. /media) stay out of the index until content ships. */
+const shouldNoindex = memberOnly || Boolean(page.placeholder)
 const showVolunteerApplication = page.slug === 'volunteers'
 ---
 
-<BaseLayout title={page.title} description={page.lead} path={pagePath} noindex={memberOnly}>
+<BaseLayout title={page.title} description={page.lead} path={pagePath} noindex={shouldNoindex}>
   <div class="page topic" data-member-only-page={memberOnly ? '' : undefined}>
     <div class="topic__intro prose">
       <h1>{page.title}</h1>

@@ -1,0 +1,13 @@
+﻿name = "la-org-apex-proxy"
+main = "index.js"
+compatibility_date = "2026-07-01"
+account_id = "1abc6a37d5ea871fbb8e422d4bd79869"
+workers_dev = true
+
+[[routes]]
+pattern = "landscapearchive.org/*"
+zone_name = "landscapearchive.org"
+
+[[routes]]
+pattern = "www.landscapearchive.org/*"
+zone_name = "landscapearchive.org"

@@ -27,7 +27,7 @@
       "slot": "climate",
       "label": "ECCC / Canadian climate normals (indicative)",
       "href": "https://climate.weather.gc.ca/climate_normals/index_e.html",
-      "note": "Starter pointer only — bind via published climate crosswalk; not a live Canadian commercial hub."
+      "note": "Indicative climate pointer. Bind via the published climate crosswalk."
     },
     {
       "slot": "projections",
@@ -39,7 +39,7 @@
       "slot": "wildfire",
       "label": "Canadian Forest Fire Weather Index (indicative)",
       "href": "https://cwfis.cfs.nrcan.gc.ca/",
-      "note": "Planning-grade wildfire pointer — not a live hub join."
+      "note": "Planning-grade wildfire pointer."
     }
   ],
   "crosswalks": [

@@ -3,20 +3,22 @@
  * Merged into MESSAGES at bootstrap. Essay bodies stay English.
  */
 
+import { FOUNDATION_HERO_TITLE } from '../data/site.js'
+
 /** @type {Record<string, Record<string, string>>} */
 export const SECTION_MESSAGES = {
   en: {
-    'home.hero.title': 'Steward of the open landscape metadata specification.',
+    'home.hero.title': FOUNDATION_HERO_TITLE,
     'home.hero.lead':
-      'The Landscape Archive Foundation publishes <strong>TLA-185</strong> (185 documented elements) under CC BY-NC-ND 4.0: field registry, schemas, and conformance criteria for botanical, climate, sustainability, cultural, and synthetic-nature claims in project records.',
+      'The Landscape Archive Foundation publishes <strong>TLA-185</strong> (185 documented elements) under CC BY-NC-ND 4.0 for project records, and <strong>TLA-VIS</strong> (330 terms) under CC BY 4.0 for how a plant reads. TLA-185 records what is cited. TLA-VIS names how a plant reads.',
     'home.cta.governance': 'Governance',
     'home.cta.registry': 'Field registry',
     'home.cta.seal': 'Archive Seal',
     'home.cta.licence': 'Licence & scope',
     'home.cta.dictionary': 'Field dictionary',
-    'home.cta.adopt': 'Adoption',
+    'home.cta.adopt': 'Adopt',
     'home.pillars.lead':
-      'Five domains of public reference work. Shared definitions and open governance mark the boundary between the public specification and commercial implementation. The standards constellation (TLA-185 spine plus draft orbits) is listed under Governance.',
+      'Five domains of public reference work. Shared definitions and open governance mark the boundary between the public specification and commercial implementation. The standards constellation (TLA-185 spine, TLA-VIS sibling, plus draft orbits) is listed under Governance.',
     'gov.intro.title': 'Governance',
     'gov.intro.lead':
       'Intended stewardship of the open landscape metadata specification: three-entity structure, Foundation Standards, standards constellation (spine + orbits), institutional asks (EBDA / ELDX), licence, and interim stewardship. Draft terms for consultation only.',
@@ -25,7 +27,7 @@ export const SECTION_MESSAGES = {
       'Essays and working-group explainers from the Foundation. Titles and page chrome may appear in your language; full essay bodies remain English for now.'
   },
   es: {
-    'home.hero.title': 'Custodio de la especificación abierta de metadatos de paisaje.',
+    'home.hero.title': 'Un archivo de arquitectura paisajista y una biblioteca de plantas.',
     'home.hero.lead':
       'The Landscape Archive Foundation publica <strong>TLA-185</strong> (185 elementos documentados) bajo CC BY-NC-ND 4.0: registro de campos, esquemas y criterios de conformidad para afirmaciones botánicas, climáticas, de sostenibilidad, culturales y de naturaleza sintética en registros de proyecto.',
     'home.cta.governance': 'Gobernanza',
@@ -44,7 +46,7 @@ export const SECTION_MESSAGES = {
       'Ensayos y explicaciones del grupo de trabajo de la Foundation. Títulos y chrome pueden aparecer en su idioma; los cuerpos de ensayo siguen en inglés por ahora.'
   },
   fr: {
-    'home.hero.title': 'Garant de la spécification ouverte des métadonnées paysagères.',
+    'home.hero.title': 'Une archive d’architecture de paysage et une bibliothèque de plantes.',
     'home.hero.lead':
       'The Landscape Archive Foundation publie <strong>TLA-185</strong> (185 éléments documentés) sous CC BY-NC-ND 4.0 : registre de champs, schémas et critères de conformité pour les affirmations botaniques, climatiques, de durabilité, culturelles et de nature synthétique dans les dossiers de projet.',
     'home.cta.governance': 'Gouvernance',
@@ -63,7 +65,7 @@ export const SECTION_MESSAGES = {
       'Essais et notes du groupe de travail de la Foundation. Titres et chrome peuvent s’afficher dans votre langue ; les corps d’essais restent en anglais pour l’instant.'
   },
   de: {
-    'home.hero.title': 'Treuhänder der offenen Landschafts-Metadaten-Spezifikation.',
+    'home.hero.title': 'Ein Landschaftsarchitektur-Archiv und eine Pflanzenbibliothek.',
     'home.hero.lead':
       'The Landscape Archive Foundation veröffentlicht <strong>TLA-185</strong> (185 dokumentierte Elemente) unter CC BY-NC-ND 4.0: Feldregister, Schemas und Konformitätskriterien für botanische, klimatische, Nachhaltigkeits-, kulturelle und synthetische Naturaussagen in Projektdatensätzen.',
     'home.cta.governance': 'Governance',
@@ -82,7 +84,7 @@ export const SECTION_MESSAGES = {
       'Essays und Arbeitsgruppen-Erklärungen der Foundation. Titel und Chrome können in Ihrer Sprache erscheinen; Essay-Körper bleiben vorerst Englisch.'
   },
   pt: {
-    'home.hero.title': 'Guardião da especificação aberta de metadados de paisagem.',
+    'home.hero.title': 'Um arquivo de arquitetura paisagística e uma biblioteca de plantas.',
     'home.hero.lead':
       'The Landscape Archive Foundation publica <strong>TLA-185</strong> (185 elementos documentados) sob CC BY-NC-ND 4.0: registo de campos, esquemas e critérios de conformidade para afirmações botânicas, climáticas, de sustentabilidade, culturais e de natureza sintética em registos de projeto.',
     'home.cta.governance': 'Governança',
@@ -101,7 +103,7 @@ export const SECTION_MESSAGES = {
       'Ensaios e notas do grupo de trabalho da Foundation. Títulos e chrome podem aparecer no seu idioma; os corpos dos ensaios permanecem em inglês por agora.'
   },
   zh: {
-    'home.hero.title': '开放景观元数据规范的托管方。',
+    'home.hero.title': '风景园林档案与植物图书馆。',
     'home.hero.lead':
       'The Landscape Archive Foundation 以 CC BY-NC-ND 4.0 发布 <strong>TLA-185</strong>（185 个已记录要素）：字段注册表、模式，以及项目记录中植物、气候、可持续性、文化与合成自然主张的符合性准则。',
     'home.cta.governance': '治理',
@@ -119,7 +121,7 @@ export const SECTION_MESSAGES = {
     'articles.lead': 'Foundation 的文章与工作组说明。标题与界面可显示为您的语言；正文目前仍为英文。'
   },
   ja: {
-    'home.hero.title': 'オープンな景観メタデータ仕様のスチュワード。',
+    'home.hero.title': 'ランドスケープアーキテクチャのアーカイブと植物ライブラリ。',
     'home.hero.lead':
       'The Landscape Archive Foundation は <strong>TLA-185</strong>（文書化された 185 要素）を CC BY-NC-ND 4.0 で公開します。フィールド登録、スキーマ、およびプロジェクト記録における植物・気候・持続可能性・文化・合成自然の主張に関する適合基準です。',
     'home.cta.governance': 'ガバナンス',
@@ -138,7 +140,7 @@ export const SECTION_MESSAGES = {
       'Foundation のエッセイと作業部会の解説。タイトルとクロムはご利用言語で表示される場合があります。本文は当面英語のままです。'
   },
   ko: {
-    'home.hero.title': '개방형 조경 메타데이터 사양의 스튜어드.',
+    'home.hero.title': '조경 아카이브와 식물 라이브러리.',
     'home.hero.lead':
       'The Landscape Archive Foundation은 CC BY-NC-ND 4.0 하에 <strong>TLA-185</strong>(문서화된 185개 요소)를 게시합니다: 필드 레지스트리, 스키마, 프로젝트 기록의 식물·기후·지속가능성·문화·합성 자연 주장에 대한 적합성 기준.',
     'home.cta.governance': '거버넌스',
@@ -157,7 +159,7 @@ export const SECTION_MESSAGES = {
       'Foundation의 에세이와 작업반 해설. 제목과 크롬은 사용 언어로 표시될 수 있으며, 본문은 당분간 영어입니다.'
   },
   ms: {
-    'home.hero.title': 'Penjaga spesifikasi metadata landskap terbuka.',
+    'home.hero.title': 'Arkib senibina landskap dan perpustakaan tumbuhan.',
     'home.hero.lead':
       'The Landscape Archive Foundation menerbitkan <strong>TLA-185</strong> (185 elemen didokumenkan) di bawah CC BY-NC-ND 4.0: daftar medan, skema, dan kriteria pematuhan untuk tuntutan botani, iklim, kelestarian, budaya, dan alam sintetik dalam rekod projek.',
     'home.cta.governance': 'Tadbir urus',
@@ -176,7 +178,7 @@ export const SECTION_MESSAGES = {
       'Esei dan penerangan kumpulan kerja Foundation. Tajuk dan krom mungkin dipaparkan dalam bahasa anda; badan esei kekal dalam bahasa Inggeris buat masa ini.'
   },
   it: {
-    'home.hero.title': 'Custode della specifica aperta dei metadati del paesaggio.',
+    'home.hero.title': 'Un archivio di architettura del paesaggio e una biblioteca di piante.',
     'home.hero.lead':
       'The Landscape Archive Foundation pubblica <strong>TLA-185</strong> (185 elementi documentati) sotto CC BY-NC-ND 4.0: registro dei campi, schemi e criteri di conformità per affermazioni botaniche, climatiche, di sostenibilità, culturali e di natura sintetica nei registri di progetto.',
     'home.cta.governance': 'Governance',
@@ -195,7 +197,7 @@ export const SECTION_MESSAGES = {
       'Saggi e note del gruppo di lavoro della Foundation. Titoli e chrome possono apparire nella tua lingua; i corpi dei saggi restano in inglese per ora.'
   },
   ar: {
-    'home.hero.title': 'راعي مواصفة بيانات وصف المشهد المفتوحة.',
+    'home.hero.title': 'أرشيف عمارة المشهد ومكتبة نباتات.',
     'home.hero.lead':
       'تنشر The Landscape Archive Foundation <strong>TLA-185</strong> (185 عنصرًا موثقًا) بموجب CC BY-NC-ND 4.0: سجل الحقول والمخططات ومعايير المطابقة للادعاءات النباتية والمناخية والاستدامة والثقافية والطبيعة الاصطناعية في سجلات المشاريع.',
     'home.cta.governance': 'الحوكمة',
@@ -214,7 +216,7 @@ export const SECTION_MESSAGES = {
       'مقالات وشروح فريق العمل من Foundation. قد تظهر العناوين وواجهة الصفحة بلغتك؛ أجسام المقالات تبقى بالإنجليزية حالياً.'
   },
   hi: {
-    'home.hero.title': 'खुले लैंडस्केप मेटाडेटा विनिर्देश का संरक्षक।',
+    'home.hero.title': 'लैंडस्केप आर्किटेक्चर पुरालेख और पादप पुस्तकालय।',
     'home.hero.lead':
       'The Landscape Archive Foundation <strong>TLA-185</strong> (185 दस्तावेज़ीकृत तत्व) को CC BY-NC-ND 4.0 के अंतर्गत प्रकाशित करता है: फ़ील्ड रजिस्ट्री, स्कीमा, तथा परियोजना अभिलेखों में वानस्पतिक, जलवायु, स्थिरता, सांस्कृतिक और कृत्रिम-प्रकृति दावों के अनुरूपता मानदंड।',
     'home.cta.governance': 'शासन',
@@ -233,7 +235,7 @@ export const SECTION_MESSAGES = {
       'Foundation के निबंध और कार्य-समूह व्याख्याएँ। शीर्षक और क्रोम आपकी भाषा में दिख सकते हैं; निबंध निकाय अभी अंग्रेज़ी में रहेंगे।'
   },
   id: {
-    'home.hero.title': 'Penjaga spesifikasi metadata lanskap terbuka.',
+    'home.hero.title': 'Arsip arsitektur lanskap dan pustaka tumbuhan.',
     'home.hero.lead':
       'The Landscape Archive Foundation menerbitkan <strong>TLA-185</strong> (185 elemen terdokumentasi) di bawah CC BY-NC-ND 4.0: registri bidang, skema, dan kriteria kesesuaian untuk klaim botani, iklim, keberlanjutan, budaya, dan alam sintetis dalam catatan proyek.',
     'home.cta.governance': 'Tata kelola',
@@ -252,7 +254,7 @@ export const SECTION_MESSAGES = {
       'Esai dan penjelasan kelompok kerja Foundation. Judul dan chrome dapat muncul dalam bahasa Anda; badan esai tetap bahasa Inggris untuk saat ini.'
   },
   nl: {
-    'home.hero.title': 'Beheerder van de open landschapsmetadata-specificatie.',
+    'home.hero.title': 'Een landschapsarchitectuurarchief en een plantenbibliotheek.',
     'home.hero.lead':
       'The Landscape Archive Foundation publiceert <strong>TLA-185</strong> (185 gedocumenteerde elementen) onder CC BY-NC-ND 4.0: veldregister, schema’s en conformiteitscriteria voor botanische, klimaat-, duurzaamheids-, culturele en synthetische-natuurbeweringen in projectdossiers.',
     'home.cta.governance': 'Bestuur',
@@ -271,7 +273,7 @@ export const SECTION_MESSAGES = {
       'Essays en werkgroep-uitleg van de Foundation. Titels en chrome kunnen in uw taal verschijnen; essayteksten blijven voorlopig Engels.'
   },
   ru: {
-    'home.hero.title': 'Хранитель открытой спецификации ландшафтных метаданных.',
+    'home.hero.title': 'Архив ландшафтной архитектуры и библиотека растений.',
     'home.hero.lead':
       'The Landscape Archive Foundation публикует <strong>TLA-185</strong> (185 задокументированных элементов) по CC BY-NC-ND 4.0: реестр полей, схемы и критерии соответствия для ботанических, климатических, устойчивых, культурных и синтетическо-природных утверждений в проектных записях.',
     'home.cta.governance': 'Управление',
@@ -290,7 +292,7 @@ export const SECTION_MESSAGES = {
       'Эссе и пояснения рабочей группы Foundation. Заголовки и оболочка могут отображаться на вашем языке; тексты эссе пока остаются на английском.'
   },
   tr: {
-    'home.hero.title': 'Açık peyzaj meta veri spesifikasyonunun bekçisi.',
+    'home.hero.title': 'Bir peyzaj mimarlığı arşivi ve bitki kütüphanesi.',
     'home.hero.lead':
       'The Landscape Archive Foundation, <strong>TLA-185</strong>’i (185 belgelenmiş öğe) CC BY-NC-ND 4.0 altında yayımlar: alan kaydı, şemalar ve proje kayıtlarındaki botanik, iklim, sürdürülebilirlik, kültürel ve sentetik-doğa iddiaları için uygunluk ölçütleri.',
     'home.cta.governance': 'Yönetişim',
@@ -309,7 +311,7 @@ export const SECTION_MESSAGES = {
       'Foundation denemeleri ve çalışma grubu açıklamaları. Başlıklar ve arayüz dilinizde görünebilir; deneme gövdeleri şimdilik İngilizce kalır.'
   },
   th: {
-    'home.hero.title': 'ผู้ดูแลข้อกำหนดเมทาดาทาภูมิทัศน์แบบเปิด',
+    'home.hero.title': 'คลังงานภูมิสถาปัตยกรรมและห้องสมุดพืช',
     'home.hero.lead':
       'The Landscape Archive Foundation เผยแพร่ <strong>TLA-185</strong> (185 องค์ประกอบที่จัดทำเอกสาร) ภายใต้ CC BY-NC-ND 4.0: ทะเบียนฟิลด์ สคีมา และเกณฑ์ความสอดคล้องสำหรับข้อความเชิงพฤกษศาสตร์ ภูมิอากาศ ความยั่งยืน วัฒนธรรม และธรรมชาติสังเคราะห์ในบันทึกโครงการ',
     'home.cta.governance': 'ธรรมาภิบาล',
@@ -328,7 +330,7 @@ export const SECTION_MESSAGES = {
       'เรียงความและคำอธิบายกลุ่มทำงานจาก Foundation ชื่อเรื่องและส่วนควบคุมอินเทอร์เฟซอาจแสดงเป็นภาษาของคุณ เนื้อเรียงความยังเป็นภาษาอังกฤษในระยะนี้'
   },
   vi: {
-    'home.hero.title': 'Người giám hộ đặc tả siêu dữ liệu cảnh quan mở.',
+    'home.hero.title': 'Một kho lưu trữ kiến trúc cảnh quan và thư viện thực vật.',
     'home.hero.lead':
       'The Landscape Archive Foundation công bố <strong>TLA-185</strong> (185 phần tử được ghi nhận) theo CC BY-NC-ND 4.0: sổ đăng ký trường, lược đồ và tiêu chí phù hợp cho các tuyên bố thực vật, khí hậu, bền vững, văn hóa và thiên nhiên tổng hợp trong hồ sơ dự án.',
     'home.cta.governance': 'Quản trị',

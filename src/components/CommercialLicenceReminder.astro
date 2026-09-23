@@ -1,50 +1,109 @@
 ---
 /**
- * Short, certain commercial-licence reminder (matches apex marketing home band).
+ * Licence & scope callout — heading + CC summary + commercial boundary.
  */
-import { FOUNDATION_COMMERCIAL_LICENCE_REMINDER } from '../data/foundationWing.js'
+import {
+  FOUNDATION_COMMERCIAL_LICENCE_REMINDER,
+  FOUNDATION_LICENCE_LABEL,
+  FOUNDATION_LICENCE_SUMMARY,
+  FOUNDATION_LICENCE_URL,
+  TLA169_DISPLAY_ID,
+  TLA185_AUTHOR_CREDIT,
+  TLA185_DISPLAY_ID
+} from '../data/foundationWing.js'
+import {
+  TLAVIS_DISPLAY_ID,
+  TLAVIS_LICENCE_LABEL,
+  TLAVIS_LICENCE_URL,
+  TLAVIS_PATH
+} from '../data/tlaVis.js'
+import { LICENCE_PATH } from '../data/licenceScopeContent.js'
 
 interface Props {
   compact?: boolean
+  /** Hide the section title when the page already has Licence & scope as h1. */
+  omitHeading?: boolean
+  /** Licence page only. Homepage callout stays without the founder credit. */
+  showAuthorCredit?: boolean
 }
 
-const { compact = false } = Astro.props
+const { compact = false, omitHeading = false, showAuthorCredit = false } = Astro.props
 ---
 
 <aside
-  class:list={['commercial-licence-reminder', compact && 'commercial-licence-reminder--compact']}
-  aria-label="Commercial licence reminder"
+  class:list={['licence-scope-callout', compact && 'licence-scope-callout--compact']}
+  aria-labelledby={omitHeading ? undefined : 'licence-scope-callout-heading'}
+  aria-label={omitHeading ? 'Licence summary' : undefined}
 >
-  <p>
-    {FOUNDATION_COMMERCIAL_LICENCE_REMINDER}
-    {' '}
-    <a href="/licence">Licence &amp; scope</a>.
+  {omitHeading ? null : (
+    <>
+      <p class="licence-scope-callout__eyebrow">Open specification</p>
+      <h2 id="licence-scope-callout-heading" class="licence-scope-callout__title">Licence &amp; scope</h2>
+    </>
+  )}
+  <p class="licence-scope-callout__body">
+    {FOUNDATION_LICENCE_SUMMARY}
+    {TLA185_DISPLAY_ID} / {TLA169_DISPLAY_ID} are published under
+    <a href={FOUNDATION_LICENCE_URL} rel="license noopener" target="_blank">{FOUNDATION_LICENCE_LABEL}</a>;
+    <a href={TLAVIS_PATH}>{TLAVIS_DISPLAY_ID}</a> under
+    <a href={TLAVIS_LICENCE_URL} rel="license noopener" target="_blank">{TLAVIS_LICENCE_LABEL}</a>.
+  </p>
+  <p class="licence-scope-callout__body">{FOUNDATION_COMMERCIAL_LICENCE_REMINDER}</p>
+  {showAuthorCredit ? <p class="licence-scope-callout__body">{TLA185_AUTHOR_CREDIT}</p> : null}
+  <p class="licence-scope-callout__action">
+    <a class="btn btn--primary" href={LICENCE_PATH}>Read licence &amp; scope</a>
   </p>
 </aside>
 
 <style>
-  .commercial-licence-reminder {
-    margin: 1.25rem 0 0;
-    padding: 0.85rem 1rem;
-    border: 1px solid var(--line-soft);
+  .licence-scope-callout {
+    margin: 1.75rem 0 0;
+    padding: 1.15rem 1.25rem 1.25rem;
+    max-width: 42rem;
+    border: 1px solid var(--accent-strong);
+    border-left-width: 4px;
     border-radius: var(--radius-sm);
     background: var(--paper-raised);
-    max-width: 40rem;
+    box-shadow: 0 1px 0 rgba(52, 61, 74, 0.08);
   }
 
-  .commercial-licence-reminder--compact {
-    margin-top: 1rem;
+  .licence-scope-callout--compact {
+    margin-top: 1.35rem;
   }
 
-  .commercial-licence-reminder p {
-    margin: 0;
-    font-size: 0.8rem;
+  .licence-scope-callout__eyebrow {
+    margin: 0 0 0.2rem;
+    font-family: var(--font-sans);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent-strong);
+  }
+
+  .licence-scope-callout__title {
+    margin: 0 0 0.65rem;
+    font-family: var(--font-serif);
+    font-size: 1.35rem;
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--ink);
+  }
+
+  .licence-scope-callout__body {
+    margin: 0 0 0.7rem;
+    font-size: 0.95rem;
     line-height: 1.55;
-    color: var(--ink-soft);
+    color: var(--ink);
   }
 
-  .commercial-licence-reminder a {
+  .licence-scope-callout__body a {
     color: var(--accent-strong);
     font-weight: 600;
+    text-underline-offset: 0.15em;
+  }
+
+  .licence-scope-callout__action {
+    margin: 0.85rem 0 0;
   }
 </style>

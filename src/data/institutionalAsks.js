@@ -1,17 +1,17 @@
 /**
- * Institutional asks — proposed stewardship instruments the Foundation positions toward.
- * Honesty: these are public asks / goals in formation — not incorporated bodies,
- * not government agencies, and not instruments with legal force today.
+ * Institutional asks — EBDA and ELDX remain two separate instruments.
+ * They orbit the Foundation’s proposed digital twin commons; they are not that commons.
  */
 
-import { GOVERNANCE_PATH, TLA185_DISPLAY_ID } from './foundationWing.js'
+import { GOVERNANCE_PATH, TLA169_DISPLAY_ID, TLA185_DISPLAY_ID } from './foundationWing.js'
+import { TLAVIS_DISPLAY_ID, TLAVIS_LICENCE_LABEL } from './tlaVis.js'
 
 export const INSTITUTIONAL_ASKS_SECTION_ID = 'institutional-asks'
 export const INSTITUTIONAL_ASKS_PATH = `${GOVERNANCE_PATH}#${INSTITUTIONAL_ASKS_SECTION_ID}`
 export const INSTITUTIONAL_ASKS_HEADING = 'Institutional asks'
 
 export const INSTITUTIONAL_ASKS_STATUS_LINE =
-  'Public asks in formation — not incorporated bodies, not government agencies, and not instruments with legal force today.'
+  'Public asks in formation under consultation. EBDA and ELDX remain two distinct instruments.'
 
 /**
  * @typedef {{
@@ -30,7 +30,7 @@ export const INSTITUTIONAL_ASKS = Object.freeze([
     fullName: 'The Ecological & Built-Environment Data Authority (EBDA)',
     definition:
       `A proposed public-interest stewardship instrument for ecological and built-environment data conformance, disclosure shape, and standards gravity that orbits ${TLA185_DISPLAY_ID}. ` +
-      'The Foundation asks for EBDA as institutional weight beside the open grammar — not as an existing authority or government mandate.'
+      'The Foundation asks for EBDA as institutional weight beside the open grammar.'
   },
   {
     id: 'eldx',
@@ -38,20 +38,20 @@ export const INSTITUTIONAL_ASKS = Object.freeze([
     fullName: 'The International Land-Data Exchange (ELDX)',
     definition:
       'A proposed cross-border interchange for land and landscape project records under the open metadata grammar. ' +
-      'The Foundation asks for ELDX as exchange infrastructure — not a marketplace, not a biodiversity occurrence network, and not a live exchange today.'
+      'The Foundation asks for ELDX as exchange infrastructure — separate from EBDA.'
   }
 ])
 
 export const INSTITUTIONAL_ASKS_INTRO =
-  'Beyond the published field spine and draft orbits, the Foundation names two institutional instruments it seeks. ' +
-  'Both are stewardship goals and public asks for consultation — not claims that such bodies already exist, are incorporated, or carry legal force.'
+  'Beside the potential that The Landscape Archive Foundation helps steward a digital twin commons upon incorporation, the Foundation names two further institutional instruments. ' +
+  'EBDA and ELDX remain separate. Both are stewardship goals and public asks for consultation.'
 
 export const INSTITUTIONAL_ASKS_FOOTNOTE =
-  'These asks sit with the Foundation layer. They are distinct from Archive Seal, commercial Archive products, and Vault proprietary IP. ' +
-  'Licence for the open specification remains CC BY-NC-ND 4.0.'
+  'These asks sit with the Foundation’s public agenda. They are distinct from Archive Seal, commercial Archive products, Vault proprietary IP, and from the Foundation’s digital twin potential. ' +
+  `Licence for the ${TLA185_DISPLAY_ID} / ${TLA169_DISPLAY_ID} specification remains CC BY-NC-ND 4.0; ${TLAVIS_DISPLAY_ID} is published under ${TLAVIS_LICENCE_LABEL}.`
 
 /** Compact home / standards band copy (one short paragraph). */
 export const INSTITUTIONAL_ASKS_HOME_BLURB =
-  'The Foundation asks for two proposed instruments beside the open grammar: ' +
+  'The Foundation also asks for two separate instruments: ' +
   'the Ecological & Built-Environment Data Authority (EBDA) for public-interest data stewardship gravity, ' +
-  'and the International Land-Data Exchange (ELDX) for cross-border land/landscape interchange under open metadata — both asks in formation, not existing authorities.'
+  'and the International Land-Data Exchange (ELDX) for cross-border land/landscape interchange under open metadata.'

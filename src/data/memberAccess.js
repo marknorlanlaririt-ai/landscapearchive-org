@@ -22,6 +22,9 @@ export const SESSION_HANDOFF_ORG_PATHS = Object.freeze([
 export const ARCHIVE_SESSION_VERIFY_URL = `${ARCHIVE_ORIGIN}/api/foundation/session-verify`
 export const ARCHIVE_ORG_ACCESS_VERIFY_URL = `${ARCHIVE_ORIGIN}/api/foundation/org-access-verify`
 export const ARCHIVE_ORG_SIGN_IN_URL = `${ARCHIVE_ORIGIN}/api/foundation/org-sign-in`
+/** Members board lives on the Archive app host — org cannot read that session cookie. */
+export const ARCHIVE_MEMBERS_BOARD_URL = 'https://app.landscapearchive.com.au/community'
+export const ARCHIVE_MEMBERS_LEARNING_URL = 'https://app.landscapearchive.com.au/community/learn'
 export const ARCHIVE_FOUNDATION_SIGN_OUT_URL = `${ARCHIVE_ORIGIN}/api/foundation/sign-out`
 
 /** Canonical cookie policy (shared with landscapearchive.com.au SPA). */
@@ -132,5 +135,5 @@ export const ARCHIVE_VOLUNTEER_APPLICATION_URL = `${ARCHIVE_ORIGIN}/api/foundati
 export const ARCHIVE_DIRECTOR_APPLICATION_URL = `${ARCHIVE_ORIGIN}/api/foundation/director-application`
 export const ARCHIVE_TERM_PROPOSAL_URL = `${ARCHIVE_ORIGIN}/api/foundation/term-proposal`
 
-/** Public director application path (easter egg destination). */
+/** Public director application path. */
 export const DIRECTOR_APPLY_PATH = '/directors/apply'

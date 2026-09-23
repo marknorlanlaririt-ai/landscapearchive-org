@@ -1,0 +1,34 @@
+﻿TLA-185 + TLA-VIS
+Landscape Archive / Foundation
+
+Two sibling standards. One records a plant. The other names how it reads.
+
+TLA-185 is the commercial plant protocol â€” identification, naming, and the open field registry. 185 documented elements. Cite it under CC BY-NC-ND 4.0.
+
+TLA-VIS is the open plant visualisation grammar: habit, foliage, lamina, surface, bloom, condition, time, and provenance. 330 terms across eight modules. CC BY 4.0.
+
+They are siblings, not versions. TLA-185 asks what is recorded about a taxon. TLA-VIS names how that plant reads.
+
+TLA-VIS is a public vocabulary and specification â€” not an ISO standard, not an independent board. Term names are published; per-term botanical definitions remain outstanding. Engine and Studio implementation stay Vault IP.
+
+Foundation standards. Not a shop drop.
+
+landscapearchive.org
+TLA-185 â†’ landscapearchive.org/registry
+TLA-VIS â†’ landscapearchive.org/standards/tla-vis
+
+#LandscapeArchitecture #PlantingDesign #LandscapeArchive #OpenStandards
+
+--- FIRST COMMENT (paste links; Instagram may hide the caption URL) ---
+TLA-185 field registry: https://landscapearchive.org/registry
+TLA-VIS (330 terms): https://landscapearchive.org/standards/tla-vis
+Foundation: https://landscapearchive.org
+
+--- ALT TEXT ---
+Square poster split vertically: slate-blue field for TLA-185 (identify / name / record; 185 fields; CC BY-NC-ND 4.0) and amber field for TLA-VIS (330 terms; visualise / condition; CC BY 4.0). Cream footer reads Landscape Archive and landscapearchive.org.
+
+--- SUGGESTED PROFILE BIO ---
+Landscape Archive / Foundation
+TLA-185 + TLA-VIS
+landscapearchive.org
+

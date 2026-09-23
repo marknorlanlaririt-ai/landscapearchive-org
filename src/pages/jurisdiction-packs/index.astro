@@ -1,0 +1,128 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import {
+  JURISDICTION_PACKS_INDEX_PATH,
+  jurisdictionPackJsonPath,
+  jurisdictionPackPagePath,
+  loadJurisdictionIndex
+} from '../../data/jurisdictionPacks.js'
+import { TLA185_DISPLAY_ID } from '../../data/foundationWing.js'
+
+const catalogue = loadJurisdictionIndex()
+---
+
+<BaseLayout
+  title="Jurisdiction packs"
+  description={`${TLA185_DISPLAY_ID} jurisdiction packs bind local country and subnational codes to the open field registry. Layer 2 adoption artefacts, not live commercial hubs.`}
+  path={JURISDICTION_PACKS_INDEX_PATH}
+>
+  <article class="page jp-index">
+    <header class="jp-index__head prose">
+      <p class="eyebrow">Open standard · Layer 2</p>
+      <h1>Jurisdiction packs</h1>
+      <p>
+        Each pack binds local country and subnational codes, indicative dataset pointers, and climate
+        disclosure crosswalks to fixed {TLA185_DISPLAY_ID} field IDs. They are adoption artefacts for
+        project records. Australia remains the live commercial Library fill.
+      </p>
+      <p>
+        {TLA185_DISPLAY_ID} is one international dictionary. Australia is where it was first exercised
+        and where the commercial Hub is live. That is origin and fill. A UK or Canadian
+        studio uses the same field IDs and fills them from local flora, climate
+        products, and procurement rules.
+        See
+        <a href="/governance#one-dictionary">One international dictionary</a>.
+      </p>
+      <p class="jp-index__banner" role="note">{catalogue.honesty}</p>
+    </header>
+
+    <ul class="jp-index__list">
+      {
+        catalogue.packs.map((pack) => (
+          <li class="jp-index__item">
+            <div class="jp-index__item-head">
+              <h2>
+                <a href={jurisdictionPackPagePath(pack.packId)}>{pack.label}</a>
+              </h2>
+              <span class="jp-index__chip">{pack.status}</span>
+            </div>
+            <p class="jp-index__meta">
+              <code>{pack.country}</code>
+              {' · '}
+              <a href={jurisdictionPackPagePath(pack.packId)}>Readable pack</a>
+              {' · '}
+              <a href={jurisdictionPackJsonPath(pack.packId)}>JSON</a>
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class="jp-index__footnote prose">
+      Machine catalogue:
+      <a href="/jurisdiction-packs/index.json">index.json</a>
+      ·
+      <a href="/jurisdiction-packs/schema.json">schema.json</a>
+    </p>
+  </article>
+</BaseLayout>
+
+<style>
+  .jp-index__head {
+    padding-block: clamp(2.6rem, 6vw, 4rem) 1rem;
+  }
+
+  .jp-index__banner {
+    padding: 0.85rem 1rem;
+    margin: 1rem 0 0;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--accent-strong);
+    background: var(--paper-raised);
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+  }
+
+  .jp-index__list {
+    list-style: none;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    max-width: 40rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .jp-index__item {
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .jp-index__item-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .jp-index__item-head h2 {
+    margin: 0;
+    font-size: 1.15rem;
+  }
+
+  .jp-index__chip {
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  .jp-index__meta {
+    margin: 0.35rem 0 0;
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+  }
+
+  .jp-index__footnote {
+    margin-top: 1.5rem;
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+  }
+</style>

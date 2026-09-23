@@ -7,7 +7,6 @@
   "baseStandardId": "169",
   "baseFieldCount": 169,
   "fieldCount": 28,
-  "generatedAt": "2026-07-04T03:53:19.544Z",
   "licence": {
     "publicStandard": "CC-BY-NC-ND-4.0",
     "documentation": "CC-BY-NC-ND-4.0"
@@ -511,5 +510,6 @@
   ],
   "preview": true,
   "totalFieldCount": 185,
-  "previewFieldCount": 28
+  "previewFieldCount": 28,
+  "generatedAt": "2026-07-26T04:52:21.724Z"
 }
