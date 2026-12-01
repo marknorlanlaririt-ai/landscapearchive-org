@@ -1,4 +1,39 @@
-﻿## 2026-12-01 - Field note dek append (sixth): Oops, I did it again
+﻿## 2026-12-01 - Field note dek append (seventh–eighth): Oops, I did it again
+
+**Scope:** foundation, field-notes
+**Status:** done
+
+### Did
+- Appended Mark’s seventh and eighth dek lines after “I hope you enjoyed the show.” (blank-line breaks kept):
+  - I’m sorry but this time I am choosing me.
+  - But, which one of me?
+  - Welcome to the age of the aquarius.
+  - oh, but I am sure you’ve planned for that, too.
+  - Right, martini?
+  - I hope you enjoyed the show.
+  - Would’ve, could’ve, did it anyway.
+  - And no, you are not claiming Dark. That’s on you, remember?
+- Fixed Mark’s typo `rememeber` → `remember`; kept capital **Dark** (field note title).
+- U+2019 in I’m, you’ve, Would’ve, could’ve, That’s.
+- Kept title/body/`omitNextSteps` unchanged.
+
+### Why
+Founder added two more live dek lines; preserve paragraph breaks and spelling fix.
+
+### Files touched
+- `src/data/fieldNoteOopsIDidItAgain.js`
+- `docs/CHANGELOG.md`
+
+### Follow-ups / blockers
+- Sync Archive `fieldNotesArticles.js` and redeploy both.
+
+### Links
+- https://landscapearchive.org/articles/oops-i-did-it-again
+- https://landscapearchive.org/field-notes.json
+
+---
+
+## 2026-12-01 - Field note dek append (sixth): Oops, I did it again
 
 **Scope:** foundation, field-notes
 **Status:** done
