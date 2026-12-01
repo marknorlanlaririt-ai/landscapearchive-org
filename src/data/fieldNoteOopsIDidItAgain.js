@@ -1,0 +1,19 @@
+import { FOUNDATION_AUTHOR_NAME } from './foundationWing.js'
+
+/**
+ * Field Note. Title is italic.
+ * One-line description (dek). No body sections. No Next Steps close.
+ */
+export const OOPS_I_DID_IT_AGAIN_NOTE = {
+  slug: 'oops-i-did-it-again',
+  status: 'published',
+  title: 'Oops, I did it again',
+  titleItalic: true,
+  dek: 'I’m sorry but this time I am choosing me.',
+  author: FOUNDATION_AUTHOR_NAME,
+  date: '2026-12-01',
+  readingTime: '',
+  topics: ['Culture'],
+  omitNextSteps: true,
+  sections: []
+}

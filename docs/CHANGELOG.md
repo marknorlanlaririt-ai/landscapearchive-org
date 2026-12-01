@@ -1,4 +1,31 @@
-﻿## 2026-12-01 - Locked S3 mark on Foundation preview
+﻿## 2026-12-01 - Field note dek: Oops, I did it again
+
+**Scope:** foundation, field-notes
+**Status:** done
+
+### Did
+- Set *Oops, I did it again* description (`dek`) to: I’m sorry but this time I am choosing me.
+- Kept title italic; no body sections; `omitNextSteps` unchanged.
+- Production Pages deploy (`landscapearchive-org`, `--branch main`).
+
+### Why
+Founder filled the previously empty description on the already-live title-only note.
+
+### Files touched
+- `src/data/fieldNoteOopsIDidItAgain.js`
+- `docs/CHANGELOG.md`
+
+### Follow-ups / blockers
+- None for this copy fix.
+
+### Links
+- https://landscapearchive.org/articles/oops-i-did-it-again
+- https://05a38e9e.landscapearchive-org.pages.dev/articles/oops-i-did-it-again
+- HEAD (dirty deploy): `866565f56512e338445cdb755d11db38233143c2`
+
+---
+
+## 2026-12-01 - Locked S3 mark on Foundation preview
 
 **Scope:** brand, favicon, header
 **Status:** in-progress
