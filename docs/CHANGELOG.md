@@ -1,4 +1,36 @@
-﻿## 2026-12-01 - Field note dek append: Oops, I did it again
+﻿## 2026-12-01 - Field note dek append (sixth): Oops, I did it again
+
+**Scope:** foundation, field-notes
+**Status:** done
+
+### Did
+- Appended Mark’s sixth dek line after “Right, martini?” (blank-line breaks kept):
+  - I’m sorry but this time I am choosing me.
+  - But, which one of me?
+  - Welcome to the age of the aquarius.
+  - oh, but I am sure you’ve planned for that, too.
+  - Right, martini?
+  - I hope you enjoyed the show.
+- Kept title/body/`omitNextSteps` unchanged; U+2019 in I’m and you’ve.
+- Confirmed restored Field Notes registry still at 28 published (no re-restore needed).
+
+### Why
+Founder added another live dek line; preserve paragraph breaks.
+
+### Files touched
+- `src/data/fieldNoteOopsIDidItAgain.js`
+- `docs/CHANGELOG.md`
+
+### Follow-ups / blockers
+- Sync Archive `fieldNotesArticles.js` if still on five-line dek.
+
+### Links
+- https://landscapearchive.org/articles/oops-i-did-it-again
+- https://landscapearchive.org/field-notes.json
+
+---
+
+## 2026-12-01 - Field note dek append: Oops, I did it again
 
 **Scope:** foundation, field-notes
 **Status:** done
