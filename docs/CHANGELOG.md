@@ -1,4 +1,32 @@
-## 2026-12-01 - Field note dek append (fourteenth): Oops, I did it again
+﻿## 2026-12-01 - Field note dek rewrite: Oops, I did it again
+
+**Scope:** foundation, field-notes
+**Status:** done
+
+### Did
+- Rewrote *Oops, I did it again* dek to Mark’s four-paragraph cut only:
+  - I’m sorry but this time I am choosing me.
+  - But, which one of me?
+  - Welcome to the age of the aquarius.
+  - Purchase some plants , buy a subscription, or over-intellectualise.
+- Removed all lines from “oh, but I am sure you’ve planned…” through “congratulations to everyone, i almost died.” (Ken tip, express post, photo booths, safe line, GG, etc.).
+- Space before comma after plants; British over-intellectualise; U+2019 in I’m; blank-line breaks kept.
+
+### Why
+Founder cut the live dek down to these four beats only.
+
+### Files touched
+- `src/data/fieldNoteOopsIDidItAgain.js`
+- `docs/CHANGELOG.md`
+
+### Follow-ups / blockers
+- Sync Archive from apex tip and redeploy both.
+
+### Links
+- https://landscapearchive.org/articles/oops-i-did-it-again
+- https://app.landscapearchive.com.au/field-notes/oops-i-did-it-again
+
+---## 2026-12-01 - Field note dek append (fourteenth): Oops, I did it again
 
 **Scope:** foundation, field-notes
 **Status:** done
