@@ -26,7 +26,7 @@ const { id = 'standards-constellation', heading = STANDARDS_CONSTELLATION_TITLE 
         <li class:list={['constellation__item', `constellation__item--${item.role}`]}>
           <div class="constellation__head">
             <span class="constellation__role">
-              {item.role === 'spine' ? 'Records spine' : item.role === 'sibling' ? 'Visualisation' : 'Orbit'}
+              {item.role === 'spine' ? 'Records spine' : item.role === 'sibling' ? 'Visualisation' : item.role === 'content' ? 'Content' : 'Orbit'}
             </span>
             <h3 class="constellation__name">
               {item.href ? <a href={item.href}>{item.shortName}</a> : item.shortName}

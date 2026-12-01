@@ -8,6 +8,10 @@
 import { TLA185_DISPLAY_ID, TLA185_FIELD_COUNT, REGISTRY_PATH } from './foundationWing.js'
 import { getOrbitPathForConstellationId } from './standardsOrbits.js'
 import { TLAVIS_DISPLAY_ID, TLAVIS_PATH, TLAVIS_TERM_COUNT } from './tlaVis.js'
+import {
+  LICENSING_ENQUIRY_LINE,
+  LICENSING_PRODUCT_COPY_HELD
+} from './licensingEnquiryHold.js'
 
 /** @typedef {'published' | 'draft' | 'in-development'} ConstellationMaturity */
 
@@ -179,14 +183,14 @@ export const STANDARDS_CONSTELLATION = Object.freeze([
   },
   {
     id: 'regional-flora',
-    shortName: 'Regional flora packs',
-    schemaId: 'la.archive.regional-flora-pack.v1',
-    role: 'orbit',
+    shortName: 'Regional flora',
+    schemaId: null,
+    role: 'content',
     maturity: 'in-development',
-    maturityLabel: 'In development',
+    maturityLabel: 'Content under TLA-185',
     href: null,
     summary:
-      'Region-scoped content packs bound to hubs. Named on the roadmap; graduation under Foundation profile language is deferred.'
+      'Region-scoped Library content under the same TLA-185 grammar. Not a new TLA. Australia is the sold fill; other hubs remain research packs until counsel-cleared.'
   },
   {
     id: 'deferred-orbits',
@@ -194,10 +198,10 @@ export const STANDARDS_CONSTELLATION = Object.freeze([
     schemaId: null,
     role: 'orbit',
     maturity: 'in-development',
-    maturityLabel: 'In development',
+    maturityLabel: 'Named and deferred',
     href: null,
     summary:
-      'Plant-instance identity, cultural-protocol profile, and plant-recipe interchange remain named for later work.'
+      'Cultural-protocol and plant-recipe stay named and deferred. Plant-instance identity stays named with them. Do not mint numbers for these yet.'
   }
 ])
 
@@ -206,4 +210,6 @@ export const STANDARDS_CONSTELLATION_FOOTNOTE =
   'Public draft pages live under /standards. ' +
   'Beside the constellation, the Foundation names institutional asks EBDA and ELDX ' +
   '(proposed stewardship instruments); see Governance. ' +
-  'Commercial Library, Hub, Studio+™, populated datasets, and Archive Seal stay separately licensed.'
+  (LICENSING_PRODUCT_COPY_HELD
+    ? LICENSING_ENQUIRY_LINE
+    : 'Commercial Library, Hub, Studio+™, populated datasets, and Archive Seal stay separately licensed.')

@@ -1,3 +1,5 @@
+import { LICENSING_ENQUIRY_LINE, LICENSING_PRODUCT_COPY_HELD } from './licensingEnquiryHold.js'
+
 // Canonical identity for the international Foundation site.
 
 /** Apex origin — the international home of the Foundation + open standard. */
@@ -65,8 +67,17 @@ export const LANDSCAPE_ARCHIVE_INDEPENDENCE_NOTICE =
   'The Landscape Archive Pty Ltd is an independent commercial operator. We are not affiliated with, endorsed by, sponsored by, or representative of any professional institute, industry association, registration board, university, government agency, or standards body unless and until we state that relationship expressly in writing signed by us and, where required, by that third party.'
 
 /** Mirror la-frontend/src/config/brandPublic.js — Foundation relation + incorporation honesty. */
+export const LANDSCAPE_ARCHIVE_PRACTISE_NOTICE =
+  'Nobody here licenses the right to practise. Archive membership, Foundation Approved, a register check, and contribution are not registration, accreditation, or a statutory licence to practise.'
+
+export const ARCHIVE_RECORD_UTILITY_LINE =
+  'Archive is the shared plant-record utility for professionally attested networks. The Foundation, once it exists, can be their standards institute. Vault holds the work. Nobody here licenses the right to practise.'
+
+export const ARCHIVE_FOUNDATION_INTERIM_STEWARDSHIP =
+  'Until the Foundation is incorporated, The Landscape Vault Pty Ltd holds copyright of the open specification and The Landscape Archive Pty Ltd hosts the draft site. The Foundation name is an intended steward only. It cannot sign, employ, hold grants, or take charity funds. Grammar, draft consultation, and schema conformance stay published. Practise remains with the institutes and registration boards that already issue it.'
+
 export const LANDSCAPE_ARCHIVE_FOUNDATION_RELATION_NOTICE =
-  'The Landscape Archive Foundation is intended to be the separate steward of the open TLA-185 landscape metadata standard (not yet incorporated as an independent entity; stewarded and powered by The Landscape Vault in the interim), published at https://landscapearchive.org/. If and when The Landscape Archive Foundation is incorporated as an independent entity, it will remain a separate non-commercial steward of that open specification. Incorporation does not make The Landscape Archive Pty Ltd or the Foundation an industry association or professional institute. Reference to that specification, participation in Foundation governance, or use of Foundation Approved conformance criteria does not create membership, accreditation, registration, or agency on our part unless expressly agreed in writing.'
+  `The Landscape Archive Foundation is intended to be the separate steward of the open TLA-185 landscape metadata standard (not yet incorporated as an independent entity; stewarded and powered by The Landscape Vault in the interim), published at https://landscapearchive.org/. If and when The Landscape Archive Foundation is incorporated as an independent entity, it will remain a separate non-commercial steward of that open specification. Incorporation does not make The Landscape Archive Pty Ltd or the Foundation an industry association or professional institute. Reference to that specification, participation in Foundation governance, or use of Foundation Approved conformance criteria does not create membership, accreditation, registration, or agency on our part unless expressly agreed in writing. ${LANDSCAPE_ARCHIVE_PRACTISE_NOTICE}`
 
 export const LANDSCAPE_ARCHIVE_GEOGRAPHIC_SCOPE_NOTICE =
   'Made in Australia. The open TLA-185 standard is international; landscapearchive.com.au is the live commercial hub; additional regional hubs are planned and not live until published. We do not claim ownership of landscapearchive.com.'
@@ -122,8 +133,12 @@ export const SITE_FOOTER_STANDARD_LINKS = Object.freeze([
 export const FOUNDATION_MISSION =
   'The Landscape Archive Foundation is a landscape architecture archive and plant library, with visualisation learning, teaching, and Teaching Studio.'
 
-export const FOUNDATION_MISSION_SUPPORT =
-  'TLA-VIS stays free under CC BY 4.0 without membership. Field Notes are published on this site. Planting factory, Studio+, and Plant Store are commercial Archive products.'
+const FOUNDATION_MISSION_SUPPORT_FULL =
+  'TLA-VIS stays free under CC BY 4.0 without membership. Field Notes are public essays under CC BY-NC-ND 4.0. Planting factory, Studio+, and Plant Store are commercial Archive products.'
+
+export const FOUNDATION_MISSION_SUPPORT = LICENSING_PRODUCT_COPY_HELD
+  ? `TLA-VIS stays free under CC BY 4.0 without membership. Field Notes are public essays under CC BY-NC-ND 4.0. ${LICENSING_ENQUIRY_LINE}`
+  : FOUNDATION_MISSION_SUPPORT_FULL
 
 /**
  * Institutional requirement for global-scale operation of the standard.
@@ -136,5 +151,9 @@ export const FOUNDATION_HERO_TITLE = 'A landscape architecture archive and plant
 
 export const SITE_TAGLINE = 'Visualisation learning, teaching, and Teaching Studio.'
 
-export const SITE_DESCRIPTION =
-  'The Landscape Archive Foundation is a landscape architecture archive and plant library, with visualisation learning, teaching, and Teaching Studio. TLA-VIS stays free under CC BY 4.0 without membership. TLA-185 / TLA-169 are published under CC BY-NC-ND 4.0. Not a practitioner registration board. Planting factory, Studio+, and Plant Store are commercial Archive products.'
+const SITE_DESCRIPTION_FULL =
+  'The Landscape Archive Foundation is a landscape architecture archive and plant library, with visualisation learning, teaching, and Teaching Studio. TLA-VIS stays free under CC BY 4.0 without membership. TLA-185 / TLA-169 are published under CC BY-NC-ND 4.0. Archive is the shared plant-record utility for professionally attested networks. Not a practitioner registration board. Nobody here licenses the right to practise. Planting factory, Studio+, and Plant Store are commercial Archive products.'
+
+export const SITE_DESCRIPTION = LICENSING_PRODUCT_COPY_HELD
+  ? `The Landscape Archive Foundation is a landscape architecture archive and plant library, with visualisation learning, teaching, and Teaching Studio. TLA-VIS stays free under CC BY 4.0 without membership. TLA-185 / TLA-169 are published under CC BY-NC-ND 4.0. Archive is the shared plant-record utility for professionally attested networks. Nobody here licenses the right to practise. ${LICENSING_ENQUIRY_LINE}`
+  : SITE_DESCRIPTION_FULL

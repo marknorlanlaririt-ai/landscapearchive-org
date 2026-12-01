@@ -8,15 +8,13 @@ when the full RFQ sentence is too long.
 ---
 
 Landscape metadata interchange shall reference the open TLA-185 registry at
-schema.landscapearchive.org (CC BY-NC-ND 4.0). Commercial Library, Hub, Studio+™,
-and Archive Seal remain separately licensed where the tender requires Archive-attested
-packages from an authorised organisation.
+schema.landscapearchive.org (CC BY-NC-ND 4.0). Licensing enquiries: 03 7074 8831.
 
 Canonical links
 • Full RFQ sentence: https://landscapearchive.org/adopt#procurement-sentence
 • Tender micro-clause: https://landscapearchive.org/adopt#tender-appendix
 • RFQ checklist: https://landscapearchive.org/industry-practice#rfq-checklist
-• Authorised directory (commercial): https://landscapearchive.com.au/authorised
+• Licensing enquiries: 03 7074 8831
 • Licence: https://landscapearchive.org/licence
 
 Honesty
@@ -24,4 +22,4 @@ Honesty
 • Foundation Approved criteria are not a live self-serve product.
 • Archive Seal is a separate commercial attestation (not Foundation Approved).
 • No institute collaboration is claimed without a published MoU.
-• Live commercial hub: Australia (landscapearchive.com.au). Other hubs planned, not live.
+• Licensing enquiries: 03 7074 8831.

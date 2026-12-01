@@ -7,6 +7,11 @@ import {
   TLA169_DISPLAY_ID
 } from '../data/foundationWing.js'
 import { FOUNDATION_DISPLAY_NAME } from '../data/site.js'
+import {
+  LICENSING_ENQUIRY_LINE,
+  LICENSING_ENQUIRY_PHONE_DISPLAY,
+  LICENSING_PRODUCT_COPY_HELD
+} from '../data/licensingEnquiryHold.js'
 
 interface Props {
   id?: string
@@ -42,9 +47,15 @@ const { id = 'firewall-diagram', heading = 'Three-entity structure' } = Astro.pr
         <span class="firewall__role">Commercial operator · today</span>
         <h3 class="firewall__name">{FOUNDATION_INTERIM_HOST}</h3>
         <ul class="firewall__list">
-          <li>SaaS, Library, Hub, Data API</li>
-          <li>Revit / BIM integrations</li>
-          <li>Subscriptions, contracts, support</li>
+          {LICENSING_PRODUCT_COPY_HELD ? (
+            <li>Licensing enquiries: {LICENSING_ENQUIRY_PHONE_DISPLAY}</li>
+          ) : (
+            <>
+              <li>SaaS, Library, Hub, Data API</li>
+              <li>Revit / BIM integrations</li>
+              <li>Subscriptions, contracts, support</li>
+            </>
+          )}
         </ul>
         {/* TODO(founder-confirm-abn): verify ABN 90 694 672 403 against ASIC before launch. */}
         <p class="firewall__meta">Active Australian company · ABN 90 694 672 403</p>
@@ -67,8 +78,9 @@ const { id = 'firewall-diagram', heading = 'Three-entity structure' } = Astro.pr
 
   <p class="firewall__footnote">
     Public {TLA185_DISPLAY_ID} / {TLA169_DISPLAY_ID} specification is licensed under {FOUNDATION_LICENCE_LABEL}.
-    Library, Hub, Studio+™, Data API, and populated datasets are licensed separately by the commercial
-    operator and are not under Creative Commons.
+    {LICENSING_PRODUCT_COPY_HELD
+      ? LICENSING_ENQUIRY_LINE
+      : 'Library, Hub, Studio+™, Data API, and populated datasets are licensed separately by the commercial operator and are not under Creative Commons.'}
   </p>
 </section>
 

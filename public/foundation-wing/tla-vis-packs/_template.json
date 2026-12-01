@@ -1,0 +1,39 @@
+{
+  "packId": "region-or-biome-id",
+  "packLabel": "Region or biome display name",
+  "version": "0.0.0",
+  "status": "empty-template",
+  "licence": "CC-BY-4.0",
+  "scope": "Jurisdiction or biome add-on for TLA-VIS. Not part of the core grammar.",
+  "coreGrammarVersion": "1.1.0",
+  "steward": "",
+  "notes": [
+    "Copy this file, rename it, and fill taxa + status rules.",
+    "Do not add visual-form terms here — propose those for the core international pass instead."
+  ],
+  "biogeographicRegions": [],
+  "biosecurity": {
+    "authority": "",
+    "lists": [],
+    "notes": ""
+  },
+  "taxa": [
+    {
+      "scientificName": "",
+      "cultivar": null,
+      "wfoTaxonId": "",
+      "powoId": "",
+      "nativeRange": "",
+      "siteStatusByPlace": [
+        {
+          "place": "",
+          "siteStatus": "indigenous"
+        }
+      ],
+      "tlaVisHints": {
+        "growthForm": [],
+        "referenceNotes": ""
+      }
+    }
+  ]
+}

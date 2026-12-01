@@ -9,6 +9,10 @@ import {
   TLA185_DISPLAY_ID
 } from '../data/foundationWing.js'
 import {
+  LICENSING_ENQUIRY_LINE,
+  LICENSING_PRODUCT_COPY_HELD
+} from '../data/licensingEnquiryHold.js'
+import {
   TLAVIS_DISPLAY_ID,
   TLAVIS_LICENCE_LABEL,
   TLAVIS_LICENCE_URL,
@@ -31,10 +35,9 @@ const { compact = false } = Astro.props
     <a href={FOUNDATION_LICENCE_URL} rel="license noopener" target="_blank">{FOUNDATION_LICENCE_LABEL}</a>;
     <a href={TLAVIS_PATH}>{TLAVIS_DISPLAY_ID}</a> under
     <a href={TLAVIS_LICENCE_URL} rel="license noopener" target="_blank">{TLAVIS_LICENCE_LABEL}</a>.
-    Populated datasets, trait values, Library, Hub, Landscape Archive Tools desktop apps, Archive Seal,
-    Studio+™, Data API, and the plant engine require separate licences from The Landscape
-    Archive Pty Ltd and are not offered under Creative Commons. Open grammar citation is not a
-    licensed Archive package or Seal.
+    {LICENSING_PRODUCT_COPY_HELD
+      ? LICENSING_ENQUIRY_LINE
+      : 'Populated datasets, trait values, Library, Hub, Landscape Archive Tools desktop apps, Archive Seal, Studio+™, Data API, and the plant engine require separate licences from The Landscape Archive Pty Ltd and are not offered under Creative Commons. Open grammar citation is not a licensed Archive package or Seal.'}
     {' '}
     {TLA185_AUTHOR_CREDIT}
     {' '}

@@ -12,6 +12,10 @@ import {
 import { SCHEMA_PORTAL_URL } from './site.js'
 import { buildFoundationAwardsTopicPage } from './foundationAwardsProgramme.js'
 import { ADOPT_PROCUREMENT_SENTENCE } from './adoptContent.js'
+import {
+  LICENSING_ENQUIRY_LINE,
+  LICENSING_PRODUCT_COPY_HELD
+} from './licensingEnquiryHold.js'
 
 const placeholderLead =
   'This section is in preparation. Check back as the Foundation publishes interim working-group material, or contact us if you would like early access or to contribute.'
@@ -47,16 +51,20 @@ export function formatProcurementRfqChecklistPlainText() {
     `☐ Evidence Checker: https://landscapearchive.org${EVIDENCE_CHECKER_PATH}`,
     '  Local inspect only — not Archive Seal, Foundation Approved, or government approval.',
     '',
-    'WHEN THE BRIEF REQUIRES ARCHIVE-ATTESTED DELIVERABLES',
-    '☐ Require a licensed Landscape Archive package from an authorised organisation',
-    '  (not merely open TLA-185 JSON). Directory: https://landscapearchive.com.au/authorised',
-    '☐ Where seals are specified, require an Archive Seal mark / seal manifest',
-    '  that is within its valid period (Seals renew monthly; expired seals are invalid).',
-    '  Seal: https://landscapearchive.com.au/archive-seal',
-    '☐ Authenticity of seals is checked by Landscape Archive administrators',
-    '  (not a public self-serve tool). Directory: https://landscapearchive.com.au/authorised',
-    '☐ Do not treat Foundation Approved / Evidence Checker as an Archive licence',
-    '  or as government approval.',
+    ...(LICENSING_PRODUCT_COPY_HELD
+      ? ['LICENSING', `☐ ${LICENSING_ENQUIRY_LINE}`]
+      : [
+          'WHEN THE BRIEF REQUIRES ARCHIVE-ATTESTED DELIVERABLES',
+          '☐ Require a licensed Landscape Archive package from an authorised organisation',
+          '  (not merely open TLA-185 JSON). Directory: https://landscapearchive.com.au/authorised',
+          '☐ Where seals are specified, require an Archive Seal mark / seal manifest',
+          '  that is within its valid period (Seals renew monthly; expired seals are invalid).',
+          '  Seal: https://landscapearchive.com.au/archive-seal',
+          '☐ Authenticity of seals is checked by Landscape Archive administrators',
+          '  (not a public self-serve tool). Directory: https://landscapearchive.com.au/authorised',
+          '☐ Do not treat Foundation Approved / Evidence Checker as an Archive licence',
+          '  or as government approval.'
+        ]),
     '',
     'PROCUREMENT REFERENCE LANGUAGE',
     ADOPT_PROCUREMENT_SENTENCE,
@@ -64,8 +72,12 @@ export function formatProcurementRfqChecklistPlainText() {
     'NOTES',
     '• Empty modules / missing fields → note the gap and send to draft consultation.',
     '• Open TLA-185 grammar is free to cite — citing the dictionary does not require a purchase.',
-    '• Commercial Library, Hub, Studio+™, Data API, licensed packages, and Archive Seal',
-    '  are separate Archive products (not Creative Commons).',
+    LICENSING_PRODUCT_COPY_HELD
+      ? `• ${LICENSING_ENQUIRY_LINE}`
+      : '• Commercial Library, Hub, Studio+™, Data API, licensed packages, and Archive Seal',
+    ...(LICENSING_PRODUCT_COPY_HELD
+      ? []
+      : ['  are separate Archive products (not Creative Commons).']),
     '',
     'NEXT LINKS',
     '• Industry & practice: https://landscapearchive.org/industry-practice',
@@ -149,7 +161,9 @@ export const foundationTopicPages = Object.freeze({
           '<strong>What a term is</strong> — One published entry in that vocabulary: a human-readable name, a stable id (for example <code>185-004</code>), and a permanent link you can cite in a methods section, studio brief, or RFQ. Citing a term does not require a commercial licence.',
           '<strong>What the schema / pack is</strong> — The structural shape for exchanging data — analogous to a form with named slots. The pack (JSON Schema modules and examples) defines which slots exist and how they nest; project data occupies those slots. Use published keys only; do not invent new registry field keys for a pilot.',
           '<strong>What Evidence Checker and the validator do</strong> — They support local inspection of disclosed claims. Neither instrument is a certificate, accreditation, or government approval.',
-          '<strong>Free grammar vs paid Archive fill</strong> — The dictionary and conformance rules remain free to cite under CC BY-NC-ND 4.0. Filled Library depth, Hub, membership seats, Studio+™, Data API, and delivery tooling are commercial products of The Landscape Archive Pty Ltd and are not under Creative Commons.',
+          LICENSING_PRODUCT_COPY_HELD
+            ? `<strong>Free grammar</strong> — The dictionary and conformance rules remain free to cite under CC BY-NC-ND 4.0. ${LICENSING_ENQUIRY_LINE}`
+            : '<strong>Free grammar vs paid Archive fill</strong> — The dictionary and conformance rules remain free to cite under CC BY-NC-ND 4.0. Filled Library depth, Hub, membership seats, Studio+™, Data API, and delivery tooling are commercial products of The Landscape Archive Pty Ltd and are not under Creative Commons.',
           '<strong>Is this Australia only?</strong> TLA-185 is one international dictionary. Australia is origin and live commercial fill. Other countries bind the same field IDs through jurisdiction packs and crosswalks. See <a href="/governance#one-dictionary">One international dictionary</a>.',
           '<strong>What to do next</strong> — If you are an institute, use the Institution Join Kit. If you are a studio, browse the open field dictionary → complete one Studio Pilot citation deliverable → propose a missing term. See <a href="/adopt#start-here">which door</a>.'
         ],
@@ -166,7 +180,9 @@ export const foundationTopicPages = Object.freeze({
         heading: 'Why free grammar / paid implementations elsewhere',
         paragraphs: [
           'The Landscape Archive Foundation (interim stewardship pending incorporation) stewards the public grammar: field dictionary, schemas, and draft reference documentation. Citing that grammar does not require a purchase.',
-          'Filled Library depth, Hub, membership seats, BIM connector delivery, Studio+™, Evidence/compliance product paths, and metered Data API / OEM redistribution (when clearance gates allow) are commercial products of The Landscape Archive Pty Ltd. Keeping the dictionary publicly citable supports procurement and curriculum reference independent of any single commercial implementation.'
+          LICENSING_PRODUCT_COPY_HELD
+            ? `Citing that grammar does not require a purchase. ${LICENSING_ENQUIRY_LINE}`
+            : 'Filled Library depth, Hub, membership seats, BIM connector delivery, Studio+™, Evidence/compliance product paths, and metered Data API / OEM redistribution (when clearance gates allow) are commercial products of The Landscape Archive Pty Ltd. Keeping the dictionary publicly citable supports procurement and curriculum reference independent of any single commercial implementation.'
         ],
         actions: [
           { label: 'Open field dictionary', href: DICTIONARY_URL, external: true },

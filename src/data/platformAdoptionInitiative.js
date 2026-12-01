@@ -5,6 +5,10 @@
  */
 
 import { ADOPT_PATH, GOVERNANCE_PATH, TLA185_DISPLAY_ID } from './foundationWing.js'
+import {
+  LICENSING_ENQUIRY_LINE,
+  LICENSING_PRODUCT_COPY_HELD
+} from './licensingEnquiryHold.js'
 
 export const PLATFORM_ADOPTION_SECTION_ID = 'platform-adoption'
 export const PLATFORM_ADOPTION_PATH = `${GOVERNANCE_PATH}#${PLATFORM_ADOPTION_SECTION_ID}`
@@ -49,7 +53,9 @@ export const PLATFORM_ADOPTION_INTRO =
 
 export const PLATFORM_ADOPTION_BODY =
   `The aim is durable capability: practices that can read and write open ${TLA185_DISPLAY_ID} records, extend workflows with code where it serves design, and ship landscape-native software that keeps living systems, evidence, and authorship legible. ` +
-  'Commercial Archive connectors and Studio+™ delivery remain separate products. This initiative is Foundation stewardship of public grammar and professional digital literacy — an invitation to build for landscape architecture itself.'
+  (LICENSING_PRODUCT_COPY_HELD
+    ? LICENSING_ENQUIRY_LINE
+    : 'Commercial Archive connectors and Studio+™ delivery remain separate products. This initiative is Foundation stewardship of public grammar and professional digital literacy — an invitation to build for landscape architecture itself.')
 
 export const PLATFORM_ADOPTION_FOOTNOTE =
   'Vendor products remain free to implement the open grammar. This page names a discipline-led software path, not a partnership claim with any named platform.'

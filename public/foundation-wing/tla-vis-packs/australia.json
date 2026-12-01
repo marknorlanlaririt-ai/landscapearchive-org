@@ -1,0 +1,239 @@
+{
+  "packId": "australia",
+  "packLabel": "Australia",
+  "version": "0.1.0",
+  "status": "seed",
+  "licence": "CC-BY-4.0",
+  "scope": "Australia jurisdiction pack for TLA-VIS. Visual terms stay in the core grammar; this pack carries native-range notes, site-status defaults, and biosecurity pointers for Australian work.",
+  "coreGrammarVersion": "1.1.0",
+  "steward": "The Landscape Archive Foundation",
+  "notes": [
+    "Seeded from existing Archive Australia-facing models and sclerophyll-first vocabulary history.",
+    "Site status is always relative to a stated Australian place; a WA endemic is not indigenous in Sydney by default.",
+    "Biosecurity rows are pointers only — confirm against the current federal/state lists before publishing claims."
+  ],
+  "biogeographicRegions": [
+    "Australia — general",
+    "Australia — south-west WA",
+    "Australia — south-east",
+    "Australia — tropics / Queensland wet tropics",
+    "Australia — arid / semi-arid",
+    "Australia — coastal"
+  ],
+  "biosecurity": {
+    "authority": "Australian federal and state weed / biosecurity lists (confirm current)",
+    "lists": [
+      {
+        "id": "weeds-of-national-significance",
+        "label": "Weeds of National Significance (WoNS)",
+        "url": "https://weeds.org.au/",
+        "note": "Pointer only; not reproduced here."
+      },
+      {
+        "id": "state-declared-weeds",
+        "label": "State and territory declared weed lists",
+        "url": "",
+        "note": "Use the relevant state authority for site-status = invasive."
+      }
+    ],
+    "notes": "Mark siteStatus invasive only when the relevant list and place support it. Cultivated ornamentals are cultivated until naturalised."
+  },
+  "taxa": [
+    {
+      "scientificName": "Corymbia citriodora",
+      "cultivar": null,
+      "wfoTaxonId": "",
+      "powoId": "",
+      "nativeRange": "Eastern Australia",
+      "siteStatusByPlace": [
+        { "place": "Australia — eastern natural range", "siteStatus": "indigenous" },
+        { "place": "Australia — planted amenity", "siteStatus": "cultivated" }
+      ],
+      "tlaVisHints": { "growthForm": ["tree"], "referenceNotes": "Lemon-scented gum; Archive crown models." }
+    },
+    {
+      "scientificName": "Eucalyptus caesia",
+      "cultivar": "Silver Princess",
+      "wfoTaxonId": "",
+      "powoId": "",
+      "nativeRange": "South-west Western Australia",
+      "siteStatusByPlace": [
+        { "place": "Australia — south-west WA natural range", "siteStatus": "indigenous" },
+        { "place": "Australia — eastern amenity planting", "siteStatus": "cultivated" }
+      ],
+      "tlaVisHints": {
+        "growthForm": ["tree"],
+        "referenceNotes": "Illustrates pruinose / waxy bloom and weeping crown."
+      }
+    },
+    {
+      "scientificName": "Waterhousea floribunda",
+      "cultivar": null,
+      "wfoTaxonId": "",
+      "powoId": "",
+      "nativeRange": "Eastern Australia",
+      "siteStatusByPlace": [
+        { "place": "Australia — eastern natural range", "siteStatus": "indigenous" },
+        { "place": "Australia — amenity planting", "siteStatus": "cultivated" }
+      ],
+      "tlaVisHints": { "growthForm": ["tree"], "referenceNotes": "Weeping lilly pilly own-model." }
+    },
+    {
+      "scientificName": "Syzygium smithii",
+      "cultivar": null,
+      "wfoTaxonId": "",
+      "powoId": "",
+      "nativeRange": "Eastern Australia",
+      "siteStatusByPlace": [
+        { "place": "Australia — eastern natural range", "siteStatus": "indigenous" },
+        { "place": "Australia — amenity planting", "siteStatus": "cultivated" }
+      ],
+      "tlaVisHints": {
+        "growthForm": ["tree", "shrub"],
+        "referenceNotes": "Lilly pilly group; confirm accepted name against WFO when anchoring."
+      }
+    },
+    {
+      "scientificName": "Grevillea",
+      "cultivar": "Ned Kelly",
+      "wfoTaxonId": "",
+      "powoId": "",
+      "nativeRange": "Australia (genus)",
+      "siteStatusByPlace": [
+        { "place": "Australia — amenity planting", "siteStatus": "cultivated" }
+      ],
+      "tlaVisHints": { "growthForm": ["shrub"], "referenceNotes": "Toothbrush / spike bloom types." }
+    },
+    {
+      "scientificName": "Grevillea",
+      "cultivar": "Red Clusters",
+      "wfoTaxonId": "",
+      "powoId": "",
+      "nativeRange": "Australia (genus)",
+      "siteStatusByPlace": [
+        { "place": "Australia — amenity planting", "siteStatus": "cultivated" }
+      ],
+      "tlaVisHints": { "growthForm": ["shrub"], "referenceNotes": "" }
+    },
+    {
+      "scientificName": "Isopogon",
+      "cultivar": "Candy Cones",
+      "wfoTaxonId": "",
+      "powoId": "",
+      "nativeRange": "Australia (genus)",
+      "siteStatusByPlace": [
+        { "place": "Australia — amenity planting", "siteStatus": "cultivated" }
+      ],
+      "tlaVisHints": { "growthForm": ["shrub"], "referenceNotes": "" }
+    },
+    {
+      "scientificName": "Banksia brownii",
+      "cultivar": null,
+      "wfoTaxonId": "",
+      "powoId": "",
+      "nativeRange": "South-west Western Australia",
+      "siteStatusByPlace": [
+        { "place": "Australia — south-west WA natural range", "siteStatus": "indigenous" },
+        { "place": "Australia — cultivated collections", "siteStatus": "cultivated" }
+      ],
+      "tlaVisHints": { "growthForm": ["shrub", "tree"], "referenceNotes": "Feather-leaved banksia models." }
+    },
+    {
+      "scientificName": "Banksia marginata",
+      "cultivar": null,
+      "wfoTaxonId": "",
+      "powoId": "",
+      "nativeRange": "South-eastern Australia",
+      "siteStatusByPlace": [
+        { "place": "Australia — south-east natural range", "siteStatus": "indigenous" }
+      ],
+      "tlaVisHints": { "growthForm": ["shrub", "tree"], "referenceNotes": "" }
+    },
+    {
+      "scientificName": "Leucophyta brownii",
+      "cultivar": null,
+      "wfoTaxonId": "",
+      "powoId": "",
+      "nativeRange": "Southern Australian coasts",
+      "siteStatusByPlace": [
+        { "place": "Australia — southern coastal natural range", "siteStatus": "indigenous" },
+        { "place": "Australia — amenity planting", "siteStatus": "cultivated" }
+      ],
+      "tlaVisHints": {
+        "growthForm": ["cushion", "shrub"],
+        "referenceNotes": "Reference example for cushion / felted surface."
+      }
+    },
+    {
+      "scientificName": "Archontophoenix alexandrae",
+      "cultivar": null,
+      "wfoTaxonId": "",
+      "powoId": "",
+      "nativeRange": "North-eastern Australia",
+      "siteStatusByPlace": [
+        { "place": "Australia — tropical natural range", "siteStatus": "indigenous" },
+        { "place": "Australia — amenity planting", "siteStatus": "cultivated" }
+      ],
+      "tlaVisHints": { "growthForm": ["palm"], "referenceNotes": "" }
+    },
+    {
+      "scientificName": "Jacaranda mimosifolia",
+      "cultivar": null,
+      "wfoTaxonId": "",
+      "powoId": "",
+      "nativeRange": "South America",
+      "siteStatusByPlace": [
+        { "place": "Australia — amenity planting", "siteStatus": "cultivated" },
+        { "place": "Australia — where naturalised locally", "siteStatus": "naturalised" }
+      ],
+      "tlaVisHints": {
+        "growthForm": ["tree"],
+        "referenceNotes": "Not Australian-native; kept here because it is a common Australian street tree depiction."
+      }
+    },
+    {
+      "scientificName": "Asparagus densiflorus",
+      "cultivar": null,
+      "wfoTaxonId": "",
+      "powoId": "",
+      "nativeRange": "southern Africa",
+      "siteStatusByPlace": [
+        { "place": "Australia — amenity / container", "siteStatus": "cultivated" },
+        { "place": "Australia — where listed as weed", "siteStatus": "invasive" }
+      ],
+      "tlaVisHints": {
+        "growthForm": ["groundcover", "caudex"],
+        "referenceNotes": "Confirm state weed status before asserting invasive at a site."
+      }
+    },
+    {
+      "scientificName": "Agave attenuata",
+      "cultivar": null,
+      "wfoTaxonId": "",
+      "powoId": "",
+      "nativeRange": "Mexico",
+      "siteStatusByPlace": [
+        { "place": "Australia — amenity planting", "siteStatus": "cultivated" }
+      ],
+      "tlaVisHints": {
+        "growthForm": ["succulent", "rosette"],
+        "referenceNotes": "Reference for rosette / succulent-leaf."
+      }
+    },
+    {
+      "scientificName": "Lomandra",
+      "cultivar": null,
+      "wfoTaxonId": "",
+      "powoId": "",
+      "nativeRange": "Australia (genus)",
+      "siteStatusByPlace": [
+        { "place": "Australia — natural range by species", "siteStatus": "indigenous" },
+        { "place": "Australia — amenity planting", "siteStatus": "cultivated" }
+      ],
+      "tlaVisHints": {
+        "growthForm": ["grass", "sedge"],
+        "referenceNotes": "Engine already has lomandra leaf template; sedge/grass distinction still under review."
+      }
+    }
+  ]
+}

@@ -5,6 +5,10 @@
 
 import { TLA169_DISPLAY_ID, TLA185_DISPLAY_ID } from './foundationWing.js'
 import { FOUNDATION_MISSION, FOUNDATION_MISSION_SUPPORT } from './site.js'
+import {
+  LICENSING_ENQUIRY_LINE,
+  LICENSING_PRODUCT_COPY_HELD
+} from './licensingEnquiryHold.js'
 
 export const RECORDS_STANDARDS_UPDATE_PATH = '/updates/records-standards-body'
 
@@ -27,7 +31,9 @@ export const RECORDS_STANDARDS_UPDATE = Object.freeze({
       heading: 'What we mean',
       paragraphs: [
         `A records-standards body publishes the vocabulary and evidence shape of landscape project records. For ${TLA185_DISPLAY_ID} and ${TLA169_DISPLAY_ID}, that vocabulary includes taxon, site context, climate disclosure, cultural protocol, and synthetic lineage.`,
-        'Practices, educators, and agencies may cite that grammar as public infrastructure. Populated inventories, Library holdings, Hub, Tools, Archive Seal, and Studio+ remain licensed products of The Landscape Archive Pty Ltd.'
+        LICENSING_PRODUCT_COPY_HELD
+          ? `Practices, educators, and agencies may cite that grammar as public infrastructure. ${LICENSING_ENQUIRY_LINE}`
+          : 'Practices, educators, and agencies may cite that grammar as public infrastructure. Populated inventories, Library holdings, Hub, Tools, Archive Seal, and Studio+ remain licensed products of The Landscape Archive Pty Ltd.'
       ]
     },
     {

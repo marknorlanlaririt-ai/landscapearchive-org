@@ -8,6 +8,10 @@ import {
   TLA185_DISPLAY_ID
 } from './foundationWing.js'
 import {
+  LICENSING_ENQUIRY_LINE,
+  LICENSING_PRODUCT_COPY_HELD
+} from './licensingEnquiryHold.js'
+import {
   TLAVIS_DISPLAY_ID,
   TLAVIS_LICENCE_LABEL,
   TLAVIS_PATH
@@ -52,7 +56,9 @@ export const CC_INHERITANCE_FOCI = Object.freeze([
   {
     id: 'boundary',
     label: 'Licence boundary',
-    note: 'Creative Commons covers the public specification and the visualisation grammar. Library, Hub, Studio+™, Data API, 3D assets, the plant engine, and populated datasets remain separately licensed commercial products.'
+    note: LICENSING_PRODUCT_COPY_HELD
+      ? `Creative Commons covers the public specification and the visualisation grammar. ${LICENSING_ENQUIRY_LINE}`
+      : 'Creative Commons covers the public specification and the visualisation grammar. Library, Hub, Studio+™, Data API, 3D assets, the plant engine, and populated datasets remain separately licensed commercial products.'
   }
 ])
 

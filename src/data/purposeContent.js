@@ -18,8 +18,14 @@ import {
   TLAVIS_TERM_COUNT
 } from './tlaVis.js'
 import { DIGITAL_TWIN_FOUNDATION_PATH } from './digitalTwinFoundation.js'
+import {
+  LICENSING_ENQUIRY_LINE,
+  LICENSING_PRODUCT_COPY_HELD
+} from './licensingEnquiryHold.js'
 import { INSTITUTIONAL_ASKS_PATH } from './institutionalAsks.js'
 import {
+  ARCHIVE_FOUNDATION_INTERIM_STEWARDSHIP,
+  ARCHIVE_RECORD_UTILITY_LINE,
   FOUNDATION_MISSION,
   FOUNDATION_MISSION_SUPPORT,
   FOUNDATION_SCALE_INFRASTRUCTURE
@@ -67,18 +73,26 @@ export function buildFoundationIntendedPurposeSections() {
         'It does not register, license, or accredit landscape architects. It is not a social-care remit, and not a membership institute.'
       ],
       bullets: [
-        'Archive and plant library — field grammar and citation on this site; filled Library on the Archive site',
+        LICENSING_PRODUCT_COPY_HELD
+          ? `Archive and plant library — field grammar and citation on this site. ${LICENSING_ENQUIRY_LINE}`
+          : 'Archive and plant library — field grammar and citation on this site; filled Library on the Archive site',
         `Visualisation learning — ${TLAVIS_DISPLAY_ID}, ${TLAVIS_TERM_COUNT} terms across ${TLAVIS_MODULE_COUNT} modules, ${TLAVIS_LICENCE_LABEL}, no membership`,
         'Teaching and Teaching Studio',
-        `${TLA185_DISPLAY_ID} / ${TLA169_DISPLAY_ID} field grammar remains published here for citation; populated inventories stay licensed separately`
+        LICENSING_PRODUCT_COPY_HELD
+          ? `${TLA185_DISPLAY_ID} / ${TLA169_DISPLAY_ID} field grammar remains published here for citation. ${LICENSING_ENQUIRY_LINE}`
+          : `${TLA185_DISPLAY_ID} / ${TLA169_DISPLAY_ID} field grammar remains published here for citation; populated inventories stay licensed separately`
       ]
     },
     {
       id: 'draft-mission-boundaries',
       heading: 'Mission boundaries',
       paragraphs: [
+        ARCHIVE_RECORD_UTILITY_LINE,
+        ARCHIVE_FOUNDATION_INTERIM_STEWARDSHIP,
         'This site does not offer shares, equity, options, or other investment products in The Landscape Archive Pty Ltd, The Landscape Vault Pty Ltd, or the Foundation.',
-        `Open ${TLA185_DISPLAY_ID} / ${TLA169_DISPLAY_ID} grammar remains published here under interim stewardship. Commercial seats and Archive Seal renewals on the Australian hub fund product labour separately.`,
+        LICENSING_PRODUCT_COPY_HELD
+          ? `Open ${TLA185_DISPLAY_ID} / ${TLA169_DISPLAY_ID} grammar remains published here under interim stewardship. ${LICENSING_ENQUIRY_LINE}`
+          : `Open ${TLA185_DISPLAY_ID} / ${TLA169_DISPLAY_ID} grammar remains published here under interim stewardship. Commercial seats and Archive Seal renewals on the Australian hub fund product labour separately.`,
         'Foundation incorporation, any future endowment, and related capital structures remain matters for counsel and entity formation.'
       ],
       actions: [

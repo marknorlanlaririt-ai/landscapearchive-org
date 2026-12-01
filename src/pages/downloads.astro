@@ -11,6 +11,12 @@ import {
 import { TLA185_DISPLAY_ID } from '../data/foundationWing.js'
 import { ARCHIVE_ORIGIN } from '../data/site.js'
 import { LICENCE_PATH } from '../data/licenceScopeContent.js'
+import {
+  LICENSING_ENQUIRY_LINE,
+  LICENSING_ENQUIRY_PHONE_DISPLAY,
+  LICENSING_ENQUIRY_PHONE_HREF,
+  LICENSING_PRODUCT_COPY_HELD
+} from '../data/licensingEnquiryHold.js'
 
 const referenceLinks = FOUNDATION_DOWNLOAD_LINKS.filter(
   (link) => link.kind !== 'tool' && link.id !== 'evidence-checker' && link.id !== 'validator'
@@ -38,23 +44,38 @@ const pausedToolLinks = toolLinks.filter((link) => link.paused)
           <p class="downloads__banner" role="note">
             <strong>{FOUNDATION_TOOLS_DISCLAIMER}.</strong>
             These materials support the open {TLA185_DISPLAY_ID} specification and Archive Audit Pack
-            (<code>.tlaa</code>) evidence review. They do not include the commercial Landscape Archive
-            Hub, Revit connector, Landscape Archive Package (<code>.tla</code>), or encrypted
-            <code>.lapkg</code> delivery.
+            (<code>.tlaa</code>) evidence review.
+            {LICENSING_PRODUCT_COPY_HELD ? ` ${LICENSING_ENQUIRY_LINE}` : (
+              <>
+                {' '}They do not include the commercial Landscape Archive
+                Hub, Revit connector, Landscape Archive Package (<code>.tla</code>), or encrypted
+                <code>.lapkg</code> delivery.
+              </>
+            )}
           </p>
         )
       }
       <p>
-        Use the draft dictionary and field registry for citation. Commercial Library fill, Hub,
-        Studio+™, and Data API are licensed separately — see
-        <a href={LICENCE_PATH}>Licence &amp; scope</a>.
+        Use the draft dictionary and field registry for citation.
+        {LICENSING_PRODUCT_COPY_HELD ? (
+          <> {LICENSING_ENQUIRY_LINE}</>
+        ) : (
+          <>
+            {' '}Commercial Library fill, Hub, Studio+™, and Data API are licensed separately — see{' '}
+            <a href={LICENCE_PATH}>Licence &amp; scope</a>.
+          </>
+        )}
       </p>
       <div class="action-row">
         <a class="btn btn--primary" href="/registry">Field registry</a>
         <a class="btn" href={LICENCE_PATH}>Licence &amp; scope</a>
-        <a class="btn" href={`${ARCHIVE_ORIGIN}/`} rel="noopener" target="_blank">
-          Commercial Archive site <span class="btn__ext" aria-hidden="true">↗</span>
-        </a>
+        {LICENSING_PRODUCT_COPY_HELD ? (
+          <a class="btn" href={LICENSING_ENQUIRY_PHONE_HREF}>{LICENSING_ENQUIRY_PHONE_DISPLAY}</a>
+        ) : (
+          <a class="btn" href={`${ARCHIVE_ORIGIN}/`} rel="noopener" target="_blank">
+            Commercial Archive site <span class="btn__ext" aria-hidden="true">↗</span>
+          </a>
+        )}
       </div>
     </div>
 
@@ -139,8 +160,10 @@ const pausedToolLinks = toolLinks.filter((link) => link.paused)
         <li><strong>TLA-185</strong> — open Foundation compliance grammar (JSON)</li>
         <li><strong>Archive Audit Pack (<code>.tlaa</code>)</strong> — evidence-only package for auditors</li>
         <li>
-          <strong>Landscape Archive Package (<code>.tla</code>)</strong> — commercial geometry package;
-          not offered here — licensed separately on the commercial site
+          <strong>Landscape Archive Package (<code>.tla</code>)</strong> —{' '}
+          {LICENSING_PRODUCT_COPY_HELD
+            ? LICENSING_ENQUIRY_LINE
+            : 'commercial geometry package; not offered here — licensed separately on the commercial site'}
         </li>
       </ul>
     </section>
