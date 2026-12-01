@@ -1,4 +1,32 @@
-﻿## 2026-12-01 - Field note dek append (seventh–eighth): Oops, I did it again
+﻿## 2026-12-01 - Field note dek append (ninth): Oops, I did it again
+
+**Scope:** foundation, field-notes
+**Status:** done
+
+### Did
+- Appended Mark’s lead-in and spoken line after the Dark/remember paragraph (blank-line breaks kept):
+  - and yes,
+  - “I will take two to go. You’ll be alright Ken. Thanks for the tip, B.”
+- Curly quotes U+201C/U+201D around the spoken line; U+2019 in You’ll (and prior dek contractions).
+- Kept title/body/`omitNextSteps` and the previous eight dek paragraphs unchanged.
+
+### Why
+Founder added another live dek beat; preserve paragraph breaks and exact casing.
+
+### Files touched
+- `src/data/fieldNoteOopsIDidItAgain.js`
+- `docs/CHANGELOG.md`
+
+### Follow-ups / blockers
+- Sync Archive `fieldNotesArticles.js` and redeploy both.
+
+### Links
+- https://landscapearchive.org/articles/oops-i-did-it-again
+- https://landscapearchive.org/field-notes.json
+
+---
+
+## 2026-12-01 - Field note dek append (seventh–eighth): Oops, I did it again
 
 **Scope:** foundation, field-notes
 **Status:** done
