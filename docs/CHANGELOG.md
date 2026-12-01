@@ -1,4 +1,36 @@
-﻿## 2026-12-01 - Field note dek: Oops, I did it again
+﻿## 2026-12-01 - Field note dek follow-up: Oops, I did it again
+
+**Scope:** foundation, field-notes
+**Status:** done
+
+### Did
+- Extended *Oops, I did it again* description (`dek`) with Mark’s follow-up line after a blank paragraph break:
+  - I’m sorry but this time I am choosing me.
+  - But, which one of me?
+- Kept title italic; empty body; `omitNextSteps` unchanged.
+- Essay dek uses `white-space: pre-line` so the blank-line break renders.
+- Synced Archive field-notes snapshot; production deploys for .org and Archive.
+
+### Why
+Founder added a second line to the live dek; preserve the paragraph break he used.
+
+### Files touched
+- `src/data/fieldNoteOopsIDidItAgain.js`
+- `src/pages/articles/[slug].astro`
+- `docs/CHANGELOG.md`
+- `la-frontend/functions/_lib/fieldNotesArticles.js` (sync)
+- `la-frontend/src/pages/field-notes-page.css`
+
+### Follow-ups / blockers
+- None for this copy fix.
+
+### Links
+- https://landscapearchive.org/articles/oops-i-did-it-again
+- https://app.landscapearchive.com.au/field-notes/oops-i-did-it-again
+
+---
+
+## 2026-12-01 - Field note dek: Oops, I did it again
 
 **Scope:** foundation, field-notes
 **Status:** done
