@@ -1,4 +1,29 @@
-﻿## 2026-12-01 - Field note dek append (twelfth): Oops, I did it again
+## 2026-12-01 - Field note dek append (thirteenth): Oops, I did it again
+
+**Scope:** foundation, field-notes
+**Status:** done
+
+### Did
+- Appended Mark’s disclaimer after the safe paragraph (blank-line break kept):
+  - This may or may not indicate irrational behaviour. GG
+- British spelling `behaviour`; prior dek including Ken tip + safe line unchanged; U+2019 in didn’t.
+
+### Why
+Founder added another live dek beat; preserve paragraph breaks and exact wording.
+
+### Files touched
+- `src/data/fieldNoteOopsIDidItAgain.js`
+- `docs/CHANGELOG.md`
+
+### Follow-ups / blockers
+- Sync Archive from apex tip and redeploy both.
+
+### Links
+- https://landscapearchive.org/articles/oops-i-did-it-again
+- https://app.landscapearchive.com.au/field-notes/oops-i-did-it-again
+
+---
+## 2026-12-01 - Field note dek append (twelfth): Oops, I did it again
 
 **Scope:** foundation, field-notes
 **Status:** done
