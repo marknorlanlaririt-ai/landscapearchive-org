@@ -1,6 +1,7 @@
 import { FOUNDATION_AUTHOR_NAME, GOVERNANCE_PATH, REGISTRY_PATH, TLA185_DISPLAY_ID } from './foundationWing.js'
 import { SCHEMA_PORTAL_URL } from './site.js'
 import { TLAVIS_DISPLAY_ID, TLAVIS_PATH } from './tlaVis.js'
+import { OOPS_I_DID_IT_AGAIN_NOTE } from './fieldNoteOopsIDidItAgain.js'
 
 /**
  * Field Notes — the Foundation's essays and explainers.
@@ -57,6 +58,7 @@ export const FIELD_NOTES_NEXT_STEPS = Object.freeze({
   ]
 })
 export const FIELD_NOTES = Object.freeze([
+  OOPS_I_DID_IT_AGAIN_NOTE,
   {
     slug: 'ethics-of-landscape-practice',
     status: 'published',
