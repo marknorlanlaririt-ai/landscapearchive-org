@@ -1,4 +1,34 @@
-﻿## 2026-12-01 - Field note dek follow-up: Oops, I did it again
+﻿## 2026-12-01 - Field note dek append: Oops, I did it again
+
+**Scope:** foundation, field-notes
+**Status:** done
+
+### Did
+- Appended Mark’s third dek line after the existing two paragraphs (blank-line breaks kept):
+  - I’m sorry but this time I am choosing me.
+  - But, which one of me?
+  - Welcome to the age of the aquarius.
+- Kept title/body/`omitNextSteps` unchanged; U+2019 in I’m.
+- Synced Archive field-notes snapshot; production deploys for .org and Archive.
+
+### Why
+Founder added another live dek line; keep paragraph breaks intact.
+
+### Files touched
+- `src/data/fieldNoteOopsIDidItAgain.js`
+- `docs/CHANGELOG.md`
+- `la-frontend/functions/_lib/fieldNotesArticles.js` (sync)
+
+### Follow-ups / blockers
+- None for this copy fix.
+
+### Links
+- https://landscapearchive.org/articles/oops-i-did-it-again
+- https://app.landscapearchive.com.au/field-notes/oops-i-did-it-again
+
+---
+
+## 2026-12-01 - Field note dek follow-up: Oops, I did it again
 
 **Scope:** foundation, field-notes
 **Status:** done
