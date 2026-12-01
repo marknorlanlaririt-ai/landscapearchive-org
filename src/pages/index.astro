@@ -24,15 +24,8 @@ import {
   TLAVIS_TERM_COUNT
 } from '../data/tlaVis.js'
 import { SITE_DESCRIPTION, FOUNDATION_HERO_TITLE } from '../data/site.js'
-import {
-  REGISTERED_COMPANIES,
-  REGISTERED_COMPANIES_HOME,
-  countRegisteredCompanies
-} from '../data/registeredCompanies.js'
 
 const sections = buildFoundationHomeSections()
-const registeredCount = countRegisteredCompanies()
-const registeredHome = REGISTERED_COMPANIES_HOME
 ---
 
 <BaseLayout
@@ -62,34 +55,6 @@ const registeredHome = REGISTERED_COMPANIES_HOME
         </a>
       </div>
       <CommercialLicenceReminder compact />
-    </div>
-  </section>
-
-  <section class="registered-door page" aria-labelledby="registered-companies-title">
-    <div class="registered-door__inner">
-      <h2 id="registered-companies-title">{registeredHome.title}</h2>
-      {
-        registeredCount === 0 ? (
-          <p class="registered-door__empty">{registeredHome.empty}</p>
-        ) : (
-          <ul class="registered-door__list">
-            {REGISTERED_COMPANIES.map((company) => (
-              <li>
-                {company.href ? (
-                  <a href={company.href} rel="noopener noreferrer">{company.name}</a>
-                ) : (
-                  company.name
-                )}
-              </li>
-            ))}
-          </ul>
-        )
-      }
-      <h3 id="register-company-title">{registeredHome.registerTitle}</h3>
-      <p>{registeredHome.registerBody}</p>
-      <p>
-        <a class="btn btn--primary" href={registeredHome.registerHref}>{registeredHome.registerCta}</a>
-      </p>
     </div>
   </section>
 
@@ -186,41 +151,6 @@ const registeredHome = REGISTERED_COMPANIES_HOME
   .pillar__desc {
     margin: 0;
     font-size: 0.9rem;
-    color: var(--ink-soft);
-  }
-
-  .registered-door {
-    padding-block: 2.5rem 1rem;
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-  }
-
-  .registered-door__inner {
-    max-width: 36rem;
-  }
-
-  .registered-door h2,
-  .registered-door h3 {
-    margin: 0 0 0.65rem;
-    font-size: 0.85rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-
-  .registered-door h3 {
-    margin-top: 1.75rem;
-  }
-
-  .registered-door__empty,
-  .registered-door__list {
-    margin: 0 0 0.75rem;
-    padding: 0;
-    list-style: none;
-    color: var(--ink-soft);
-  }
-
-  .registered-door p {
-    margin: 0 0 0.85rem;
     color: var(--ink-soft);
   }
 </style>

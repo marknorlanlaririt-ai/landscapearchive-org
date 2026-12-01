@@ -1,7 +1,5 @@
 import {
-  ARCHIVE_FOUNDATION_INTERIM_STEWARDSHIP,
   ARCHIVE_ORIGIN,
-  ARCHIVE_RECORD_UTILITY_LINE,
   FOUNDATION_MISSION,
   FOUNDATION_MISSION_SUPPORT,
   FOUNDATION_SCALE_INFRASTRUCTURE
@@ -27,20 +25,6 @@ import {
   TLAVIS_PATH
 } from './tlaVis.js'
 import { DIGITAL_TWIN_FOUNDATION_PATH } from './digitalTwinFoundation.js'
-import {
-  LICENSING_ENQUIRY_ACTION,
-  LICENSING_ENQUIRY_LINE,
-  LICENSING_PRODUCT_COPY_HELD
-} from './licensingEnquiryHold.js'
-import {
-  FURTHER_HOLDINGS_BULLETS,
-  FURTHER_HOLDINGS_FACTS,
-  FURTHER_HOLDINGS_HEADING,
-  FURTHER_HOLDINGS_NOTE_PATH,
-  FURTHER_HOLDINGS_PARAGRAPHS,
-  FURTHER_HOLDINGS_SECTION_ID,
-  FURTHER_HOLDINGS_STATUS_LINE
-} from './furtherHoldings.js'
 
 const ARCHIVE_SEAL_URL = `${ARCHIVE_ORIGIN}/archive-seal`
 const ARCHIVE_AUTHORISED_URL = `${ARCHIVE_ORIGIN}/authorised`
@@ -52,31 +36,22 @@ export function buildFoundationHomeSections({
   return Object.freeze([
     {
       id: 'archive-seal',
-      heading: LICENSING_PRODUCT_COPY_HELD ? 'Licensing enquiries' : 'Archive Seal',
-      paragraphs: LICENSING_PRODUCT_COPY_HELD
-        ? [
-            `Open ${TLA185_DISPLAY_ID} grammar stays free to cite.`,
-            LICENSING_ENQUIRY_LINE
-          ]
-        : [
-            `Open ${TLA185_DISPLAY_ID} grammar stays free to cite. Where a brief requires Landscape Archive attested deliverables, ask for a licensed Archive package from an authorised organisation, and an Archive Seal when the brief specifies one.`,
-            'Archive Seal is a renewable commercial attestation from The Landscape Archive Pty Ltd (period-bound marks and manifests). Authenticity checks are performed by Landscape Archive administrators on the commercial Archive site. Foundation Approved and Evidence Checker remain separate from Archive licensing.'
-          ],
-      bullets: LICENSING_PRODUCT_COPY_HELD
-        ? []
-        : [
-            'Purchase Seal and compare plans on the Archive site',
-            'Authorised organisations directory lists who may deliver licensed packages',
-            'Founding member applications follow Archive pricing status (currently closed on the commercial site)',
-            'Seal authenticity is admin-verified by Landscape Archive'
-          ],
-      actions: LICENSING_PRODUCT_COPY_HELD
-        ? [LICENSING_ENQUIRY_ACTION]
-        : [
-            { label: 'Purchase Archive Seal', href: ARCHIVE_SEAL_URL, external: true },
-            { label: 'Seal information', href: '/seal-verifier' },
-            { label: 'Authorised directory', href: ARCHIVE_AUTHORISED_URL, external: true }
-          ]
+      heading: 'Archive Seal',
+      paragraphs: [
+        `Open ${TLA185_DISPLAY_ID} grammar stays free to cite. Where a brief requires Landscape Archive attested deliverables, ask for a licensed Archive package from an authorised organisation, and an Archive Seal when the brief specifies one.`,
+        'Archive Seal is a renewable commercial attestation from The Landscape Archive Pty Ltd (period-bound marks and manifests). Authenticity checks are performed by Landscape Archive administrators on the commercial Archive site. Foundation Approved and Evidence Checker remain separate from Archive licensing.'
+      ],
+      bullets: [
+        'Purchase Seal and compare plans on the Archive site',
+        'Authorised organisations directory lists who may deliver licensed packages',
+        'Founding member applications follow Archive pricing status (currently closed on the commercial site)',
+        'Seal authenticity is admin-verified by Landscape Archive'
+      ],
+      actions: [
+        { label: 'Purchase Archive Seal', href: ARCHIVE_SEAL_URL, external: true },
+        { label: 'Seal information', href: '/seal-verifier' },
+        { label: 'Authorised directory', href: ARCHIVE_AUTHORISED_URL, external: true }
+      ]
     },
     {
       id: 'mission-draft',
@@ -98,31 +73,14 @@ export function buildFoundationHomeSections({
       paragraphs: [
         FOUNDATION_MISSION,
         FOUNDATION_MISSION_SUPPORT,
-        ARCHIVE_RECORD_UTILITY_LINE,
-        ARCHIVE_FOUNDATION_INTERIM_STEWARDSHIP,
         `The Landscape Vault holds proprietary IP and, in the interim, stewards and powers the Foundation. The Landscape Archive Pty Ltd is the commercial operator (products, subscriptions, support), with landscapearchive.com.au as the Australian commercial hub. The Foundation is not yet incorporated. EBDA and ELDX remain two further, separate institutional asks.`,
         'This work is authored by The Landscape Archive. Intellectual property is held by The Landscape Vault Pty Ltd and commercially licensed by The Landscape Archive Pty Ltd. It is not the property of any professional institute, association, or working group.',
         FOUNDATION_SCALE_INFRASTRUCTURE,
-        LICENSING_PRODUCT_COPY_HELD
-          ? `Use of ${TLA185_DISPLAY_ID} beyond the published Creative Commons citation of the open grammar is by licence. Citation, contribution, or institutional interest does not assign ownership. ${LICENSING_ENQUIRY_LINE}`
-          : `Use of ${TLA185_DISPLAY_ID} beyond the published Creative Commons citation of the open grammar, and use of compiled plant kits, Library fill, and Studio+ catalogue models, is by licence or purchase. Citation, contribution, or institutional interest does not assign ownership.`
+        `Use of ${TLA185_DISPLAY_ID} beyond the published Creative Commons citation of the open grammar, and use of compiled plant kits, Library fill, and Studio+ catalogue models, is by licence or purchase. Citation, contribution, or institutional interest does not assign ownership.`
       ],
       actions: [
         { label: 'Governance', href: GOVERNANCE_PATH },
-        { label: 'Digital twin potential', href: DIGITAL_TWIN_FOUNDATION_PATH },
-        { label: 'Further holdings', href: `#${FURTHER_HOLDINGS_SECTION_ID}` }
-      ]
-    },
-    {
-      id: FURTHER_HOLDINGS_SECTION_ID,
-      heading: FURTHER_HOLDINGS_HEADING,
-      paragraphs: [...FURTHER_HOLDINGS_PARAGRAPHS, FURTHER_HOLDINGS_STATUS_LINE],
-      facts: [...FURTHER_HOLDINGS_FACTS],
-      bullets: [...FURTHER_HOLDINGS_BULLETS],
-      actions: [
-        { label: 'Field Note', href: FURTHER_HOLDINGS_NOTE_PATH },
-        { label: 'Governance', href: GOVERNANCE_PATH },
-        { label: 'Licence & scope', href: '/licence' }
+        { label: 'Digital twin potential', href: DIGITAL_TWIN_FOUNDATION_PATH }
       ]
     },
     {
@@ -164,9 +122,7 @@ export function buildFoundationHomeSections({
       heading: 'Governance and licence',
       paragraphs: [
         'The Landscape Archive Foundation is intended as an independent digital-infrastructure steward that may, upon incorporation, help hold a digital twin commons for landscape architecture. In the interim the open grammar remains published here, stewarded and powered by The Landscape Vault Pty Ltd.',
-        LICENSING_PRODUCT_COPY_HELD
-          ? `${TLA185_DISPLAY_ID} / ${TLA169_DISPLAY_ID} specification and schema documentation: CC BY-NC-ND 4.0. ${TLAVIS_DISPLAY_ID}, the plant visualisation grammar: ${TLAVIS_LICENCE_LABEL}, with the name and conformance mark retained. ${LICENSING_ENQUIRY_LINE}`
-          : `${TLA185_DISPLAY_ID} / ${TLA169_DISPLAY_ID} specification and schema documentation: CC BY-NC-ND 4.0. ${TLAVIS_DISPLAY_ID}, the plant visualisation grammar: ${TLAVIS_LICENCE_LABEL}, with the name and conformance mark retained. Library, Hub, Landscape Archive Tools desktop apps, Archive Seal, Studio+™, Data API, the plant engine, and populated datasets are licensed separately and are not under Creative Commons.`
+        `${TLA185_DISPLAY_ID} / ${TLA169_DISPLAY_ID} specification and schema documentation: CC BY-NC-ND 4.0. ${TLAVIS_DISPLAY_ID}, the plant visualisation grammar: ${TLAVIS_LICENCE_LABEL}, with the name and conformance mark retained. Library, Hub, Landscape Archive Tools desktop apps, Archive Seal, Studio+™, Data API, the plant engine, and populated datasets are licensed separately and are not under Creative Commons.`
       ],
       actions: [
         { label: 'Governance', href: GOVERNANCE_PATH },
@@ -178,27 +134,15 @@ export function buildFoundationHomeSections({
     {
       id: 'commercial',
       heading: 'Commercial implementation',
-      paragraphs: LICENSING_PRODUCT_COPY_HELD
-        ? [
-            'The field dictionary stays free to cite.',
-            'Foundation Approved will denote open-specification conformance when criteria and validators are published.',
-            LICENSING_ENQUIRY_LINE
-          ]
-        : [
-            'The field dictionary stays free to cite. Seats, Library depth, Landscape Archive Tools desktop apps, BIM / Hub delivery, Seal attestation, Evidence and compliance paths, and (when cleared) Data API / OEM redistribution are licensed through The Landscape Archive Pty Ltd under Archive Terms. See Archive Terms for free versus paid posture.',
-            'Foundation Approved will denote open-specification conformance when criteria and validators are published. It is not a live self-serve product today. It remains distinct from Archive Certified, a paid vendor credential, and from Archive Seal.'
-          ],
-      actions: LICENSING_PRODUCT_COPY_HELD
-        ? [
-            LICENSING_ENQUIRY_ACTION,
-            { label: 'Licence & scope', href: '/licence' },
-            { label: 'Responsibility split', href: GOVERNANCE_PATH }
-          ]
-        : [
-            { label: 'Commercial licensing', href: FOUNDATION_COMMERCIAL_CONTACT_PATH, external: true },
-            { label: 'Licence & scope', href: '/licence' },
-            { label: 'Responsibility split', href: GOVERNANCE_PATH }
-          ]
+      paragraphs: [
+        'The field dictionary stays free to cite. Seats, Library depth, Landscape Archive Tools desktop apps, BIM / Hub delivery, Seal attestation, Evidence and compliance paths, and (when cleared) Data API / OEM redistribution are licensed through The Landscape Archive Pty Ltd under Archive Terms. See Archive Terms for free versus paid posture.',
+        'Foundation Approved will denote open-specification conformance when criteria and validators are published. It is not a live self-serve product today. It remains distinct from Archive Certified, a paid vendor credential, and from Archive Seal.'
+      ],
+      actions: [
+        { label: 'Commercial licensing', href: FOUNDATION_COMMERCIAL_CONTACT_PATH, external: true },
+        { label: 'Licence & scope', href: '/licence' },
+        { label: 'Responsibility split', href: GOVERNANCE_PATH }
+      ]
     },
     {
       id: 'support',
@@ -206,9 +150,7 @@ export function buildFoundationHomeSections({
       paragraphs: [
         'The Landscape Archive Foundation publishes and stewards an open plant-model, BIM, and landscape digital-twin standard: a public specification and catalogue grammar for inspectable landscape records. The Foundation is not yet incorporated as an independent entity.',
         `Voluntary support sustains specification maintenance, catalogue integrity, documentation, hosting, and governance preparation. Support is optional. It is not required to reference ${TLA185_DISPLAY_ID} / ${TLA169_DISPLAY_ID} under CC BY-NC-ND 4.0, or to implement ${TLAVIS_DISPLAY_ID} under ${TLAVIS_LICENCE_LABEL}.`,
-        LICENSING_PRODUCT_COPY_HELD
-          ? `Contributions do not transfer ownership of ${TLA185_DISPLAY_ID} or ${TLAVIS_DISPLAY_ID}. ${LICENSING_ENQUIRY_LINE}`
-          : `Contributions do not transfer ownership of ${TLA185_DISPLAY_ID}, ${TLAVIS_DISPLAY_ID}, Studio+, the plant catalogue, or related Archive work. Those assets remain held by The Landscape Vault Pty Ltd and licensed by The Landscape Archive Pty Ltd.`,
+        `Contributions do not transfer ownership of ${TLA185_DISPLAY_ID}, ${TLAVIS_DISPLAY_ID}, Studio+, the plant catalogue, or related Archive work. Those assets remain held by The Landscape Vault Pty Ltd and licensed by The Landscape Archive Pty Ltd.`,
         'Financial contributions, invoicing, and institutional sponsorship are arranged through the Foundation enquiry desk. Contributions received on an interim basis are processed by The Landscape Archive Pty Ltd and are not tax-deductible unless and until an independent Foundation entity is established and any applicable deductible gift recipient registration is obtained.',
         'Professional and technical contributions to specification stewardship may be offered through the same enquiry route.'
       ],

@@ -3,8 +3,7 @@
 /vault https://vault.landscapearchive.org/ 302
 /vault/* https://vault.landscapearchive.org/:splat 302
 
-# Withdrawn Field Notes. Send bookmarks to the public index.
-/articles/peter-pan-and-wendy /articles 301
+# Withdrawn Field Notes — send bookmarks to the public index
 /articles/save-me-save-yourself-and-your-institution /articles 301
 /articles/before-after-conformance-case-study /articles 301
 /articles/messy-metadata-sustainability-appendix-risk /articles 301

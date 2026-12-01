@@ -18,13 +18,7 @@ import {
   TLA185_VERSION,
   isOpenStandardGithubPubliclyAvailable
 } from './foundationWing.js'
-import {
-  ARCHIVE_FOUNDATION_INTERIM_STEWARDSHIP,
-  ARCHIVE_ORIGIN,
-  ARCHIVE_RECORD_UTILITY_LINE,
-  FOUNDATION_MISSION,
-  FOUNDATION_MISSION_SUPPORT
-} from './site.js'
+import { ARCHIVE_ORIGIN, FOUNDATION_MISSION, FOUNDATION_MISSION_SUPPORT } from './site.js'
 import {
   TLAVIS_DISPLAY_ID,
   TLAVIS_LICENCE_LABEL,
@@ -34,12 +28,6 @@ import {
   TLAVIS_TERM_COUNT,
   TLAVIS_VERSION
 } from './tlaVis.js'
-import {
-  LICENSING_ENQUIRY_ACTION,
-  LICENSING_ENQUIRY_LINE,
-  LICENSING_ENQUIRY_PHONE_DISPLAY,
-  LICENSING_PRODUCT_COPY_HELD
-} from './licensingEnquiryHold.js'
 import {
   INSTITUTIONAL_ASKS,
   INSTITUTIONAL_ASKS_FOOTNOTE,
@@ -81,15 +69,6 @@ import {
   DIGITAL_TWIN_FOUNDATION_SECTION_ID,
   DIGITAL_TWIN_FOUNDATION_STATUS_LINE
 } from './digitalTwinFoundation.js'
-import {
-  FURTHER_HOLDINGS_BULLETS,
-  FURTHER_HOLDINGS_FACTS,
-  FURTHER_HOLDINGS_HEADING,
-  FURTHER_HOLDINGS_NOTE_PATH,
-  FURTHER_HOLDINGS_PARAGRAPHS,
-  FURTHER_HOLDINGS_SECTION_ID,
-  FURTHER_HOLDINGS_STATUS_LINE
-} from './furtherHoldings.js'
 import { buildFoundationIntendedPurposeSections } from './purposeContent.js'
 
 /**
@@ -130,14 +109,12 @@ export function buildFoundationGovernanceSections({
       id: 'three-entity-structure',
       heading: 'Entity and stewardship layers',
       paragraphs: [
-        ARCHIVE_RECORD_UTILITY_LINE,
-        ARCHIVE_FOUNDATION_INTERIM_STEWARDSHIP,
         `Commercial assets remain with the Vault and Archive. ${FOUNDATION_MISSION} Upon incorporation it may also help steward a digital twin commons for open landscape metadata. EBDA and ELDX remain two further, separate institutional instruments.`
       ],
       facts: [
-        { label: 'The Landscape Vault Pty Ltd', value: 'Holds the work. Private IP holding company. Proprietary IP: TLA Brain, 3D assets, databases, pipelines. Copyright of the open specification pending assignment. Stewards and powers the Foundation until incorporation.' },
-        { label: 'The Landscape Archive Pty Ltd', value: 'Shared plant-record utility for professionally attested networks. Commercial operator; the Vault→Archive intra-group licence is in force. Membership is a licence of digital access, not a licence to practise. Live regional hub: landscapearchive.com.au.' },
-        { label: 'The Landscape Archive Foundation', value: `Intended standards institute for those networks once incorporated. Today a draft steward name only. ${FOUNDATION_MISSION} Publishes open ${TLA185_DISPLAY_ID} / ${TLA169_DISPLAY_ID} under CC BY-NC-ND 4.0, and ${TLAVIS_DISPLAY_ID} under ${TLAVIS_LICENCE_LABEL}. Not yet a legal person.` },
+        { label: 'The Landscape Vault Pty Ltd', value: 'Private IP holding company. Proprietary IP: TLA Brain, 3D assets, databases, pipelines. Stewards and powers the Foundation until incorporation.' },
+        { label: 'The Landscape Archive Pty Ltd', value: 'Commercial operator; the Vault→Archive intra-group licence is in force. Products, subscriptions, sales, support. Live regional hub: landscapearchive.com.au (Australian data portal). Additional hubs planned — not live. Made in Australia; international customers welcome on published Terms. Independent of professional institutes and peak bodies unless stated in writing.' },
+        { label: 'The Landscape Archive Foundation', value: `Intended independent foundation (incorporation in preparation). ${FOUNDATION_MISSION} Publishes open ${TLA185_DISPLAY_ID} / ${TLA169_DISPLAY_ID} under CC BY-NC-ND 4.0, and ${TLAVIS_DISPLAY_ID} under ${TLAVIS_LICENCE_LABEL}.` },
         { label: 'EBDA / ELDX', value: 'Two separate institutional asks: public-interest data authority gravity, and cross-border land/landscape exchange.' }
       ]
     },
@@ -179,42 +156,29 @@ export function buildFoundationGovernanceSections({
           value: 'Open conformance concept — criteria not yet a public product'
         },
         { label: 'Foundation — cultural-context policy', value: 'Policy and checklists only' },
-        ...(LICENSING_PRODUCT_COPY_HELD
-          ? [{ label: 'Licensing enquiries', value: LICENSING_ENQUIRY_PHONE_DISPLAY }]
-          : [
-              { label: 'Archive — Library, Revit, Studio+™, shop', value: 'Commercial products' },
-              { label: 'Archive — Archive Seal', value: 'Paid renewable commercial attestation (distinct from Foundation Approved)' },
-              { label: 'Archive — practitioner certification', value: 'Paid vendor credential' },
-              { label: 'Archive — species library, licensed data', value: 'Licensed separately from the open specification' }
-            ]),
+        { label: 'Archive — Library, Revit, Studio+™, shop', value: 'Commercial products' },
+        { label: 'Archive — Archive Seal', value: 'Paid renewable commercial attestation (distinct from Foundation Approved)' },
+        { label: 'Archive — practitioner certification', value: 'Paid vendor credential' },
+        { label: 'Archive — species library, licensed data', value: 'Licensed separately from the open specification' },
         { label: 'Layer 1 · Foundation Approved', value: 'Intended open conformance — criteria not yet a public product' },
-        {
-          label: 'Layer 2 · Archive Certified',
-          value: LICENSING_PRODUCT_COPY_HELD ? LICENSING_ENQUIRY_PHONE_DISPLAY : 'Archive training (paid)'
-        },
+        { label: 'Layer 2 · Archive Certified', value: 'Archive training (paid)' },
         { label: 'Layer 3 · Institutional attestation (future)', value: 'Foundation policy; Archive may be one issuer' }
       ],
       bullets: [
         '“Foundation Approved” means open conformance when criteria are published; “Archive Certified” is a practitioner credential',
-        ...(LICENSING_PRODUCT_COPY_HELD
-          ? [LICENSING_ENQUIRY_LINE]
-          : [
-              'Archive Seal is a commercial attestation and is distinct from Foundation Approved',
-              'Certification, commerce, and licensed datasets remain with the Archive'
-            ])
+        'Archive Seal is a commercial attestation and is distinct from Foundation Approved',
+        'Certification, commerce, and licensed datasets remain with the Archive'
       ],
       actions: [
         { label: 'Foundation Approved vs Archive Seal', href: '/foundation-approved' },
-        LICENSING_PRODUCT_COPY_HELD
-          ? LICENSING_ENQUIRY_ACTION
-          : { label: 'Commercial licensing', href: FOUNDATION_COMMERCIAL_CONTACT_PATH, external: true }
+        { label: 'Commercial licensing', href: FOUNDATION_COMMERCIAL_CONTACT_PATH, external: true }
       ]
     },
     {
       id: 'draft-consultation',
       heading: 'Draft consultation — request a review pack',
       paragraphs: [
-        `The published schema pack and field registry are open for critique as draft reference. The public validator and Evidence Checker run in the browser: they inspect a file locally and do not issue Archive Seal or Foundation Approved. The ${TLA185_DISPLAY_ID} / ${TLA169_DISPLAY_ID} specification remains under CC BY-NC-ND 4.0 and ${TLAVIS_DISPLAY_ID} under ${TLAVIS_LICENCE_LABEL}. Draft orbit pages including TLA-EVID remain available for citation. Request a review pack when you want structured follow-up on handover vocabulary.`,
+        `The published schema pack and field registry are open for critique as draft reference. Interactive validators and the Evidence Checker upload interface remain unavailable while stewardship and incorporation arrangements are clarified; the ${TLA185_DISPLAY_ID} / ${TLA169_DISPLAY_ID} specification remains under CC BY-NC-ND 4.0 and ${TLAVIS_DISPLAY_ID} under ${TLAVIS_LICENCE_LABEL}. Draft orbit pages including TLA-EVID remain available for citation. Request a review pack when you want structured follow-up on handover vocabulary.`,
         'Founding-alliance language elsewhere on this site describes a proposed consultation model. The Foundation is preparing for incorporation; requesting a review pack does not create an alliance seat.',
         'Start with the field registry, the draft dictionary, and the published Field Notes.'
       ],
@@ -327,7 +291,6 @@ export function buildFoundationGovernanceSections({
         { label: 'One dictionary', href: '#one-dictionary' },
         { label: 'Adoption', href: '/adopt' },
         { label: 'Digital twin potential', href: `#${DIGITAL_TWIN_FOUNDATION_SECTION_ID}` },
-        { label: 'Further holdings', href: `#${FURTHER_HOLDINGS_SECTION_ID}` },
         { label: 'Landscape-native software initiative', href: `#${PLATFORM_ADOPTION_SECTION_ID}` },
         { label: 'Jurisdiction packs', href: '/jurisdiction-packs' },
         { label: 'UK IFRS S2', href: '/crosswalk/uk-ifrs-s2' },
@@ -352,18 +315,6 @@ export function buildFoundationGovernanceSections({
       })),
       bullets: [...DIGITAL_TWIN_FOUNDATION_COMMITMENTS],
       actions: [...DIGITAL_TWIN_FOUNDATION_ACTIONS]
-    },
-    {
-      id: FURTHER_HOLDINGS_SECTION_ID,
-      heading: FURTHER_HOLDINGS_HEADING,
-      paragraphs: [...FURTHER_HOLDINGS_PARAGRAPHS, FURTHER_HOLDINGS_STATUS_LINE],
-      facts: [...FURTHER_HOLDINGS_FACTS],
-      bullets: [...FURTHER_HOLDINGS_BULLETS],
-      actions: [
-        { label: 'Field Note', href: FURTHER_HOLDINGS_NOTE_PATH },
-        { label: 'On the public home page', href: `/#${FURTHER_HOLDINGS_SECTION_ID}` },
-        { label: 'Licence & scope', href: '/licence' }
-      ]
     },
     {
       id: PLATFORM_ADOPTION_SECTION_ID,
@@ -448,9 +399,7 @@ export function buildFoundationGovernanceSections({
       heading: '3 · Open research infrastructure',
       paragraphs: [
         `Universities and practitioners need a stable, citable reference independent of vendor access. The Foundation publishes the canonical specification, schema artefacts, and examples for ${TLA185_DISPLAY_ID} / ${TLA169_DISPLAY_ID}. Public validator and Evidence Checker inspect files locally; they do not issue Archive Seal or Foundation Approved.`,
-        LICENSING_PRODUCT_COPY_HELD
-          ? `The Foundation layer holds the grammar of landscape project metadata. ${LICENSING_ENQUIRY_LINE}`
-          : 'TLA Brain, high-fidelity assets, Studio+™, and populated libraries remain licensed commercial products. The Foundation layer holds the grammar of landscape project metadata.'
+        'TLA Brain, high-fidelity assets, Studio+™, and populated libraries remain licensed commercial products. The Foundation layer holds the grammar of landscape project metadata.'
       ]
     },
     {
@@ -475,9 +424,7 @@ export function buildFoundationGovernanceSections({
       paragraphs: [
         `Two published instruments, two licences. The ${TLA185_DISPLAY_ID} / ${TLA169_DISPLAY_ID} records specification (${fieldCount} documented elements) and schema documentation are published under ${FOUNDATION_LICENCE_LABEL}.`,
         `${TLAVIS_DISPLAY_ID}, the plant visualisation grammar (${TLAVIS_TERM_COUNT} terms across ${TLAVIS_MODULE_COUNT} modules, version ${TLAVIS_VERSION}), is published under ${TLAVIS_LICENCE_LABEL}: attribution required; commercial implementation, translation, and derivative profiles permitted. The reference implementation is Apache-2.0.`,
-        LICENSING_PRODUCT_COPY_HELD
-          ? LICENSING_ENQUIRY_LINE
-          : 'Library, Hub, Studio+™, Data API, 3D assets, the plant engine, and populated datasets are not under Creative Commons — they are licensed separately by The Landscape Archive Pty Ltd. Publishing the visualisation grammar does not licence any of them.'
+        'Library, Hub, Studio+™, Data API, 3D assets, the plant engine, and populated datasets are not under Creative Commons — they are licensed separately by The Landscape Archive Pty Ltd. Publishing the visualisation grammar does not licence any of them.'
       ],
       bullets: [
         `${TLA185_DISPLAY_ID} · BY — canonical specification must be credited`,
@@ -534,17 +481,13 @@ export function buildFoundationGovernanceSections({
       paragraphs: [
         `Recommended: The Landscape Archive Foundation. ${TLA185_DISPLAY_ID} Landscape Metadata Standard, version ${TLA185_VERSION}. ${FOUNDATION_GOVERNANCE_CITATION_URL} (accessed [date]). Licensed under ${FOUNDATION_LICENCE_LABEL}.`,
         `For the visualisation grammar: The Landscape Archive Foundation. ${TLAVIS_DISPLAY_ID} Plant Visualisation Grammar, version ${TLAVIS_VERSION}. ${FOUNDATION_TLA_VIS_CITATION_URL} (accessed [date]). Licensed under ${TLAVIS_LICENCE_LABEL}.`,
-        LICENSING_PRODUCT_COPY_HELD
-          ? `For the field registry or a release tag, add that identifier. ${LICENSING_ENQUIRY_LINE}`
-          : 'For the field registry or a release tag, add that identifier. Cite commercial Archive products separately at landscapearchive.com.au/citations.',
+        'For the field registry or a release tag, add that identifier. Cite commercial Archive products separately at landscapearchive.com.au/citations.',
         ...(isOpenStandardGithubPubliclyAvailable()
           ? []
           : [OPEN_STANDARD_GITHUB_UNAVAILABLE_NOTICE])
       ],
       actions: [
-        ...(LICENSING_PRODUCT_COPY_HELD
-          ? [LICENSING_ENQUIRY_ACTION]
-          : [{ label: 'Archive citation hub', href: ARCHIVE_CITATIONS_PATH, external: true }]),
+        { label: 'Archive citation hub', href: ARCHIVE_CITATIONS_PATH, external: true },
         { label: 'Field registry', href: REGISTRY_PATH },
         ...(isOpenStandardGithubPubliclyAvailable()
           ? [{ label: 'Release tag 185-v1.0.0', href: OPEN_STANDARD_GITHUB_TAG_URL, external: true }]
@@ -556,14 +499,10 @@ export function buildFoundationGovernanceSections({
       heading: 'Commercial use',
       paragraphs: [
         `Non-commercial reference to ${TLA185_DISPLAY_ID} / ${TLA169_DISPLAY_ID} (teaching, research, open government documentation) may be permitted under NC terms. Commercial implementation of those instruments licences through The Landscape Archive Pty Ltd.`,
-        LICENSING_PRODUCT_COPY_HELD
-          ? `${TLAVIS_DISPLAY_ID} needs no Archive licence to implement: ${TLAVIS_LICENCE_LABEL} permits commercial use with attribution. ${LICENSING_ENQUIRY_LINE}`
-          : `${TLAVIS_DISPLAY_ID} needs no Archive licence to implement: ${TLAVIS_LICENCE_LABEL} permits commercial use with attribution. A licence is still required for the plant engine, Studio+, compiled plant kits, Library fill, curated species records, meshes, and stills.`
+        `${TLAVIS_DISPLAY_ID} needs no Archive licence to implement: ${TLAVIS_LICENCE_LABEL} permits commercial use with attribution. A licence is still required for the plant engine, Studio+, compiled plant kits, Library fill, curated species records, meshes, and stills.`
       ],
       actions: [
-        LICENSING_PRODUCT_COPY_HELD
-          ? LICENSING_ENQUIRY_ACTION
-          : { label: 'Commercial licensing', href: FOUNDATION_COMMERCIAL_CONTACT_PATH, external: true },
+        { label: 'Commercial licensing', href: FOUNDATION_COMMERCIAL_CONTACT_PATH, external: true },
         { label: `${TLAVIS_DISPLAY_ID} grammar`, href: TLAVIS_PATH },
         { label: 'Support the standard', href: SUPPORT_PATH }
       ]

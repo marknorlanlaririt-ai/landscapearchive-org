@@ -2,12 +2,6 @@
 import BaseLayout from '../layouts/BaseLayout.astro'
 import { ARCHIVE_ORIGIN } from '../data/site.js'
 import { TLA185_DISPLAY_ID } from '../data/foundationWing.js'
-import {
-  LICENSING_ENQUIRY_LINE,
-  LICENSING_ENQUIRY_PHONE_DISPLAY,
-  LICENSING_ENQUIRY_PHONE_HREF,
-  LICENSING_PRODUCT_COPY_HELD
-} from '../data/licensingEnquiryHold.js'
 
 const ARCHIVE_SEAL = `${ARCHIVE_ORIGIN}/archive-seal`
 const ARCHIVE_AUTHORISED = `${ARCHIVE_ORIGIN}/authorised`
@@ -24,14 +18,9 @@ const ARCHIVE_FOUNDING = `${ARCHIVE_ORIGIN}/founding-offer`
       <p class="eyebrow">Landscape Archive · commercial attestation</p>
       <h1>Archive Seal</h1>
       <p>
-        The open {TLA185_DISPLAY_ID} grammar stays free to cite.
-        {LICENSING_PRODUCT_COPY_HELD ? ` ${LICENSING_ENQUIRY_LINE}` : (
-          <>
-            {' '}A <strong>licensed Archive package</strong>
-            and an <strong>active Seal</strong> are separate commercial instruments from The Landscape Archive Pty Ltd —
-            used when a brief requires Landscape Archive–attested deliverables.
-          </>
-        )}
+        The open {TLA185_DISPLAY_ID} grammar stays free to cite. A <strong>licensed Archive package</strong>
+        and an <strong>active Seal</strong> are separate commercial instruments from The Landscape Archive Pty Ltd —
+        used when a brief requires Landscape Archive–attested deliverables.
       </p>
       <p class="seal__banner" role="note">
         <strong>Authenticity checks are not public.</strong>
@@ -40,26 +29,18 @@ const ARCHIVE_FOUNDING = `${ARCHIVE_ORIGIN}/founding-offer`
         It is not Foundation Approved, not a government approval, and not the Foundation Evidence Checker.
         See <a href="/foundation-approved">Foundation Approved vs Archive Seal</a> for the counsel-ready split.
       </p>
-      {LICENSING_PRODUCT_COPY_HELD ? null : (
-        <p>
-          For RFQs: require a licensed package from an organisation on the authorised directory, and an Archive Seal
-          when the brief asks for one. Seals renew on a period basis; expired seals are not current.
-          Commercial Archive may expose public authenticity endpoints on <code>landscapearchive.com.au</code>;
-          this Foundation page still does not proxy or run those checks.
-        </p>
-      )}
+      <p>
+        For RFQs: require a licensed package from an organisation on the authorised directory, and an Archive Seal
+        when the brief asks for one. Seals renew on a period basis; expired seals are not current.
+        Commercial Archive may expose public authenticity endpoints on <code>landscapearchive.com.au</code>;
+        this Foundation page still does not proxy or run those checks.
+      </p>
       <div class="action-row">
-        {LICENSING_PRODUCT_COPY_HELD ? (
-          <a class="btn btn--primary" href={LICENSING_ENQUIRY_PHONE_HREF}>{LICENSING_ENQUIRY_PHONE_DISPLAY}</a>
-        ) : (
-          <>
-            <a class="btn btn--primary" href={ARCHIVE_SEAL} rel="noopener" target="_blank">
-              Purchase Archive Seal <span class="btn__ext" aria-hidden="true">↗</span>
-            </a>
-            <a class="btn" href={ARCHIVE_AUTHORISED} rel="noopener" target="_blank">Authorised directory ↗</a>
-            <a class="btn" href={ARCHIVE_FOUNDING} rel="noopener" target="_blank">Founding offer ↗</a>
-          </>
-        )}
+        <a class="btn btn--primary" href={ARCHIVE_SEAL} rel="noopener" target="_blank">
+          Purchase Archive Seal <span class="btn__ext" aria-hidden="true">↗</span>
+        </a>
+        <a class="btn" href={ARCHIVE_AUTHORISED} rel="noopener" target="_blank">Authorised directory ↗</a>
+        <a class="btn" href={ARCHIVE_FOUNDING} rel="noopener" target="_blank">Founding offer ↗</a>
         <a class="btn" href="/foundation-approved">Foundation Approved</a>
         <a class="btn" href="/industry-practice#rfq-checklist">RFQ checklist</a>
       </div>
@@ -72,26 +53,20 @@ const ARCHIVE_FOUNDING = `${ARCHIVE_ORIGIN}/founding-offer`
           <strong>Open specification</strong> — field dictionary and conformance rules under CC BY-NC-ND 4.0;
           free to read and cite.
         </li>
-        {LICENSING_PRODUCT_COPY_HELD ? (
-          <li><strong>Licensing enquiries</strong> — {LICENSING_ENQUIRY_PHONE_DISPLAY}.</li>
-        ) : (
-          <>
-            <li>
-              <strong>Licensed Archive package</strong> — commercial delivery from an authorised organisation
-              when a brief requires Landscape Archive–attested output.
-            </li>
-            <li>
-              <strong>Archive Seal</strong> — renewable org-level attestation mark / manifest for sealed packs;
-              purchase and directory listing live on the Archive site.
-            </li>
-            <li>
-              <strong>Verification</strong> — commercial Seal authenticity is registry-backed on Archive
-              (admin tools + public authenticity APIs on landscapearchive.com.au where published).
-              That is separate from the open <a href="/registry-integrity">TLA-185 dictionary integrity registry</a>
-              (SHA-256 of the field grammar JSON).
-            </li>
-          </>
-        )}
+        <li>
+          <strong>Licensed Archive package</strong> — commercial delivery from an authorised organisation
+          when a brief requires Landscape Archive–attested output.
+        </li>
+        <li>
+          <strong>Archive Seal</strong> — renewable org-level attestation mark / manifest for sealed packs;
+          purchase and directory listing live on the Archive site.
+        </li>
+        <li>
+          <strong>Verification</strong> — commercial Seal authenticity is registry-backed on Archive
+          (admin tools + public authenticity APIs on landscapearchive.com.au where published).
+          That is separate from the open <a href="/registry-integrity">TLA-185 dictionary integrity registry</a>
+          (SHA-256 of the field grammar JSON).
+        </li>
       </ul>
     </section>
   </div>

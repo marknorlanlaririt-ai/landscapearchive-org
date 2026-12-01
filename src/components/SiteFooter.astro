@@ -49,12 +49,6 @@ import {
   ARCHIVE_MEMBERS_LEARNING_URL,
   ORG_SIGN_IN_PATH
 } from '../data/memberAccess.js'
-import {
-  LICENSING_ENQUIRY_LINE,
-  LICENSING_ENQUIRY_PHONE_DISPLAY,
-  LICENSING_ENQUIRY_PHONE_HREF,
-  LICENSING_PRODUCT_COPY_HELD
-} from '../data/licensingEnquiryHold.js'
 
 const year = new Date().getFullYear()
 const copyrightName = buildFoundationCopyrightName(year)
@@ -132,28 +126,18 @@ const githubAvailable = isOpenStandardGithubPubliclyAvailable()
       }
     </nav>
 
-    <nav class="site-footer__col" aria-label={LICENSING_PRODUCT_COPY_HELD ? 'Licensing' : 'Commercial'}>
-      <h2 class="site-footer__heading">{LICENSING_PRODUCT_COPY_HELD ? 'Licensing' : 'Landscape Archive'}</h2>
-      {LICENSING_PRODUCT_COPY_HELD ? (
-        <>
-          <p class="site-footer__tools-note">{LICENSING_ENQUIRY_LINE}</p>
-          <a href={LICENSING_ENQUIRY_PHONE_HREF}>{LICENSING_ENQUIRY_PHONE_DISPLAY}</a>
-          <a href="/support">Support the standard</a>
-        </>
-      ) : (
-        <>
-          <a href={ARCHIVE_ORIGIN} rel="noopener" target="_blank">Commercial site</a>
-          <a href={ARCHIVE_MEMBERS_BOARD_URL} rel="noopener" target="_blank">Members board</a>
-          <a href={ARCHIVE_MEMBERS_LEARNING_URL} rel="noopener" target="_blank">Members learning</a>
-          <a href="/seal-verifier">Archive Seal</a>
-          <a href="/foundation-approved">Foundation Approved</a>
-          <a href={`${ARCHIVE_ORIGIN}/authorised`} rel="noopener" target="_blank">Authorised organisations</a>
-          <a href={`${ARCHIVE_ORIGIN}/archive-seal`} rel="noopener" target="_blank">Purchase Archive Seal</a>
-          <a href={`${ARCHIVE_ORIGIN}/shop`} rel="noopener" target="_blank">Products & licensing</a>
-          <a href={ARCHIVE_CITATIONS_PATH} rel="noopener" target="_blank">Citation guidance</a>
-          <a href="/support">Support the standard</a>
-        </>
-      )}
+    <nav class="site-footer__col" aria-label="Commercial">
+      <h2 class="site-footer__heading">Landscape Archive</h2>
+      <a href={ARCHIVE_ORIGIN} rel="noopener" target="_blank">Commercial site</a>
+      <a href={ARCHIVE_MEMBERS_BOARD_URL} rel="noopener" target="_blank">Members board</a>
+      <a href={ARCHIVE_MEMBERS_LEARNING_URL} rel="noopener" target="_blank">Members learning</a>
+      <a href="/seal-verifier">Archive Seal</a>
+      <a href="/foundation-approved">Foundation Approved</a>
+      <a href={`${ARCHIVE_ORIGIN}/authorised`} rel="noopener" target="_blank">Authorised organisations</a>
+      <a href={`${ARCHIVE_ORIGIN}/archive-seal`} rel="noopener" target="_blank">Purchase Archive Seal</a>
+      <a href={`${ARCHIVE_ORIGIN}/shop`} rel="noopener" target="_blank">Products & licensing</a>
+      <a href={ARCHIVE_CITATIONS_PATH} rel="noopener" target="_blank">Citation guidance</a>
+      <a href="/support">Support the standard</a>
     </nav>
   </div>
 

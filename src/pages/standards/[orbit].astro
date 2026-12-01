@@ -109,22 +109,6 @@ const exampleJson = readFileSync(examplePath, 'utf8').trim()
       ) : null
     }
 
-    {
-      orbit.sidecarModules && orbit.sidecarModules.length > 0 ? (
-        <section class="orbit__section prose" id="composition-sidecar">
-          <h2>Composition sidecar (product shape)</h2>
-          <p>
-            This orbit attaches to the composition sidecar once that sidecar exists:
-            identity, instances, beds and layers, and views. It is not a new TLA number.
-          </p>
-          <p>
-            Sidecar modules:
-            <code>{orbit.sidecarModules.join(' · ')}</code>
-          </p>
-        </section>
-      ) : null
-    }
-
     <section class="orbit__section prose" id="normative-intent">
       <h2>Normative intent (when elevated from Draft)</h2>
       <ul>

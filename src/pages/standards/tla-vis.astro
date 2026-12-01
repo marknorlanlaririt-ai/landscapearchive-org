@@ -10,9 +10,7 @@ import {
   TLAVIS_LICENCE_URL,
   TLAVIS_MODULE_COUNT,
   TLAVIS_ONE_LINE,
-  TLAVIS_PACKS_HREF,
   TLAVIS_PATH,
-  TLAVIS_REVIEW_NOTE,
   TLAVIS_SPEC_HREF,
   TLAVIS_TERM_COUNT,
   TLAVIS_TITLE,
@@ -27,12 +25,6 @@ const vocabPath = fileURLToPath(
 )
 const vocabulary = JSON.parse(readFileSync(vocabPath, 'utf8'))
 const modules = Array.isArray(vocabulary.modules) ? vocabulary.modules : []
-const termDefinitions = vocabulary.termDefinitions && typeof vocabulary.termDefinitions === 'object'
-  ? vocabulary.termDefinitions
-  : {}
-const definitionHonesty = vocabulary.definitionHonesty
-  || 'A name with no definition is an index entry, not a finished standard.'
-const definitionCounts = vocabulary.definitionCounts || {}
 ---
 
 <BaseLayout title={TLAVIS_TITLE} description={TLAVIS_DESCRIPTION} path={TLAVIS_PATH}>
@@ -45,7 +37,7 @@ const definitionCounts = vocabulary.definitionCounts || {}
         {' · '}
         <a href="/standards">Draft orbits</a>
       </p>
-      <p class="vis__maturity" role="status">Draft · {TLAVIS_VERSION} · open for review</p>
+      <p class="vis__maturity" role="status">Published · {TLAVIS_VERSION}</p>
       <h1 id="tla-vis-heading" class="visually-hidden">{TLAVIS_TITLE}</h1>
       <TlaVisLockup href={null} />
     </div>
@@ -60,7 +52,6 @@ const definitionCounts = vocabulary.definitionCounts || {}
         condition, temporal state, and provenance. It does not replace {TLA185_DISPLAY_ID},
         and it is not a draft orbit.
       </p>
-      <p class="vis__review" role="note">{TLAVIS_REVIEW_NOTE}</p>
       <p class="vis__meta">
         {TLAVIS_TERM_COUNT} terms · {TLAVIS_MODULE_COUNT} modules · licence
         <a href={TLAVIS_LICENCE_URL} rel="license noopener noreferrer" target="_blank">{TLAVIS_LICENCE_LABEL}</a>
@@ -70,7 +61,6 @@ const definitionCounts = vocabulary.definitionCounts || {}
       <div class="action-row">
         <a class="btn btn--primary" href={TLAVIS_VOCABULARY_HREF}>Download vocabulary JSON</a>
         <a class="btn" href={TLAVIS_SPEC_HREF}>Specification (markdown)</a>
-        <a class="btn" href={TLAVIS_PACKS_HREF}>Regional packs</a>
         <a class="btn" href={REGISTRY_PATH}>{TLA185_DISPLAY_ID} registry</a>
       </div>
       <SectionShareLinks title={TLAVIS_TITLE} pagePath={TLAVIS_PATH} anchorId="tla-vis" />
@@ -85,31 +75,9 @@ const definitionCounts = vocabulary.definitionCounts || {}
         stag-headed crown. {TLAVIS_DISPLAY_ID} is that layer.
       </p>
       <p>
-        The term list began from the live plant engine so the document cannot drift
-        from the renderer. Version {TLAVIS_VERSION} adds an international pass on top
-        of that core: additive terms only, each marked with
-        <code>addedIn: international-pass</code>. First-pass definitions are attached
-        to each term. Cited flora writing is still outstanding. A thin definition is
-        still an index entry until a botanist cites it. Terms that still lack a
-        definition are marked <code>definition-pending</code>.
-      </p>
-    </section>
-
-    <section class="vis__section prose" id="international-pass">
-      <h2>International pass</h2>
-      <p>{TLAVIS_REVIEW_NOTE}</p>
-      <p>
-        Succulents and rosettes, conifers, grasses and sedges, geophytes, climbers,
-        epiphytes, cushion forms, cauliflory, and seasonal foliage states
-        (autumn colour, bare winter branches, flush of new growth) are covered by
-        additive terms. Native range and site status are separate provenance fields.
-        Species names anchor to World Flora Online and Plants of the World Online IDs.
-      </p>
-      <p>
-        Jurisdiction and biome plant lists stay in
-        <a href={TLAVIS_PACKS_HREF}>regional packs</a>
-        (Australia seed pack plus an empty template). They are not part of the core
-        grammar.
+        The term list is generated from the live plant engine so the document cannot
+        drift from the renderer. Definitions for each term are the remaining botanical
+        work. A name with no definition is an index entry, not a finished standard.
       </p>
     </section>
 
@@ -150,54 +118,6 @@ const definitionCounts = vocabulary.definitionCounts || {}
           ))
         }
       </ol>
-    </section>
-
-    <section class="vis__section prose" id="definitions">
-      <h2>Term definitions</h2>
-      <p>{definitionHonesty}</p>
-      <p class="vis__meta">
-        {definitionCounts.defined || 0} notes ·
-        {definitionCounts.botanical || 0} botanical ·
-        {definitionCounts.engineTemplate || 0} engine templates ·
-        {definitionCounts.index || 0} still index-thin
-      </p>
-      {
-        modules.map((mod) => (
-          <div class="vis__def-module">
-            <h3>{mod.label}</h3>
-            {
-              (mod.slots || []).map((slot) => (
-                <div>
-                  <h4>{slot.label}</h4>
-                  <dl>
-                    {
-                      (slot.terms || []).map((term) => {
-                        const row = termDefinitions[`${mod.id}.${slot.slot}.${term}`]
-                        const pending = row?.status === 'definition-pending'
-                        const added = row?.addedIn === 'international-pass'
-                        return (
-                          <div class="vis__def">
-                            <dt>
-                              <code>{term}</code>
-                              {added ? (
-                                <span class="vis__tag">added in international pass · {row.addedInVersion || TLAVIS_VERSION}</span>
-                              ) : null}
-                              {pending ? (
-                                <span class="vis__tag vis__tag--pending">definition pending</span>
-                              ) : null}
-                            </dt>
-                            <dd>{row?.definition || 'definition pending'}</dd>
-                          </div>
-                        )
-                      })
-                    }
-                  </dl>
-                </div>
-              ))
-            }
-          </div>
-        ))
-      }
     </section>
 
     <section class="vis__section prose" id="honesty">
@@ -250,31 +170,6 @@ const definitionCounts = vocabulary.definitionCounts || {}
     border-radius: 999px;
   }
 
-  .vis__review {
-    margin: 0.85rem 0 0;
-    padding: 0.75rem 0.9rem;
-    border-left: 3px solid var(--accent);
-    background: #f5f4ef;
-    font-size: 0.95rem;
-  }
-
-  .vis__tag {
-    display: inline-block;
-    margin-left: 0.45rem;
-    padding: 0.05rem 0.4rem;
-    font-size: 0.65rem;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    border: 1px solid var(--line-soft);
-    border-radius: 999px;
-    color: var(--muted, #666);
-    vertical-align: middle;
-  }
-
-  .vis__tag--pending {
-    border-color: var(--accent);
-  }
-
   .vis__dek {
     font-size: 1.2rem;
     max-width: 38rem;
@@ -325,30 +220,5 @@ const definitionCounts = vocabulary.definitionCounts || {}
     margin: 0.45rem 0 0;
     font-size: 0.88rem;
     color: var(--ink-muted);
-  }
-
-  .vis__def-module {
-    margin-top: 1.4rem;
-  }
-
-  .vis__def-module h4 {
-    margin: 1rem 0 0.4rem;
-    font-size: 0.95rem;
-  }
-
-  .vis__def {
-    display: grid;
-    grid-template-columns: minmax(8rem, 14rem) 1fr;
-    gap: 0.4rem 0.85rem;
-    padding: 0.35rem 0;
-    border-bottom: 1px solid var(--line-soft);
-  }
-
-  .vis__def dt {
-    margin: 0;
-  }
-
-  .vis__def dd {
-    margin: 0;
   }
 </style>

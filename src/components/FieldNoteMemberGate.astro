@@ -1,25 +1,13 @@
 ---
-/**
- * Members-only notice for a Field Note on the static Foundation site.
- *
- * The essay body is NOT rendered here (static HTML is public). Guests see the
- * preview; members follow the link to the Archive app host, where
- * /api/field-notes checks a paid membership server-side.
- */
-import { ARCHIVE_MEMBERSHIP_URL } from '../data/fieldNoteAccess.js'
-import {
-  LICENSING_ENQUIRY_LINE,
-  LICENSING_ENQUIRY_PHONE_DISPLAY,
-  LICENSING_ENQUIRY_PHONE_HREF,
-  LICENSING_PRODUCT_COPY_HELD
-} from '../data/licensingEnquiryHold.js'
+import { buildOrgSignInUrl } from '../data/memberAccess.js'
 
 interface Props {
   preview: string
-  readHref: string
+  returnPath: string
 }
 
-const { preview, readHref } = Astro.props
+const { preview, returnPath } = Astro.props
+const signInHref = buildOrgSignInUrl(returnPath)
 ---
 
 <div class="fn-gate" data-field-note-gate>
@@ -30,23 +18,15 @@ const { preview, readHref } = Astro.props
       </p>
     )
   }
-  <div class="fn-gate__veil" role="region" aria-label="Members only">
-    <p class="fn-gate__kicker">Members only</p>
-    <p class="fn-gate__lead">
-      {LICENSING_PRODUCT_COPY_HELD
-        ? LICENSING_ENQUIRY_LINE
-        : 'Field Notes are included with a paid Archive membership. Read the full note in the Archive.'}
-    </p>
-    <p class="fn-gate__actions">
-      {LICENSING_PRODUCT_COPY_HELD ? (
-        <a class="fn-gate__join" href={LICENSING_ENQUIRY_PHONE_HREF}>{LICENSING_ENQUIRY_PHONE_DISPLAY}</a>
-      ) : (
-        <>
-          <a class="fn-gate__signin" href={readHref} rel="noopener">Read in the Archive</a>
-          <a class="fn-gate__join" href={ARCHIVE_MEMBERSHIP_URL} rel="noopener">Membership</a>
-        </>
-      )}
-    </p>
+  <div class="fn-gate__locked">
+    <div class="fn-gate__body">
+      <slot />
+    </div>
+    <div class="fn-gate__veil" role="region" aria-label="Members only">
+      <p class="fn-gate__kicker">Members only</p>
+      <p class="fn-gate__lead">Sign in to read the rest of this Field Note.</p>
+      <a class="fn-gate__signin" href={signInHref}>Sign in</a>
+    </div>
   </div>
 </div>
 
@@ -57,19 +37,46 @@ const { preview, readHref } = Astro.props
   }
 
   .fn-gate__preview {
-    margin: 0 0 1.1rem;
+    margin: 0 0 0.85rem;
     font-size: 1.12rem;
     line-height: 1.55;
     color: var(--ink);
   }
 
+  .fn-gate__locked {
+    position: relative;
+  }
+
+  .fn-gate__body {
+    transition: filter 160ms ease, opacity 160ms ease;
+  }
+
   .fn-gate__veil {
+    display: none;
+  }
+
+  :global(html:not([data-archive-logged-in='true'])) .fn-gate__body {
+    max-height: 14rem;
+    overflow: hidden;
+    filter: blur(7px);
+    opacity: 0.28;
+    user-select: none;
+    pointer-events: none;
+    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.55), transparent 88%);
+  }
+
+  :global(html:not([data-archive-logged-in='true'])) .fn-gate__veil {
     display: grid;
+    place-items: center;
     gap: 0.45rem;
-    padding: 1.4rem 1.2rem 1.5rem;
-    border: 1px solid var(--line-soft);
-    border-radius: var(--radius-sm);
-    background: var(--paper-raised);
+    position: absolute;
+    inset: 0;
+    padding: 1.5rem 1rem 2rem;
+    text-align: center;
+  }
+
+  :global(html[data-archive-logged-in='true']) .fn-gate__preview {
+    display: none;
   }
 
   .fn-gate__kicker {
@@ -82,34 +89,22 @@ const { preview, readHref } = Astro.props
 
   .fn-gate__lead {
     margin: 0;
-    max-width: 30rem;
+    max-width: 22rem;
     color: var(--ink-soft);
   }
 
-  .fn-gate__actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem;
-    margin: 0.35rem 0 0;
-  }
-
-  .fn-gate__signin,
-  .fn-gate__join {
+  .fn-gate__signin {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     min-height: 2.4rem;
     padding: 0.45rem 1rem;
+    margin-top: 0.35rem;
     border: 1px solid var(--ink);
     border-radius: 2px;
     color: var(--ink);
     text-decoration: none;
     background: var(--paper-raised);
-  }
-
-  .fn-gate__join {
-    border-color: var(--line);
-    color: var(--ink-soft);
   }
 
   .fn-gate__signin:hover,

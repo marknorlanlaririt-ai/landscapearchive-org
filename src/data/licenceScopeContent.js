@@ -28,19 +28,13 @@ import {
   SOFTWARE_ROSTER_DISTRIBUTION_NOTE,
   SOFTWARE_ROSTER_LOCAL_FILES_NOTE
 } from './softwareRoster.js'
-import {
-  LICENSING_ENQUIRY_ACTION,
-  LICENSING_ENQUIRY_LINE,
-  LICENSING_PRODUCT_COPY_HELD
-} from './licensingEnquiryHold.js'
 
 export const LICENCE_PATH = '/licence'
 
 export const LICENCE_PAGE_TITLE = 'Licence & scope'
 
-export const LICENCE_PAGE_DESCRIPTION = LICENSING_PRODUCT_COPY_HELD
-  ? `Public ${TLA185_DISPLAY_ID} / ${TLA169_DISPLAY_ID} specification under ${FOUNDATION_LICENCE_LABEL}. ${TLAVIS_DISPLAY_ID} visualisation grammar under ${TLAVIS_LICENCE_LABEL}. ${LICENSING_ENQUIRY_LINE}`
-  : `Public ${TLA185_DISPLAY_ID} / ${TLA169_DISPLAY_ID} specification under ${FOUNDATION_LICENCE_LABEL}. ${TLAVIS_DISPLAY_ID} visualisation grammar under ${TLAVIS_LICENCE_LABEL}. Commercial products, desktop tools, Archive Seal, and populated datasets are licensed separately.`
+export const LICENCE_PAGE_DESCRIPTION =
+  `Public ${TLA185_DISPLAY_ID} / ${TLA169_DISPLAY_ID} specification under ${FOUNDATION_LICENCE_LABEL}. ${TLAVIS_DISPLAY_ID} visualisation grammar under ${TLAVIS_LICENCE_LABEL}. Commercial products, desktop tools, Archive Seal, and populated datasets are licensed separately.`
 
 export function buildLicenceScopeSections() {
   return Object.freeze([
@@ -75,9 +69,7 @@ export function buildLicenceScopeSections() {
         FOUNDATION_AUTHORSHIP_NOTICE,
         TLA185_AUTHOR_CREDIT,
         `Copyright is intended for assignment to ${FOUNDATION_ASSIGNEE} when a suitable independent entity is established. Until then, the Foundation is stewarded and powered by ${FOUNDATION_IP_HOLDER}; commercial products and support are operated by ${FOUNDATION_INTERIM_HOST}. The intra-group licence between The Landscape Vault Pty Ltd and The Landscape Archive Pty Ltd is in force. Binding customer terms remain those published in the Archive Legal centre.`,
-        LICENSING_PRODUCT_COPY_HELD
-          ? `Use of ${TLA185_DISPLAY_ID} beyond the published Creative Commons citation of the open grammar is by licence. Citation, contribution, or institutional interest does not assign ownership. ${LICENSING_ENQUIRY_LINE}`
-          : `Use of ${TLA185_DISPLAY_ID} beyond the published Creative Commons citation of the open grammar, and use of compiled plant kits, Library fill, and Studio+ catalogue models, is by licence or purchase. Citation, contribution, or institutional interest does not assign ownership.`
+        `Use of ${TLA185_DISPLAY_ID} beyond the published Creative Commons citation of the open grammar, and use of compiled plant kits, Library fill, and Studio+ catalogue models, is by licence or purchase. Citation, contribution, or institutional interest does not assign ownership.`
       ],
       actions: [
         { label: 'Creative Commons inheritance', href: CC_INHERITANCE_PATH }
@@ -100,58 +92,42 @@ export function buildLicenceScopeSections() {
       id: 'open-grammar-vs-commercial',
       heading: 'Open grammar vs commercial tools',
       paragraphs: [
-        LICENSING_PRODUCT_COPY_HELD
-          ? `Citing the open ${TLA185_DISPLAY_ID} field dictionary and conformance rules under ${FOUNDATION_LICENCE_LABEL} is free. ${LICENSING_ENQUIRY_LINE}`
-          : `Citing the open ${TLA185_DISPLAY_ID} field dictionary and conformance rules under ${FOUNDATION_LICENCE_LABEL} is free. That Creative Commons notice does not licence Landscape Archive Tools desktop applications — including TLA-Institute, Veritas, Landscape Archive ML Hub, Plant Workbench, Plant Studio, and Plant Engine — filled Library depth, Hub / Revit delivery, Data API, Archive Seal attestation, or other commercial products of ${FOUNDATION_INTERIM_HOST}.`,
-        LICENSING_PRODUCT_COPY_HELD
-          ? 'Public validator and Evidence Checker inspect files locally. They do not issue Foundation Approved or government approval.'
-          : 'Public validator and Evidence Checker inspect files locally. They are not Archive Seal, Foundation Approved, or government approval. Local desktop Evidence checks and admin-operated Seal verification are Archive product surfaces. Binding Archive terms are published on the commercial site.'
+        `Citing the open ${TLA185_DISPLAY_ID} field dictionary and conformance rules under ${FOUNDATION_LICENCE_LABEL} is free. That Creative Commons notice does not licence Landscape Archive Tools desktop applications — including TLA-Institute, Veritas, Landscape Archive ML Hub, Plant Workbench, Plant Studio, and Plant Engine — filled Library depth, Hub / Revit delivery, Data API, Archive Seal attestation, or other commercial products of ${FOUNDATION_INTERIM_HOST}.`,
+        'Public validator and Evidence Checker inspect files locally. They are not Archive Seal, Foundation Approved, or government approval. Local desktop Evidence checks and admin-operated Seal verification are Archive product surfaces. Binding Archive terms are published on the commercial site.'
       ],
-      actions: LICENSING_PRODUCT_COPY_HELD
-        ? [LICENSING_ENQUIRY_ACTION]
-        : [
-            { label: 'Archive Terms of Use', href: 'https://landscapearchive.com.au/legal?tab=terms-of-use', external: true },
-            { label: 'Commercial licensing', href: FOUNDATION_COMMERCIAL_CONTACT_PATH, external: true }
-          ]
+      actions: [
+        { label: 'Archive Terms of Use', href: 'https://landscapearchive.com.au/legal?tab=terms-of-use', external: true },
+        { label: 'Commercial licensing', href: FOUNDATION_COMMERCIAL_CONTACT_PATH, external: true }
+      ]
     },
     {
       id: 'commercial-products',
       heading: 'Commercial products',
-      paragraphs: LICENSING_PRODUCT_COPY_HELD
-        ? [LICENSING_ENQUIRY_LINE]
-        : [
-            `Commercial products, populated datasets, and software — including the Landscape Library, The Landscape Archive Hub, Landscape Archive Tools desktop applications, connectors, Studio+™ materials, Data API, Archive Seal, and related delivery tooling — are licensed separately by ${FOUNDATION_INTERIM_HOST}.`,
-            'Those products are not offered under Creative Commons.'
-          ],
-      actions: LICENSING_PRODUCT_COPY_HELD
-        ? [LICENSING_ENQUIRY_ACTION]
-        : [
-            { label: 'Commercial licensing', href: FOUNDATION_COMMERCIAL_CONTACT_PATH, external: true },
-            { label: 'Archive legal centre', href: 'https://landscapearchive.com.au/legal', external: true }
-          ]
+      paragraphs: [
+        `Commercial products, populated datasets, and software — including the Landscape Library, The Landscape Archive Hub, Landscape Archive Tools desktop applications, connectors, Studio+™ materials, Data API, Archive Seal, and related delivery tooling — are licensed separately by ${FOUNDATION_INTERIM_HOST}.`,
+        'Those products are not offered under Creative Commons.'
+      ],
+      actions: [
+        { label: 'Commercial licensing', href: FOUNDATION_COMMERCIAL_CONTACT_PATH, external: true },
+        { label: 'Archive legal centre', href: 'https://landscapearchive.com.au/legal', external: true }
+      ]
     },
     {
       id: 'software-we-provide',
       heading: 'Software we provide',
-      paragraphs: LICENSING_PRODUCT_COPY_HELD
-        ? [LICENSING_ENQUIRY_LINE]
-        : [
-            SOFTWARE_ROSTER_DISTRIBUTION_NOTE,
-            SOFTWARE_ROSTER_LOCAL_FILES_NOTE,
-            `Binding Archive terms, including the EULA and Privacy Policy, are published by ${FOUNDATION_INTERIM_HOST} on the commercial site.`
-          ],
-      bullets: LICENSING_PRODUCT_COPY_HELD
-        ? []
-        : LANDSCAPE_ARCHIVE_SOFTWARE_ROSTER.map(
-            (item) => `<strong>${item.name}</strong> — ${item.blurb}`
-          ),
-      actions: LICENSING_PRODUCT_COPY_HELD
-        ? [LICENSING_ENQUIRY_ACTION]
-        : [
-            { label: 'Archive Terms of Use', href: 'https://landscapearchive.com.au/legal?tab=terms-of-use', external: true },
-            { label: 'Archive Privacy Policy', href: 'https://landscapearchive.com.au/legal?tab=privacy-policy', external: true },
-            { label: 'Archive legal centre', href: 'https://landscapearchive.com.au/legal', external: true }
-          ]
+      paragraphs: [
+        SOFTWARE_ROSTER_DISTRIBUTION_NOTE,
+        SOFTWARE_ROSTER_LOCAL_FILES_NOTE,
+        `Binding Archive terms, including the EULA and Privacy Policy, are published by ${FOUNDATION_INTERIM_HOST} on the commercial site.`
+      ],
+      bullets: LANDSCAPE_ARCHIVE_SOFTWARE_ROSTER.map(
+        (item) => `<strong>${item.name}</strong> — ${item.blurb}`
+      ),
+      actions: [
+        { label: 'Archive Terms of Use', href: 'https://landscapearchive.com.au/legal?tab=terms-of-use', external: true },
+        { label: 'Archive Privacy Policy', href: 'https://landscapearchive.com.au/legal?tab=privacy-policy', external: true },
+        { label: 'Archive legal centre', href: 'https://landscapearchive.com.au/legal', external: true }
+      ]
     }
   ])
 }

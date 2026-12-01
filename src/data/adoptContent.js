@@ -8,12 +8,6 @@ import { SCHEMA_PORTAL_URL } from './site.js'
 import { PLATFORM_ADOPTION_PATH } from './platformAdoptionInitiative.js'
 import { CC_INHERITANCE_PATH } from './creativeCommonsInheritance.js'
 import { DIGITAL_TWIN_FOUNDATION_PATH } from './digitalTwinFoundation.js'
-import {
-  LICENSING_ENQUIRY_ACTION,
-  LICENSING_ENQUIRY_LINE,
-  LICENSING_ENQUIRY_PHONE_DISPLAY,
-  LICENSING_PRODUCT_COPY_HELD
-} from './licensingEnquiryHold.js'
 
 export const ADOPT_PATH = '/adopt'
 
@@ -23,34 +17,22 @@ const SCHEMA_MANIFEST_URL = `${SCHEMA_PORTAL_URL}/schema/manifest.json`
 const CAPABILITY_GRANT_URL = `${SCHEMA_PORTAL_URL}/dictionary`
 
 /** Paste-ready procurement sentence — open reference specification (RFQ / studio brief). */
-const ADOPT_PROCUREMENT_SENTENCE_FULL =
+export const ADOPT_PROCUREMENT_SENTENCE =
   'Landscape metadata interchange shall use the open TLA-185 field registry and JSON Schema modules published at schema.landscapearchive.org. Vendor implementations may declare scope via published capability grant manifests. This is a non-commercial reference specification under CC BY-NC-ND 4.0 and does not require purchase of a specific commercial product. Where the brief requires Landscape Archive–attested deliverables, submit a licensed Landscape Archive package from an authorised organisation (see landscapearchive.com.au/authorised); Archive Seal marks may be required for pack attestation. Commercial Library, Hub, Studio+™, populated datasets, and software remain separately licensed.'
-
-export const ADOPT_PROCUREMENT_SENTENCE = LICENSING_PRODUCT_COPY_HELD
-  ? `Landscape metadata interchange shall use the open TLA-185 field registry and JSON Schema modules published at schema.landscapearchive.org. Vendor implementations may declare scope via published capability grant manifests. This is a non-commercial reference specification under CC BY-NC-ND 4.0. ${LICENSING_ENQUIRY_LINE}`
-  : ADOPT_PROCUREMENT_SENTENCE_FULL
 
 /**
  * Syllabus / methods line — uni week-1 or studio brief methods section.
  * Same honesty posture as the RFQ sentence; shorter for rubrics.
  */
-const ADOPT_SYLLABUS_SENTENCE_FULL =
+export const ADOPT_SYLLABUS_SENTENCE =
   'Planting and landscape metadata in this studio must cite the open TLA-185 field dictionary and JSON Schema modules at schema.landscapearchive.org (CC BY-NC-ND 4.0). Use published registry keys only; do not invent field names. Citing the open grammar does not require purchase of a commercial product. Where a brief separately requires Landscape Archive–attested deliverables, follow that brief’s licensed-package instructions.'
-
-export const ADOPT_SYLLABUS_SENTENCE = LICENSING_PRODUCT_COPY_HELD
-  ? `Planting and landscape metadata in this studio must cite the open TLA-185 field dictionary and JSON Schema modules at schema.landscapearchive.org (CC BY-NC-ND 4.0). Use published registry keys only; do not invent field names. ${LICENSING_ENQUIRY_LINE}`
-  : ADOPT_SYLLABUS_SENTENCE_FULL
 
 /**
  * Tender appendix micro-clause — municipal / public procurement insert.
  * Shorter than the full RFQ sentence; same open-vs-commercial boundary.
  */
-const ADOPT_TENDER_MICRO_CLAUSE_FULL =
+export const ADOPT_TENDER_MICRO_CLAUSE =
   'Landscape metadata interchange shall reference the open TLA-185 registry at schema.landscapearchive.org (CC BY-NC-ND 4.0). Commercial Library, Hub, Studio+™, and Archive Seal remain separately licensed where the tender requires Archive-attested packages from an authorised organisation.'
-
-export const ADOPT_TENDER_MICRO_CLAUSE = LICENSING_PRODUCT_COPY_HELD
-  ? `Landscape metadata interchange shall reference the open TLA-185 registry at schema.landscapearchive.org (CC BY-NC-ND 4.0). ${LICENSING_ENQUIRY_LINE}`
-  : ADOPT_TENDER_MICRO_CLAUSE_FULL
 
 const INSTITUTION_JOIN_ANCHOR_URL = 'https://landscapearchive.org/adopt#institution-join'
 const START_HERE_ANCHOR_URL = 'https://landscapearchive.org/adopt#start-here'
@@ -73,12 +55,8 @@ export function formatInstitutionJoinKitPlainText() {
     'WHICH DOOR',
     '1. Institute — this kit, then TLA Institute (desktop).',
     '2. Studio / practice — Studio Pilot Kit (cite one brief).',
-    LICENSING_PRODUCT_COPY_HELD
-      ? `3. Licensing enquiries — ${LICENSING_ENQUIRY_PHONE_DISPLAY}.`
-      : '3. Model plants — on the Australian Hub.',
-    LICENSING_PRODUCT_COPY_HELD
-      ? '4. Citing the grammar stays free.'
-      : '4. Buy AU fill — Membership / Library on landscapearchive.com.au.',
+    '3. Model plants — on the Australian Hub.',
+    '4. Buy AU fill — Membership / Library on landscapearchive.com.au.',
     `   Map: ${START_HERE_ANCHOR_URL}`,
     '',
     'WHAT THE INSTITUTION HOLDS',
@@ -103,20 +81,14 @@ export function formatInstitutionJoinKitPlainText() {
     'Australian taxa illustrate fill. The remap rule applies in every jurisdiction.',
     '',
     'SCOPE',
-    LICENSING_PRODUCT_COPY_HELD
-      ? `• ${LICENSING_ENQUIRY_LINE}`
-      : '• Commercial Library and overseas Hubs remain AU Hub licences.',
+    '• Commercial Library and overseas Hubs remain AU Hub licences.',
     '• Institute standing stays with the institute.',
     '• ISO / buildingSMART / OGC remain Layer 3 — future work for an incorporated Foundation.',
     '• Nursery lists, cultural authority, and professional sign-off stay local.',
     '',
     'OPTIONAL AND SEPARATE',
-    LICENSING_PRODUCT_COPY_HELD
-      ? `Citing TLA-185 is free. ${LICENSING_ENQUIRY_LINE}`
-      : 'Citing TLA-185 is free. Commercial Library, Hub, Studio+™, and Archive Seal stay',
-    ...(LICENSING_PRODUCT_COPY_HELD
-      ? []
-      : ['on the Australian Hub (landscapearchive.com.au) as separately licensed products.']),
+    'Citing TLA-185 is free. Commercial Library, Hub, Studio+™, and Archive Seal stay',
+    'on the Australian Hub (landscapearchive.com.au) as separately licensed products.',
     '',
     'CORE LINKS',
     `• Which door: ${START_HERE_ANCHOR_URL}`,
@@ -267,38 +239,28 @@ export function buildAdoptSections() {
       heading: 'Which door',
       paragraphs: [
         'Four jobs. Four doors. One international dictionary.',
-        LICENSING_PRODUCT_COPY_HELD
-          ? `Citing the grammar is free. ${LICENSING_ENQUIRY_LINE}`
-          : 'Citing the grammar is free. Commercial Library, Hub, and Archive Seal stay on the Australian Hub.'
+        'Citing the grammar is free. Commercial Library, Hub, and Archive Seal stay on the Australian Hub.'
       ],
       bullets: [
         '<strong>Institute</strong> — <a href="#institution-join">Institution Join Kit</a>, then TLA Institute on the desktop. Cite one dictionary; bind a jurisdiction pack.',
         '<strong>Studio / practice</strong> — <a href="#studio-pilot">Studio Pilot Kit</a>. Cite the dictionary or procurement sentence in one brief.',
-        ...(LICENSING_PRODUCT_COPY_HELD
-          ? [`<strong>Licensing enquiries</strong> — ${LICENSING_ENQUIRY_PHONE_DISPLAY}.`]
-          : [
-              '<strong>Model plants</strong> — <a href="https://landscapearchive.com.au/plant-workbench">on the Australian Hub</a>.',
-              '<strong>Buy AU fill</strong> — <a href="https://landscapearchive.com.au/pricing/plans?plan=professional-membership">Professional Membership</a> on landscapearchive.com.au for commercial documentation rights and AU Library depth. Citing the grammar stays free.'
-            ])
+        '<strong>Model plants</strong> — <a href="https://landscapearchive.com.au/plant-workbench">on the Australian Hub</a>.',
+        '<strong>Buy AU fill</strong> — <a href="https://landscapearchive.com.au/pricing/plans?plan=professional-membership">Professional Membership</a> on landscapearchive.com.au for commercial documentation rights and AU Library depth. Citing the grammar stays free.'
       ],
       actions: [
         { label: 'Institution Join Kit', href: '#institution-join' },
         { label: 'Studio Pilot Kit', href: '#studio-pilot' },
         { label: 'Paste into a brief', href: '#procurement-sentence' },
-        ...(LICENSING_PRODUCT_COPY_HELD
-          ? [LICENSING_ENQUIRY_ACTION]
-          : [
-              {
-                label: 'Model plants (AU Hub)',
-                href: 'https://landscapearchive.com.au/plant-workbench',
-                external: true
-              },
-              {
-                label: 'Professional Membership (AU Hub)',
-                href: 'https://landscapearchive.com.au/pricing/plans?plan=professional-membership',
-                external: true
-              }
-            ])
+        {
+          label: 'Model plants (AU Hub)',
+          href: 'https://landscapearchive.com.au/plant-workbench',
+          external: true
+        },
+        {
+          label: 'Professional Membership (AU Hub)',
+          href: 'https://landscapearchive.com.au/pricing/plans?plan=professional-membership',
+          external: true
+        }
       ]
     },
     {
@@ -471,9 +433,7 @@ export function buildAdoptSections() {
       bullets: [
         'Mandated deliverable: cite the dictionary URL, or the procurement sentence, or document one mapping / pack-binding gap',
         'Remap rule: empty stays empty; claims occupy published slots — the rule applies in every jurisdiction',
-        LICENSING_PRODUCT_COPY_HELD
-          ? `Citing TLA-185 is free. ${LICENSING_ENQUIRY_LINE}`
-          : 'Citing TLA-185 is free. Commercial Library, Hub, and Archive Seal remain AU Hub licences',
+        'Citing TLA-185 is free. Commercial Library, Hub, and Archive Seal remain AU Hub licences',
         'Layer 3 (ISO, buildingSMART, OGC) remains future work for an incorporated Foundation'
       ],
       plainText: formatInstitutionJoinKitPlainText(),
@@ -514,13 +474,11 @@ export function buildAdoptSections() {
           href: '/examples/tla185-conference-one-pager.txt',
           external: true
         },
-        ...(LICENSING_PRODUCT_COPY_HELD
-          ? [LICENSING_ENQUIRY_ACTION]
-          : [{
-              label: 'Archive — owners & delivery (commercial)',
-              href: 'https://landscapearchive.com.au/for-asset-owners',
-              external: true
-            }]),
+        {
+          label: 'Archive — owners & delivery (commercial)',
+          href: 'https://landscapearchive.com.au/for-asset-owners',
+          external: true
+        },
         { label: 'Licence & scope', href: '/licence' },
         { label: 'RFQ checklist', href: '/industry-practice#rfq-checklist' }
       ]
@@ -573,13 +531,11 @@ export function buildAdoptSections() {
         },
         { label: 'Full RFQ sentence', href: '#procurement-sentence' },
         { label: 'RFQ checklist', href: '/industry-practice#rfq-checklist' },
-        ...(LICENSING_PRODUCT_COPY_HELD
-          ? [LICENSING_ENQUIRY_ACTION]
-          : [{
-              label: 'Archive — authorised directory',
-              href: 'https://landscapearchive.com.au/authorised',
-              external: true
-            }]),
+        {
+          label: 'Archive — authorised directory',
+          href: 'https://landscapearchive.com.au/authorised',
+          external: true
+        },
         { label: 'Licence & scope', href: '/licence' }
       ]
     },

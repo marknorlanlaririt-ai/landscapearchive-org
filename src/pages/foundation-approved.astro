@@ -2,12 +2,6 @@
 import BaseLayout from '../layouts/BaseLayout.astro'
 import { ARCHIVE_ORIGIN } from '../data/site.js'
 import { TLA185_DISPLAY_ID } from '../data/foundationWing.js'
-import {
-  LICENSING_ENQUIRY_LINE,
-  LICENSING_ENQUIRY_PHONE_DISPLAY,
-  LICENSING_ENQUIRY_PHONE_HREF,
-  LICENSING_PRODUCT_COPY_HELD
-} from '../data/licensingEnquiryHold.js'
 
 const ARCHIVE_SEAL = `${ARCHIVE_ORIGIN}/archive-seal`
 const GOVERNANCE_SPLIT = '/governance#foundation-vs-archive'
@@ -31,9 +25,8 @@ const GOVERNANCE_SPLIT = '/governance#foundation-vs-archive'
         <strong>Draft posture.</strong>
         Foundation Approved criteria are not yet offered as a public product on this site.
         Public validator and Evidence Checker inspect files locally — they are not Approved, Seal, or government approval.
-        {LICENSING_PRODUCT_COPY_HELD
-          ? LICENSING_ENQUIRY_LINE
-          : 'Archive Seal purchase and authenticity checks are provided by the commercial Archive, and are not part of the open Foundation standard.'}
+        Archive Seal purchase and authenticity checks are provided by the commercial Archive,
+        and are not part of the open Foundation standard.
       </p>
     </div>
 
@@ -45,9 +38,7 @@ const GOVERNANCE_SPLIT = '/governance#foundation-vs-archive'
         <ul>
           <li>Stewarded as a Foundation / open-spec concept — vendor-neutral intent.</li>
           <li>Assesses whether a bundle meets <strong>published open criteria</strong> against {TLA185_DISPLAY_ID} / orbit shapes.</li>
-          {LICENSING_PRODUCT_COPY_HELD ? null : (
-            <li>Does <strong>not</strong> sell Library fill, Hub seats, or Studio+™.</li>
-          )}
+          <li>Does <strong>not</strong> sell Library fill, Hub seats, or Studio+™.</li>
           <li>Does <strong>not</strong> issue Archive Seal marks or period-bound crypto manifests.</li>
           <li>Status today: Approved criteria and an interactive checker are <strong>not</strong> yet a public product — see Governance.</li>
         </ul>
@@ -60,7 +51,7 @@ const GOVERNANCE_SPLIT = '/governance#foundation-vs-archive'
           <li>Attests integrity / issuer / process provenance for sealed packs — <strong>not</strong> botanical truth of every taxon.</li>
           <li>Authenticity checks are performed by Landscape Archive administrators (and published commercial Archive services where available).</li>
           <li>This Foundation site does <strong>not</strong> provide a public Seal verification service.</li>
-          <li>{LICENSING_PRODUCT_COPY_HELD ? LICENSING_ENQUIRY_LINE : 'Purchase and the authorised directory are on the commercial Archive site.'}</li>
+          <li>Purchase and the authorised directory are on the commercial Archive site.</li>
         </ul>
       </article>
     </section>
@@ -69,12 +60,8 @@ const GOVERNANCE_SPLIT = '/governance#foundation-vs-archive'
       <h2 id="fa-also-heading">Also distinct</h2>
       <ul class="fa__list">
         <li>
-          {LICENSING_PRODUCT_COPY_HELD ? (
-            <><strong>Licensing enquiries</strong> — {LICENSING_ENQUIRY_PHONE_DISPLAY}.</>
-          ) : (
-            <><strong>Archive Certified</strong> — paid practitioner / training credential from the commercial Archive.
-            Distinct from Foundation Approved.</>
-          )}
+          <strong>Archive Certified</strong> — paid practitioner / training credential from the commercial Archive.
+          Distinct from Foundation Approved.
         </li>
         <li>
           <strong>TLA-EVID</strong> — Draft open evidence pack shape. Assembling an evidence pack does not issue Archive Seal.
@@ -89,13 +76,9 @@ const GOVERNANCE_SPLIT = '/governance#foundation-vs-archive'
       <a class="btn" href={GOVERNANCE_SPLIT}>Governance · Foundation and Archive</a>
       <a class="btn" href="/seal-verifier">Archive Seal (Foundation explainer)</a>
       <a class="btn" href="/standards/tla-evid">TLA-EVID draft orbit</a>
-      {LICENSING_PRODUCT_COPY_HELD ? (
-        <a class="btn btn--primary" href={LICENSING_ENQUIRY_PHONE_HREF}>{LICENSING_ENQUIRY_PHONE_DISPLAY}</a>
-      ) : (
-        <a class="btn btn--primary" href={ARCHIVE_SEAL} rel="noopener" target="_blank">
-          Purchase Archive Seal <span class="btn__ext" aria-hidden="true">↗</span>
-        </a>
-      )}
+      <a class="btn btn--primary" href={ARCHIVE_SEAL} rel="noopener" target="_blank">
+        Purchase Archive Seal <span class="btn__ext" aria-hidden="true">↗</span>
+      </a>
     </div>
   </div>
 </BaseLayout>

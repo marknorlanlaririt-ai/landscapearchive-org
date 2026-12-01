@@ -8,7 +8,10 @@ Paste into a university week-1 handout, studio methods section, or assessment ru
 
 Planting and landscape metadata in this studio must cite the open TLA-185 field
 dictionary and JSON Schema modules at schema.landscapearchive.org (CC BY-NC-ND 4.0).
-Use published registry keys only; do not invent field names. Licensing enquiries: 03 7074 8831.
+Use published registry keys only; do not invent field names. Citing the open grammar
+does not require purchase of a commercial product. Where a brief separately requires
+Landscape Archive–attested deliverables, follow that brief’s licensed-package
+instructions.
 
 Canonical links
 • Field dictionary: https://schema.landscapearchive.org/dictionary
@@ -21,4 +24,4 @@ Honesty
 • Self-serve Foundation validators / Evidence Checker upload remain paused.
 • Foundation Approved criteria are not a live self-serve product.
 • Archive Seal is a separate commercial attestation (not Foundation Approved).
-• Licensing enquiries: 03 7074 8831.
+• Live commercial hub: Australia (landscapearchive.com.au). Other hubs planned, not live.

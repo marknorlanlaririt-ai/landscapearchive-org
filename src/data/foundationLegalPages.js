@@ -1,7 +1,5 @@
 import {
-  ARCHIVE_ORIGIN,
-  ARCHIVE_RECORD_UTILITY_LINE,
-  LANDSCAPE_ARCHIVE_PRACTISE_NOTICE
+  ARCHIVE_ORIGIN
 } from './site.js'
 import {
   FOUNDATION_AUTHOR_NAME,
@@ -14,10 +12,6 @@ import {
   TLA185_DISPLAY_ID,
   TLA169_DISPLAY_ID
 } from './foundationWing.js'
-import {
-  LICENSING_ENQUIRY_LINE,
-  LICENSING_PRODUCT_COPY_HELD
-} from './licensingEnquiryHold.js'
 import {
   TLAVIS_DISPLAY_ID,
   TLAVIS_LICENCE_LABEL,
@@ -102,18 +96,14 @@ export const foundationTermsPage = Object.freeze({
     `Terms for using landscapearchive.org, the published ${TLA185_DISPLAY_ID} / ${TLA169_DISPLAY_ID} specification, and the ${TLAVIS_DISPLAY_ID} visualisation grammar.`,
   intro: [
     `These terms cover the public Foundation site, the open ${TLA185_DISPLAY_ID} / ${TLA169_DISPLAY_ID} grammar, and the ${TLAVIS_DISPLAY_ID} visualisation grammar. They sit beside the Archive Terms of Use, which govern commercial products, subscriptions, and desktop tools.`,
-    LICENSING_PRODUCT_COPY_HELD
-      ? `The ${TLA185_DISPLAY_ID} / ${TLA169_DISPLAY_ID} specification is published under ${FOUNDATION_LICENCE_LABEL}. ${TLAVIS_DISPLAY_ID} is published under ${TLAVIS_LICENCE_LABEL}. ${LICENSING_ENQUIRY_LINE}`
-      : `The ${TLA185_DISPLAY_ID} / ${TLA169_DISPLAY_ID} specification is published under ${FOUNDATION_LICENCE_LABEL}. ${TLAVIS_DISPLAY_ID} is published under ${TLAVIS_LICENCE_LABEL}. Filled Archive packages, the plant engine, and Archive Seal are licensed separately.`
+    `The ${TLA185_DISPLAY_ID} / ${TLA169_DISPLAY_ID} specification is published under ${FOUNDATION_LICENCE_LABEL}. ${TLAVIS_DISPLAY_ID} is published under ${TLAVIS_LICENCE_LABEL}. Filled Archive packages, the plant engine, and Archive Seal are licensed separately.`
   ],
   sections: [
     {
       id: 'authorship-and-holding',
       heading: 'Authorship and holding',
       paragraphs: [
-        LICENSING_PRODUCT_COPY_HELD
-          ? `${TLA185_DISPLAY_ID} and The Landscape Archive are authored by ${FOUNDATION_AUTHOR_NAME}. ${LICENSING_ENQUIRY_LINE}`
-          : `${TLA185_DISPLAY_ID}, The Landscape Archive, Archive Studio+, the plant catalogue, and Landscape Archive Planting Factory are authored by ${FOUNDATION_AUTHOR_NAME}.`,
+        `${TLA185_DISPLAY_ID}, The Landscape Archive, Archive Studio+, the plant catalogue, and Landscape Archive Planting Factory are authored by ${FOUNDATION_AUTHOR_NAME}.`,
         TLA185_AUTHOR_CREDIT,
         `Intellectual property in this work is held by ${FOUNDATION_IP_HOLDER} and commercially licensed by ${FOUNDATION_INTERIM_HOST}. It is not the property of any professional institute, association, or working group.`,
         FOUNDATION_LICENCE_NOT_ASSIGNMENT_NOTICE
@@ -138,9 +128,7 @@ export const foundationTermsPage = Object.freeze({
         `${TLAVIS_DISPLAY_ID} is the published plant visualisation grammar: ${TLAVIS_TERM_COUNT} terms across ${TLAVIS_MODULE_COUNT} modules, version ${TLAVIS_VERSION}, ratified 7 September 2026. It names how a plant reads; ${TLA185_DISPLAY_ID} records what is cited. They are siblings, not substitutes.`,
         `The vocabulary and specification are published under ${TLAVIS_LICENCE_LABEL}. Attribution is required. Commercial implementation, translation, and derivative profiles are permitted. The reference implementation is published under Apache-2.0.`,
         `The “${TLAVIS_DISPLAY_ID}” name and the conformance mark are retained. Anyone may implement the grammar; only conformant implementations may claim the mark.`,
-        LICENSING_PRODUCT_COPY_HELD
-          ? `Implementing ${TLAVIS_DISPLAY_ID} licences nothing beyond that grammar. ${LICENSING_ENQUIRY_LINE}`
-          : `Implementing ${TLAVIS_DISPLAY_ID} licences nothing of the Archive’s data or software. The plant engine, Studio+, compiled plant kits, Library fill, curated species records, meshes, and stills remain held by ${FOUNDATION_IP_HOLDER} and commercially licensed by ${FOUNDATION_INTERIM_HOST}. ${TLA185_DISPLAY_ID} and ${TLA169_DISPLAY_ID} remain ${FOUNDATION_LICENCE_LABEL}.`,
+        `Implementing ${TLAVIS_DISPLAY_ID} licences nothing of the Archive’s data or software. The plant engine, Studio+, compiled plant kits, Library fill, curated species records, meshes, and stills remain held by ${FOUNDATION_IP_HOLDER} and commercially licensed by ${FOUNDATION_INTERIM_HOST}. ${TLA185_DISPLAY_ID} and ${TLA169_DISPLAY_ID} remain ${FOUNDATION_LICENCE_LABEL}.`,
         `Term names are published; per-term botanical definitions remain outstanding work. ${TLAVIS_DISPLAY_ID} is not an ISO standard and is not governed by an independent board.`
       ],
       actions: [
@@ -172,9 +160,7 @@ export const foundationTermsPage = Object.freeze({
       id: 'professional-use',
       heading: 'Professional use',
       paragraphs: [
-        ARCHIVE_RECORD_UTILITY_LINE,
-        LANDSCAPE_ARCHIVE_PRACTISE_NOTICE,
-        `${TLA185_DISPLAY_ID} is the published plant-metadata spine. Open grammar and draft living-system orbits are reference material for studio and teaching work. Field Notes are public Foundation essays under CC BY-NC-ND 4.0. A registered professional remains responsible for site investigation, statutory approvals, and design judgment.`,
+        `${TLA185_DISPLAY_ID} is the published plant-metadata spine. Open grammar and draft living-system orbits are reference material for studio and teaching work. Field Notes are public essays on this site. A registered professional remains responsible for site investigation, statutory approvals, and design judgment.`,
         `Archive Seal is a commercial attestation issued by The Landscape Archive Pty Ltd. Foundation Approved is a Foundation recognition path when criteria are published. The ${TLAVIS_DISPLAY_ID} conformance mark records a claim of conformance to the published grammar. A local inspect on this site records a workstation step. None of those marks is a statutory accreditation, government endorsement, or ISO certification.`
       ]
     },
@@ -232,9 +218,7 @@ export const foundationFaqPage = Object.freeze({
       heading: 'What is TLA-185?',
       paragraphs: [
         `${TLA185_DISPLAY_ID} is the published plant-metadata spine stewarded here. The field registry, schema documentation, and open grammar are the public reference path.`,
-        LICENSING_PRODUCT_COPY_HELD
-          ? LICENSING_ENQUIRY_LINE
-          : 'Filled Archive packages, Library holdings, desktop tools, and sealed outputs are licensed separately through The Landscape Archive Pty Ltd.'
+        'Filled Archive packages, Library holdings, desktop tools, and sealed outputs are licensed separately through The Landscape Archive Pty Ltd.'
       ]
     },
     {
@@ -242,9 +226,7 @@ export const foundationFaqPage = Object.freeze({
       heading: 'What is TLA-VIS?',
       paragraphs: [
         `${TLAVIS_DISPLAY_ID} is the published plant visualisation grammar: 330 terms across eight modules. It names how a plant reads. ${TLA185_DISPLAY_ID} records what is cited. They are siblings, not substitutes.`,
-        LICENSING_PRODUCT_COPY_HELD
-          ? `The vocabulary and specification are published under ${TLAVIS_LICENCE_LABEL}. The name and conformance mark stay with the steward. ${LICENSING_ENQUIRY_LINE}`
-          : `The vocabulary and specification are published under ${TLAVIS_LICENCE_LABEL}. The name and conformance mark stay with the steward. Meshes, stills, species records, and the Archive engine are not covered by that grant.`
+        `The vocabulary and specification are published under ${TLAVIS_LICENCE_LABEL}. The name and conformance mark stay with the steward. Meshes, stills, species records, and the Archive engine are not covered by that grant.`
       ],
       actions: [
         { label: `${TLAVIS_DISPLAY_ID} page`, href: TLAVIS_PATH }
@@ -296,7 +278,6 @@ export const foundationFaqPage = Object.freeze({
       id: 'professional-use',
       heading: 'Do these pages warrant on-site performance?',
       paragraphs: [
-        ARCHIVE_RECORD_UTILITY_LINE,
         'TLA-185 records and draft living-system orbits are published-spine and consultation material. They support a registered professional’s judgment. Site investigation, statutory approvals, and design responsibility remain with the practitioner and the project team.',
         'Archive Seal records that a named pack or output was sealed under the Archive’s published workflow at a stated time. Foundation Approved is a Foundation recognition path. Neither mark is a statutory accreditation.'
       ]

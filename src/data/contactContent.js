@@ -8,11 +8,6 @@ import {
   TLA185_DISPLAY_ID
 } from './foundationWing.js'
 import { ARCHIVE_ORIGIN } from './site.js'
-import {
-  LICENSING_ENQUIRY_ACTION,
-  LICENSING_ENQUIRY_PHONE_DISPLAY,
-  LICENSING_PRODUCT_COPY_HELD
-} from './licensingEnquiryHold.js'
 
 export const FOUNDATION_CONTACT_EMAIL = 'admin@landscapearchive.com.au'
 
@@ -30,12 +25,7 @@ export function buildFoundationContactSections() {
       ],
       facts: [
         { label: 'Open standard & governance', value: 'Specification stewardship, registry, citation, governance updates.' },
-        {
-          label: 'Commercial licensing',
-          value: LICENSING_PRODUCT_COPY_HELD
-            ? LICENSING_ENQUIRY_PHONE_DISPLAY
-            : 'Enterprise use, TLA Brain, BIM integration, paid implementation beyond CC BY-NC-ND.'
-        },
+        { label: 'Commercial licensing', value: 'Enterprise use, TLA Brain, BIM integration, paid implementation beyond CC BY-NC-ND.' },
         { label: 'Voluntary support', value: 'Foundation enquiry desk — optional contributions toward stewardship of the open standard (see Support page).' }
       ]
     },
@@ -49,9 +39,7 @@ export function buildFoundationContactSections() {
         { label: 'Draft consultation — review pack', href: '#draft-consultation' },
         { label: 'Propose a dictionary term', href: '/propose-term' },
         { label: 'Foundation enquiry', href: `${ARCHIVE_ORIGIN}/contact?topic=foundation-support`, external: true },
-        LICENSING_PRODUCT_COPY_HELD
-          ? LICENSING_ENQUIRY_ACTION
-          : { label: 'Commercial licensing', href: FOUNDATION_COMMERCIAL_CONTACT_PATH, external: true },
+        { label: 'Commercial licensing', href: FOUNDATION_COMMERCIAL_CONTACT_PATH, external: true },
         { label: 'Email', href: `mailto:${FOUNDATION_CONTACT_EMAIL}?subject=${encodeURIComponent('Foundation enquiry')}` }
       ]
     },

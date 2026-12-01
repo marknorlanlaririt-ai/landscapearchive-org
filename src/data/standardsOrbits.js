@@ -20,7 +20,6 @@ import { TLA185_DISPLAY_ID } from './foundationWing.js'
  *   purpose: string[],
  *   outOfScope: { notThis: string, where: string }[],
  *   enumerations?: { field: string, values: string }[],
- *   sidecarModules?: string[],
  *   normativeIntent: string[],
  *   foundationVsArchive: { foundation: string, archive: string }[],
  *   exampleHref: string,
@@ -64,17 +63,8 @@ export const STANDARDS_ORBITS = Object.freeze([
       {
         field: 'generation.method',
         values: 'none | procedural | photogrammetry | generative_ai | manual_sculpt | mixed | other'
-      },
-      {
-        field: 'lineage.parents[].role',
-        values: 'source_mesh | recipe | photograph | survey | composite_layer | other'
-      },
-      {
-        field: 'disclosure.viewer_facing_label',
-        values: 'required when nature_class is synthetic or composite'
       }
     ],
-    sidecarModules: ['identity', 'instances', 'views'],
     normativeIntent: [
       'When elevated from draft: any exchange bundle that presents render-ready vegetation as if surveyed without nature_class / disclosure is non-conformant to this orbit.',
       `${TLA185_DISPLAY_ID} taxon and site fields remain authoritative for botanical and climate claims; this orbit only adds provenance.`,
@@ -121,18 +111,13 @@ export const STANDARDS_ORBITS = Object.freeze([
       },
       {
         field: 'claims[].evidence[].kind',
-        values: 'method_note | dataset | report | photo | survey | standard_ref | measurement | other'
+        values: 'method_note | dataset | report | photo | survey | standard_ref | other'
       },
       {
         field: 'claims[].confidence',
         values: 'documented | partial | asserted_without_uri | unknown'
-      },
-      {
-        field: 'pack.scope',
-        values: 'taxon | site | project | composition | other'
       }
     ],
-    sidecarModules: ['identity', 'instances'],
     normativeIntent: [
       `When elevated from draft: claims that appear in ${TLA185_DISPLAY_ID} sustainability / climate fields should be linkable from an audit pack via tla185.field_id or json_path.`,
       'Missing evidence is expressible (confidence, residual_judgement) — silence is worse than “asserted without URI”.',
@@ -168,7 +153,7 @@ export const STANDARDS_ORBITS = Object.freeze([
     ],
     outOfScope: [
       { notThis: `${TLA185_DISPLAY_ID} field registry`, where: 'Spine — labels may point at taxon fields only' },
-      { notThis: 'Regional flora inventories', where: 'TLA-185 content, not a new TLA' },
+      { notThis: 'Regional flora inventories', where: 'la.archive.regional-flora-pack.v1 (deferred)' },
       { notThis: 'Model weights / trainers', where: 'Product / research systems' },
       { notThis: 'Archive Seal', where: 'Commercial attestation' }
     ],
@@ -189,13 +174,8 @@ export const STANDARDS_ORBITS = Object.freeze([
       {
         field: 'training_role',
         values: 'train | val | test | holdout | unassigned'
-      },
-      {
-        field: 'form_label',
-        values: 'habit | leaf | bark | flower | fruit | crown | other'
       }
     ],
-    sidecarModules: ['identity', 'instances', 'views'],
     normativeIntent: [
       'schema_id remains la.archive.ml-label.v1 for new labels — do not invent a second id.',
       'schema_version stays integer 1 while Hub asserts === 1.',
@@ -249,7 +229,6 @@ export const STANDARDS_ORBITS = Object.freeze([
         values: 'documented | partial | asserted | unknown'
       }
     ],
-    sidecarModules: ['identity', 'instances'],
     normativeIntent: [
       'When elevated from draft: substitutions that affect botanical or sustainability claims should be linkable from this pack via tla185_refs.',
       'Equivalency basis and confidence must be expressible. Silence is worse than asserted without documentation.',
@@ -295,7 +274,6 @@ export const STANDARDS_ORBITS = Object.freeze([
         values: 'intent | installed | established | removed | unknown'
       }
     ],
-    sidecarModules: ['identity', 'instances', 'spatial'],
     normativeIntent: [
       'When elevated from draft: lifecycle state changes that affect performance or maintenance claims should be traceable in interchange metadata.',
       'State transitions carry as_of timestamps. Unknown is explicit.',
@@ -345,7 +323,6 @@ export const STANDARDS_ORBITS = Object.freeze([
         values: 'once | weekly | monthly | seasonal | annual | event_driven | other'
       }
     ],
-    sidecarModules: ['identity', 'instances', 'spatial'],
     normativeIntent: [
       'When elevated from draft: care obligations referenced in sustainability or performance claims should be linkable from this pack.',
       'Obligation records carry human-readable descriptions plus optional period bounds.',
@@ -391,7 +368,6 @@ export const STANDARDS_ORBITS = Object.freeze([
         values: 'native | engineered | imported | container | green_roof | other | unknown'
       }
     ],
-    sidecarModules: ['identity', 'spatial'],
     normativeIntent: [
       'When elevated from draft: planting claims that assume a specific media profile should be linkable from this pack.',
       'Depth and composition may be partial at early LOD gates; unknown is explicit.',
@@ -441,7 +417,6 @@ export const STANDARDS_ORBITS = Object.freeze([
         values: 'municipal | harvested | recycled | groundwater | other | unknown'
       }
     ],
-    sidecarModules: ['identity', 'spatial'],
     normativeIntent: [
       'When elevated from draft: sustainability or performance claims that assume a water budget should be linkable from this pack.',
       'Budget figures carry method notes and reporting period where available.',
@@ -491,7 +466,6 @@ export const STANDARDS_ORBITS = Object.freeze([
         values: 'survey | sensor | model | professional_judgement | mixed | other'
       }
     ],
-    sidecarModules: ['identity', 'spatial', 'instances'],
     normativeIntent: [
       'When elevated from draft: performance claims in interchange metadata should be linkable to KPI rows and measurement method notes.',
       'Targets without measurement method must carry explicit professional_judgement or unknown posture.',
@@ -541,7 +515,6 @@ export const STANDARDS_ORBITS = Object.freeze([
         values: 'skeletal | partial | detailed | verified | unknown'
       }
     ],
-    sidecarModules: ['identity', 'instances', 'views'],
     normativeIntent: [
       'When elevated from draft: interchange bundles should declare softscape LOD gate at handover.',
       'Completeness unknown is explicit rather than implied by missing metadata.',
@@ -585,17 +558,8 @@ export const STANDARDS_ORBITS = Object.freeze([
       {
         field: 'verification.status',
         values: 'draft | conformance_checked | human_accepted | seal_attested | rejected'
-      },
-      {
-        field: 'verification.method',
-        values: 'desk_review | field_visit | survey | photo | mixed | other'
-      },
-      {
-        field: 'site_ground.scope',
-        values: 'taxon | bed | site | composition | other'
       }
     ],
-    sidecarModules: ['identity', 'spatial', 'instances'],
     normativeIntent: [
       'When elevated from draft: verification status must be one of the enumerated values. continuous_ground_truth is not a valid status.',
       'Method notes and evid_pack_ref link to TLA-EVID packs; this orbit does not duplicate evidence URIs.',

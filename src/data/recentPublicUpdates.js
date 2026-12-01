@@ -26,13 +26,6 @@ import { PUBLISHED_FIELD_NOTES } from './articles.js'
 const FOUNDATION_RECENT_PUBLIC_UPDATES_SOURCE = [
   {
     date: '2026-09-23',
-    title: 'Further holdings, as potential',
-    summary:
-      'The public site names hardscape materials, and a short list of other records the commercial Archive could hold. None of them is published. Specification systems and manufacturer catalogues already cover parts of this work.',
-    href: '/#further-holdings'
-  },
-  {
-    date: '2026-09-23',
     title: 'Above the record and the plant',
     summary:
       'Field Note: planting compositions sit above TLA-185 and TLA-VIS — many instances on a site, not more species fields.',
