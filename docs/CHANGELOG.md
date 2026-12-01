@@ -1,3 +1,476 @@
+﻿## 2026-12-01 - Locked S3 mark on Foundation preview
+
+**Scope:** brand, favicon, header
+**Status:** in-progress
+
+### Did
+- Replaced `TlaLettermark.astro` with locked S3 SVG path (forest `#2E6B5A`)
+- Updated `public/tla-foundation-mark.svg`, logo PNG, `favicon.ico`, raster `apple-touch-icon.png`
+- BaseLayout now points apple-touch at the PNG; kept `.bak-logo-s3-20261201` copies
+
+### Why
+- Logo rollout brief (preview only); Mark locked S3 for The Landscape Archive mark.
+
+### Files touched
+- `src/components/TlaLettermark.astro`
+- `src/layouts/BaseLayout.astro`
+- `public/tla-foundation-mark.svg`, `tla-foundation-logo.png`, `favicon.ico`, `apple-touch-icon.png`
+
+### Follow-ups / blockers
+- No Foundation production deploy until Mark says so
+- TLA-VIS lockup left unchanged (company mark not in that SVG)
+
+### Links
+- Branch: `org/field-notes-members-only`
+- Brief: `CURSOR-LOGO-ROLLOUT-20261201.md`
+
+## 2026-12-01 - Field note: Oops, I did it again
+
+**Scope:** foundation, field-notes
+**Status:** done
+
+### Did
+- Published *Oops, I did it again* (italic title, empty dek, empty body, no Next Steps).
+
+### Why
+Founder asked for a title-only Field Note with no description text.
+
+### Files touched
+- `src/data/fieldNoteOopsIDidItAgain.js`
+- `src/data/articles.js`
+- `scripts/smoke-org.mjs` (title-only essays OK in `/field-notes.json`)
+- `docs/CHANGELOG.md`
+
+### Follow-ups / blockers
+- None.
+
+### Links
+- https://landscapearchive.org/articles/oops-i-did-it-again
+- https://8ea52fab.landscapearchive-org.pages.dev/articles/oops-i-did-it-again
+- https://app.landscapearchive.com.au/field-notes/oops-i-did-it-again
+- https://44fd166f.m-laririt-m.pages.dev/field-notes/oops-i-did-it-again
+
+## 2026-11-02 - Hold two Field Notes
+
+**Scope:** foundation, field-notes
+**Status:** done
+
+### Did
+- Moved `digital-infrastructure-layer` and `bridge-over-troubled-water` to draft so they are not listed or routed.
+
+### Why
+Founder asked those two notes (AILA economics, and the storage and colocation figures) off the public Field Notes list.
+
+### Files touched
+- `src/data/articles.js`
+
+### Follow-ups / blockers
+- None.
+
+### Links
+- https://landscapearchive.org/articles
+
+## 2026-10-27 - Public door: Registered Companies + register CTA
+
+**Scope:** foundation, workers, deploy
+**Status:** done
+
+### Did
+- Org apex proxy hold HTML: Registered Companies (0) + Register your company (links to Archive register).
+- Foundation home section for the same list/CTA (staging / full Pages).
+- `src/data/registeredCompanies.js` empty list.
+
+### Why
+Founder asked Registered Companies on .org and the same opening door pattern across hosts.
+
+### Files touched
+- `workers/org-apex-proxy/index.js`
+- `src/data/registeredCompanies.js`
+- `src/pages/index.astro`
+
+### Follow-ups / blockers
+- Redeploy Worker for live `.org` hold.
+- Add licensees to `registeredCompanies.js` when published.
+
+## 2026-10-27 - Field Note: Secrets and variables
+
+**Scope:** foundation, field-notes
+**Status:** done
+
+### Did
+- Published Field Note `secrets-and-variables` (title only; no dek).
+- Three groups of ten invented KEY=value lines (30 total); not live credentials.
+- Article and index pages skip empty dek rendering.
+
+### Why
+Founder asked for a spare Field Note of fabricated API-style strings with no project relevance, and no description under the title.
+
+### Files touched
+- `src/data/articles.js`
+- `src/i18n/fieldNotesChrome.js`
+- `src/pages/articles/[slug].astro`
+- `src/pages/articles.astro`
+
+### Follow-ups / blockers
+- None.
+
+## 2026-10-26 - Blank public hold on .org + staging host
+
+**Scope:** foundation, staging, deploy
+**Status:** done
+
+### Did
+- Apex/www landscapearchive.org blank hold via `la-org-apex-proxy` (copyright, TLA-185 links, licensing email).
+- Allowlisted `/licence`, `/registry`, `/downloads`, `/foundation-wing/*` (and static assets).
+- Added `staging.landscapearchive.org` → `landscapearchive-org.pages.dev` (full site; not on Worker routes).
+
+### Why
+Founder asked for a temporary blank Foundation door while keeping copyright / TLA-185 / licensing contacts and a staging revert path.
+
+### Files touched
+- `workers/org-apex-proxy/index.js`
+- `scripts/attach-staging-domain.mjs`
+- `docs/STAGING_SITE.md`
+
+### Follow-ups / blockers
+- Restore: `PUBLIC_BLANK_HOLD_ENABLED = false` in the Worker and redeploy.
+- DNS: proxied CNAME `staging` → `landscapearchive-org.pages.dev` still needs Zone DNS Edit (dashboard or `CLOUDFLARE_API_TOKEN`). Until then use https://landscapearchive-org.pages.dev.
+
+## 2026-10-26 - Ethics Field Note: drop second-person name/drawing
+
+**Scope:** foundation, field-notes
+**Status:** done
+
+### Did
+- In *Ethics of Landscape Practice*, replaced “the sheet is yours” / “your name” with signed-sheet / a name on the title block.
+
+### Why
+Founder asked to remove that address from the note.
+
+### Files touched
+- `src/data/articles.js`
+
+### Follow-ups / blockers
+- None.
+
+## 2026-10-24 - Licensing enquiries replace product copy
+
+**Scope:** foundation, licensing
+**Status:** done
+
+### Did
+- Hid Archive product descriptions that require a licence (Library, Hub, Studio+, shop, Seal purchase, membership, software roster).
+- Put licensing enquiries on 03 7074 8831.
+- Left the open specification and TLA-VIS pages in place.
+- The switch is `LICENSING_PRODUCT_COPY_HELD` in `src/data/licensingEnquiryHold.js`.
+
+### Why
+The public Archive doors are on the field note. The Foundation site should not keep describing the licensed products. Callers use the St Kilda Road number.
+
+### Files touched
+- `src/data/licensingEnquiryHold.js`
+- Foundation copy, footer, licence, adopt, governance, and the public example texts
+
+### Follow-ups / blockers
+- Set `LICENSING_PRODUCT_COPY_HELD` to false to restore the product descriptions, including the example `.txt` files.
+
+## 2026-10-21 - Validator copy matches the live checker
+
+**Scope:** foundation, evidence-checker
+**Status:** done
+
+### Did
+- Governance and the maturity diagram now say the public validator and Evidence Checker inspect a file in the browser.
+- The automation Field Note no longer says those tools remain paused.
+
+### Why
+The upload UI and schema portal validator were already live. The standing pages still told visitors the checker was unavailable.
+
+### Files touched
+- `src/data/governanceContent.js`
+- `src/components/StandardMaturityDiagram.astro`
+- `src/data/articles.js`
+
+### Follow-ups / blockers
+- Older public-update records still describe the earlier pause. They stay as the record of that day.
+- A local inspect does not issue Archive Seal or Foundation Approved.
+
+## 2026-10-19 - Field Note: if the rooms were founded again
+
+**Scope:** foundation, field-notes
+**Status:** in-progress
+
+### Did
+- Extended `equity-and-progression-in-landscape-practice` with commentary imagining institutions beginning again: ethics, collaboration, answered-for innovation, regeneration, and personal integrity, still as a question, not a founding code.
+
+### Why
+The founder wanted the five concerns written as commentary, not as product or standard.
+
+### Files touched
+- `src/data/articles.js`
+- `src/i18n/fieldNotesChrome.js`
+
+### Follow-ups / blockers
+- Deploy Foundation and sync the Archive snapshot.
+
+### Links
+- https://landscapearchive.org/articles/equity-and-progression-in-landscape-practice
+
+## 2026-10-19 - Field Note voice pass: Equity and progression
+
+**Scope:** foundation, field-notes
+**Status:** in-progress
+
+### Did
+- Rewrote `equity-and-progression-in-landscape-practice` in a higher register and removed long dashes from the essay.
+
+### Why
+The founder asked for the latest note to sound more epic, and to drop the long dashes.
+
+### Files touched
+- `src/data/articles.js`
+- `src/i18n/fieldNotesChrome.js`
+
+### Follow-ups / blockers
+- Sync Archive snapshot and deploy Foundation.
+
+### Links
+- https://landscapearchive.org/articles/equity-and-progression-in-landscape-practice
+
+## 2026-10-19 - Field Note: Equity and progression in Landscape Practice
+
+**Scope:** foundation, field-notes
+**Status:** done
+
+### Did
+- Published Field Note `equity-and-progression-in-landscape-practice`: years of practice and contribution as a possible ground for progression, with the hesitation that naming that order is not the same as installing the profession’s future.
+
+### Why
+The founder asked to write the note and to keep the doubt in the record — commentary, not a career pathway.
+
+### Files touched
+- `src/data/articles.js`
+- `src/i18n/fieldNotesChrome.js`
+
+### Follow-ups / blockers
+- Archive snapshot must be synced via `scripts/sync-field-notes-articles.mjs` in `la-frontend`.
+
+### Links
+- https://landscapearchive.org/articles/equity-and-progression-in-landscape-practice
+
+## 2026-10-19 - Field Notes public again
+
+**Scope:** foundation, field-notes
+**Status:** done
+
+### Did
+- Restored full essay bodies on `/articles` and `/articles/:slug`. Removed the members-only gate and preview-only JSON.
+- Legal and mission copy now say Field Notes are public under CC BY-NC-ND 4.0.
+
+### Why
+The founder asked to remove the membership gate on all Field Notes.
+
+### Files touched
+- `src/pages/articles.astro`
+- `src/pages/articles/[slug].astro`
+- `src/pages/field-notes.json.js`
+- `src/data/fieldNoteAccess.js`
+- `src/data/foundationLegalPages.js`
+- `src/data/site.js`
+
+### Follow-ups / blockers
+- None.
+
+### Links
+- https://landscapearchive.org/articles
+
+## 2026-09-26 - OpenClaw paragraph removed from infrastructure note
+
+**Scope:** foundation, field-notes
+**Status:** done
+
+### Did
+- Removed the OpenClaw section from Field Note `digital-infrastructure-layer`.
+
+### Why
+The founder asked for that paragraph to come out of the published note.
+
+### Files touched
+- `src/data/articles.js`
+
+### Follow-ups / blockers
+- None.
+
+### Links
+- https://landscapearchive.org/articles/digital-infrastructure-layer
+
+## 2026-09-26 - Digital infrastructure Field Note
+
+**Scope:** foundation, field-notes
+**Status:** done
+
+### Did
+- Published Field Note `digital-infrastructure-layer`: six layers, a build order, authorship of the work, and the limit of a self-hosted agent.
+
+### Why
+The founder asked to post the infrastructure plan as Foundation prose, held as Archive intellectual property, with a realistic build path and a clear limit on OpenClaw.
+
+### Files touched
+- `src/data/articles.js`
+- `src/i18n/fieldNotesChrome.js`
+
+### Follow-ups / blockers
+- None.
+
+### Links
+- https://landscapearchive.org/articles/digital-infrastructure-layer
+
+## 2026-09-25 - Dual economics Field Note
+
+**Scope:** foundation, field-notes
+**Status:** done
+
+### Did
+- Published Field Note `bridge-over-troubled-water` with sourced institute fees, AILA 2023–24 accounts, published storage and colocation prices, and a proposed 1, 5, 10, 20, and 30 year timetable.
+
+### Why
+The founder asked for a serious note on institute economics, labour, and what a commercial record would have to pay for, then asked to post it. Founder remuneration and ownership aims stay off the page.
+
+### Files touched
+- `src/data/articles.js`
+- `src/i18n/fieldNotesChrome.js`
+
+### Follow-ups / blockers
+- None.
+
+### Links
+- https://landscapearchive.org/articles/bridge-over-troubled-water
+
+## 2026-09-25 - Peter Pan Field Note withdrawn
+
+**Scope:** foundation, field-notes
+**Status:** done
+
+### Did
+- Removed Field Note `peter-pan-and-wendy` from the public index.
+- Bookmarks to the old URL redirect to `/articles`.
+
+### Why
+The founder asked to take the Peter Pan note down for now.
+
+### Files touched
+- `src/data/articles.js`
+- `src/i18n/fieldNotesChrome.js`
+- `public/_redirects`
+
+### Follow-ups / blockers
+- None.
+
+### Links
+- https://landscapearchive.org/articles
+- https://c7614271.landscapearchive-org.pages.dev
+
+## 2026-09-25 - Further holdings ordered, and a Field Note
+
+**Scope:** foundation, field-notes, holdings
+**Status:** done
+
+### Did
+- Removed the long dashes from the Further holdings section and split the hardscape paragraph into a short order: what already exists, what a holding would keep, and what stays where it is.
+- Published Field Note `further-holdings` with the same order.
+
+### Why
+The home section had become one running list. The founder asked for the dashes gone, a clearer order, and a Field Note.
+
+### Files touched
+- `src/data/furtherHoldings.js`
+- `src/data/homeContent.js`
+- `src/data/governanceContent.js`
+- `src/data/articles.js`
+- `src/i18n/fieldNotesChrome.js`
+
+### Follow-ups / blockers
+- None.
+
+### Links
+- https://landscapearchive.org/#further-holdings
+- https://landscapearchive.org/articles/further-holdings
+- https://2f4663da.landscapearchive-org.pages.dev
+
+## 2026-09-25 - Field Note: Peter Pan & Wendy
+
+**Scope:** field-notes, org-site
+**Status:** done
+
+### Did
+- Published Field Note `peter-pan-and-wendy` from the approved line draft.
+- Deployed to landscapearchive.org.
+
+### Why
+The founder asked for the poem to be posted on Field Notes.
+
+### Files touched
+- `src/data/articles.js`
+- `src/i18n/fieldNotesChrome.js`
+
+### Follow-ups / blockers
+- None.
+
+### Links
+- https://landscapearchive.org/articles/peter-pan-and-wendy
+- https://b2ad25b3.landscapearchive-org.pages.dev
+
+## 2026-09-25 - Field Notes index titles restored
+
+**Scope:** field-notes, org-site
+**Status:** done
+
+### Did
+- Redeployed the Foundation site so the three newest Field Notes carry their titles and deks on `/articles`.
+- The language script no longer paints a missing key over the English title.
+- The same deploy published the pending further-holdings copy on the home and governance pages.
+
+### Why
+The live language bundle was older than the essays. The index replaced three titles with raw keys such as `fn.ethics-of-landscape-practice.title`.
+
+### Files touched
+- `src/i18n/fieldNotesChrome.js` (already in source; now live)
+- `public/scripts/foundation-i18n.js` (already in source; now live)
+- `src/data/furtherHoldings.js`
+- `src/data/homeContent.js`
+- `src/data/governanceContent.js`
+- `src/data/recentPublicUpdates.js`
+- `src/data/articles.js`
+
+### Follow-ups / blockers
+- None for the index titles.
+
+### Links
+- https://landscapearchive.org/articles
+- https://31624fbc.landscapearchive-org.pages.dev
+
+## 2026-09-23 - Further holdings named on the Foundation site
+
+**Scope:** foundation, hardscape, holdings
+**Status:** done
+
+### Did
+- Named hardscape materials, site furniture, growing media, drainage assemblies, and external lighting as potential commercial Archive holdings on the Foundation home page and governance page.
+- Stated the existing specification and manufacturer sources, and kept drawings, tree-valuation methods, and nursery price lists outside that list.
+- Added a Foundation Updates milestone. Not deployed.
+
+### Why
+The founder asked the Foundation site to say a hardscape repository is something the Archive could hold, with the facts of what already exists, and to name other realistic holdings from international practice.
+
+### Files touched
+- `../landscapearchive-org/src/data/furtherHoldings.js`
+- `../landscapearchive-org/src/data/homeContent.js`
+- `../landscapearchive-org/src/data/governanceContent.js`
+- `../landscapearchive-org/src/data/recentPublicUpdates.js`
+
+### Follow-ups / blockers
+- Foundation Pages deploy still required before landscapearchive.org shows the section.
+
 ## 2026-09-23 - Field Note: Ethics of Landscape Practice
 
 **Scope:** field-notes, org-site
@@ -2683,5 +3156,6 @@ Founder asked to publish the composition / third-TLA framing with soft-launch ho
 
 ### Links
 - https://landscapearchive.org
+
 
 

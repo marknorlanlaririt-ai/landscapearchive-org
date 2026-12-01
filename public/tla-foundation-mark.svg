@@ -1,14 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" role="img" aria-label="TLA">
-  <rect x="6" y="8" width="36" height="2.25" rx="0.5" fill="#8fa3b0"/>
-  <text
-    x="24"
-    y="29.5"
-    text-anchor="middle"
-    font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif"
-    font-size="13.5"
-    font-weight="500"
-    letter-spacing="0.18em"
-    fill="currentColor"
-  >TLA</text>
-  <rect x="6" y="35" width="22" height="2.25" rx="0.5" fill="#8fa3b0"/>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="249.94" height="249.94" viewBox="0 0 249.939 249.939" fill="none">
+  <rect id="background-field" x="0" y="0" width="249.939" height="249.939" fill="#F5F5F3"/>
+  <g id="mark" transform="translate(85.1562,211.5026) scale(0.229226,-0.229226)">
+    <path d="M 420.00 594.00 L 420.00 698.00 L 280.00 698.00 L 140.00 698.00 L 140.00 677.00 L 140.00 585.00 L 140.00 113.00 L 140.00 0.00 L 280.00 0.00 L 280.00 576.00 M 420.94 576.05 L 487.00 -56.00 L 347.00 -56.00 L 317.42 227.05 M 411.00 585.00 L 280.00 585.00 L 149.00 585.00 M 131.00 113.00 L 0.00 113.00 L 0.00 698.00 L -140.00 698.00 L -140.00 811.00 L 280.00 811.00 L 280.00 707.00 M 316.48 236.00 L 420.00 236.00 L 420.00 328.00 L 308.00 328.00 L 308.00 236.00 L 316.48 236.00 Z" fill="none" stroke="#2E6B5A" stroke-width="18.00" stroke-linejoin="miter" stroke-linecap="square" stroke-miterlimit="2.2"/>
+  </g>
 </svg>
