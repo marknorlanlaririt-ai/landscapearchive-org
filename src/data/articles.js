@@ -1,6 +1,15 @@
 import { FOUNDATION_AUTHOR_NAME, GOVERNANCE_PATH, REGISTRY_PATH, TLA185_DISPLAY_ID } from './foundationWing.js'
+import {
+  LICENSING_ENQUIRY_ACTION,
+  LICENSING_ENQUIRY_LINE,
+  LICENSING_PRODUCT_COPY_HELD
+} from './licensingEnquiryHold.js'
 import { SCHEMA_PORTAL_URL } from './site.js'
 import { TLAVIS_DISPLAY_ID, TLAVIS_PATH } from './tlaVis.js'
+import { ALGORITHM_OF_PLANTS_NOTE } from './fieldNoteAlgorithmOfPlants.js'
+import { EVERMORE_NOTE } from './fieldNoteEvermore.js'
+import { FEARLESS_NOTE } from './fieldNoteFearless.js'
+import { NATURE_VERSUS_NURTURE_NOTE } from './fieldNoteNatureVersusNurture.js'
 import { OOPS_I_DID_IT_AGAIN_NOTE } from './fieldNoteOopsIDidItAgain.js'
 
 /**
@@ -34,31 +43,555 @@ export const APEX_PROFESSIONAL_MEMBERSHIP_URL =
 export const FIELD_NOTES_NEXT_STEPS = Object.freeze({
   id: 'next-steps',
   heading: 'Next Steps',
-  paragraphs: [
-    'Open Foundation materials for one studio deliverable are on the adoption guide. Citing the grammar stays free under CC BY-NC-ND.',
-    'Commercial documentation rights and AU Library depth are on Professional Membership at landscapearchive.com.au — not a fee to unlock the TLA-185 PDF.'
-  ],
-  actions: [
-    { label: 'Studio Pilot Kit', href: '/adopt#studio-pilot' },
-    {
-      label: 'Professional Membership',
-      href: APEX_PROFESSIONAL_MEMBERSHIP_URL,
-      external: true
-    },
-    {
-      label: 'Archive — for studios',
-      href: APEX_FOR_STUDIOS_URL,
-      external: true
-    },
-    {
-      label: 'Contact',
-      href: 'https://landscapearchive.com.au/contact',
-      external: true
-    }
-  ]
+  paragraphs: LICENSING_PRODUCT_COPY_HELD
+    ? [
+        'Open Foundation materials for one studio deliverable are on the adoption guide. Citing the grammar stays free under CC BY-NC-ND.',
+        LICENSING_ENQUIRY_LINE
+      ]
+    : [
+        'Open Foundation materials for one studio deliverable are on the adoption guide. Citing the grammar stays free under CC BY-NC-ND.',
+        'Commercial documentation rights and AU Library depth are on Professional Membership at landscapearchive.com.au — not a fee to unlock the TLA-185 PDF.'
+      ],
+  actions: LICENSING_PRODUCT_COPY_HELD
+    ? [
+        { label: 'Studio Pilot Kit', href: '/adopt#studio-pilot' },
+        LICENSING_ENQUIRY_ACTION
+      ]
+    : [
+        { label: 'Studio Pilot Kit', href: '/adopt#studio-pilot' },
+        {
+          label: 'Professional Membership',
+          href: APEX_PROFESSIONAL_MEMBERSHIP_URL,
+          external: true
+        },
+        {
+          label: 'Archive — for studios',
+          href: APEX_FOR_STUDIOS_URL,
+          external: true
+        },
+        {
+          label: 'Contact',
+          href: 'https://landscapearchive.com.au/contact',
+          external: true
+        }
+      ]
 })
 export const FIELD_NOTES = Object.freeze([
   OOPS_I_DID_IT_AGAIN_NOTE,
+  EVERMORE_NOTE,
+  FEARLESS_NOTE,
+  NATURE_VERSUS_NURTURE_NOTE,
+  ALGORITHM_OF_PLANTS_NOTE,
+  {
+    slug: 'the-impossible-dream',
+    status: 'published',
+    title: 'The Impossible Dream.',
+    titleItalic: true,
+    dek: 'On a practice that finishes after the light has gone, a courage that is mostly administrative, and the Monday that follows an unreachable star.',
+    author: FOUNDATION_AUTHOR_NAME,
+    date: '2026-11-04',
+    readingTime: '2 min',
+    topics: ['Professional practice', 'Culture'],
+    legalNote:
+      'This Field Note is Foundation commentary and opinion. It is not legal or professional advice.',
+    sections: [
+      {
+        heading: 'The day ends',
+        paragraphs: [
+          'The day ends before the drawing does. Light goes off the screen and the site is still out there, doing what sites do, which is not waiting for us. Someone has already decided what can be kept. We arrive after that decision, with a scale ruler and a hope we do not say out loud.',
+          'Practice is a long argument with itself.'
+        ]
+      },
+      {
+        heading: 'Two clocks',
+        paragraphs: [
+          'We draw shade and then specify the tree that will not cast it for twenty years. We ask for diversity and plant the species the nursery can actually supply. We speak of care and invoice for speed. The brief wants a place that feels finished on opening day. The plant wants a decade. Between those two clocks, most of the melancholy of the work is stored.'
+        ]
+      },
+      {
+        heading: 'Courage',
+        paragraphs: [
+          'There is a sentence that still fits in the mouth, even worn down.',
+          '<em>A man strove with every ounce of his courage.</em>',
+          'Not a hero. A person who stayed with the file after the meeting had gone cold. Who put the species back in after it had been deleted for cost. Who wrote the note that the model is incomplete, and did not dress the sentence up. Courage, here, is mostly administrative. It does not photograph well. It looks like coming back on a Tuesday to a thing you could not finish on Friday.'
+        ]
+      },
+      {
+        heading: 'What does not come closer',
+        paragraphs: [
+          'And still the horizon does not come closer.',
+          '<em>The unreachable star.</em>',
+          'We will not specify our way to a restored world. The drawing will leave things out. A tree will fail. A detail will be built wrong and then become the place people love, or the place they avoid. The star is unreachable because the work is larger than the contract, and the contract is what we are paid to finish. Holding both is the ache. Letting go of either is how the work goes thin.'
+        ]
+      },
+      {
+        heading: 'Monday',
+        paragraphs: [
+          'So the future of practice is not brighter certainty. It is a record that can bear contradiction without pretending the contradiction was resolved. Measured and unknown, on the same page. The thing that will die, and the thing that will outlast us, named in the same calm type. Less triumph. More return.',
+          'The dream does not become possible. The practice is what we do with that, on Monday.'
+        ]
+      }
+    ]
+  },
+  {
+    slug: 'the-prayer',
+    status: 'published',
+    title: 'The prayer.',
+    titleItalic: true,
+    dek: 'On childhood abuse, the rooms that did not see you, fear that shrinks a life to a corridor, and the slow work of letting go, and why landscape, and the power to visualise a place before it exists, can still mean mercy.',
+    author: FOUNDATION_AUTHOR_NAME,
+    date: '2026-10-31',
+    readingTime: '5 min',
+    topics: ['Culture', 'Professional practice'],
+    legalNote:
+      'This Field Note is Foundation commentary and opinion. It is not legal, medical, therapeutic, or professional advice. It does not describe any named person, case, or institution. Readers who need support should seek qualified help in their jurisdiction.',
+    sections: [
+      {
+        heading: 'A quiet ask',
+        paragraphs: [
+          'A prayer, in the oldest sense, is not a performance. It is a quiet ask made when the room will not listen: <em>see me. stop. let this end.</em> For a child who was hurt, and who learned that speaking changed nothing, prayer can be the only form that still fits, not because a doctrine arrived, but because the body still hoped someone, somewhere, might answer.',
+          'This note is that kind of asking, written in public only so the silence does not get the last word. It is not a case file. It is a field note on what it means to be unseen, what fear and control do to a life, and how letting go can be a form of care, including care for landscapes, and for the strange power of visualisation.'
+        ]
+      },
+      {
+        heading: 'Unseen',
+        paragraphs: [
+          'Abuse thrives in the gap between what happened and what was allowed to be named. The child is present in every room and absent from the record. Adults speak around the fact. Minutes stay clean. The child learns a brutal cartography: the world has places you may stand, and places you may not be believed.',
+          'Landscape architects know a quieter version of that gap. A site can be walked every day and still go unrecorded: no species list, no soil note, no honest drawing of what is already living there. What is unseen is easier to erase, pave, or claim. Seeing is not decoration. Seeing is the first act of custody.'
+        ]
+      },
+      {
+        heading: 'Fear and control',
+        paragraphs: [
+          'Fear shrinks the map. Under control, a life becomes a corridor: permitted moves, punished exits, gratitude demanded for the walls. Control dresses itself as care. It says the smallness is for your own good. It keeps the keys and calls the lock safety.',
+          'In practice, the same grammar appears when a brief, a client, or an institution insists on a picture that cannot be questioned: a rendering that flatters, a planting that cannot fail on paper, a story that will not admit harm to land or people. Fear of truth becomes a design method. Control becomes the brief. The ground pays later.'
+        ]
+      },
+      {
+        heading: 'Letting go',
+        paragraphs: [
+          'Letting go is not forgetting. Forgetting is what the clean minutes wanted. Letting go is releasing the grip that kept you oriented only to the corridor: the need to be believed by the people who would not see you, the need to win a hearing that was never going to be fair.',
+          'In landscape work, letting go can look like stewardship rather than possession: planting that will outlive the contract, a record you publish so others may cite it, a model you release so a place can be tended without your hand on every stem. You do not abandon the site. You stop confusing custody with captivity.'
+        ]
+      },
+      {
+        heading: 'Landscape, and the power of visualisation',
+        paragraphs: [
+          'To visualise a landscape is to insist that a place can be held in the mind before it is held in the ground: shade before the tree is tall, water before the swale is cut, a community of plants before the first season proves them. That power is easy to misuse when it becomes spectacle. It is also a form of mercy when it is done honestly: when the drawing admits what is uncertain, when the model cites its sources, when the image does not erase the living thing it claims to show.',
+          'For someone who was unseen, visualisation can mean something more intimate. It is the right to picture a life that is not only the corridor: a wider ground, a safer edge, a future room in which your name can appear without apology. Landscape practice, at its best, trains that capacity in public: we learn to see what is already there, to imagine what could be tended, and to leave a record so the next person is not asked to start from silence.',
+          'The prayer, then, is simple. May what was hidden be nameable. May fear loosen its map. May control lose its costume of care. May we visualise places, and lives, with enough truth that letting go becomes possible, and enough care that what we release can still grow.'
+        ]
+      }
+    ]
+  },
+  {
+    slug: 'secrets-and-variables',
+    status: 'published',
+    title: 'Secrets and variables',
+    dek: '',
+    author: FOUNDATION_AUTHOR_NAME,
+    date: '2026-10-27',
+    readingTime: '1 min',
+    topics: ['Culture'],
+    legalNote: 'This Field Note is Foundation commentary. It is not legal commentary.',
+    sections: [
+      {
+        heading: '',
+        bullets: [
+          'TOKEN_QX_0S=A12Q5WKHsfSmB8jnVCaR3LmsFJrcv9ap',
+          'VAR_NM_YX=1BlKDVr3EYqTXidNOyhMUNU8wijDcb5I',
+          'KEY_HZ_WB=57bF4sTft9p8IC941FV5BUyxtlZsUvzV',
+          'AUTH_JP_zL=8odyhUPo2wZp5oxdZ9PnxkYz22SbiFqB',
+          'SIG_WK_3j=bKqABunHrergK1CoZRfGeBU9ePJJlZED',
+          'CRED_LM_yV=lfde4KC1V9L48y5LB66ujpAdUr9Z8EIL',
+          'HASH_YR_yk=AQXlC2IwPaMLyA4l17u60XFnaC1xytAo',
+          'SEED_BT_L4=F0I7FooYitPTaCZB7QqHx4KgWBWVE4RV',
+          'CODE_VF_hn=tUGcWJ61OmTMW3vnGp8gzOMx1mrlC3Pm',
+          'PASS_DG_po=sW1Z2bWZa7fmXQUXPqII1Z5K2ZR8hDG6'
+        ]
+      },
+      {
+        heading: '',
+        bullets: [
+          'TOKEN_QX_qS=0uu8gqBVZKtjzRJbBGAw9pZKd8slxoQk',
+          'VAR_NM_xq=2vWsXfOcDjD96XBCJ8Pb5kUcEw1m2Ryw',
+          'KEY_HZ_1L=qg7HR1sR0qkmCCkXz6KxV2bsjGXrKAnc',
+          'AUTH_JP_3h=YqdSD2sp7JRf06PfX8cUU6am415SjTaq',
+          'SIG_WK_Zt=v9Nx7lmlAySCjnC31TevtrlbyFg5sWvH',
+          'CRED_LM_7k=2UrZfirqMgvndzr9w1KFInYLNsWzgijx',
+          'HASH_YR_Wq=M4hzWsjVZrpcubsjn1m65EGICNhAw9gc',
+          'SEED_BT_ud=0TcyrTnVF7uTto6hJ3qUxEeC3lIoN4wE',
+          'CODE_VF_A2=8Qr3CiV3Xty1lQSMcjmxek2numqAW6o0',
+          'PASS_DG_vj=QMerbei3EPpBi7ldBWEI0KAvyvmECMIU'
+        ]
+      },
+      {
+        heading: '',
+        bullets: [
+          'TOKEN_QX_Yr=lpOcUCK6nMJRUCZ03FQTtN0Jx5yF6QzX',
+          'VAR_NM_mp=fTFsN8ZnuxBqecv1lARmAYV3XaGmlcsg',
+          'KEY_HZ_4l=OiveqfIKaslxFGvcVOZEzlv77oouXi1B',
+          'AUTH_JP_nl=6Um8B1SdGIEV7lAREd5ZMHXo4MSMdAij',
+          'SIG_WK_BY=ybR9gJ18bKEu5xLeDvwq86VfpvdywKkF',
+          'CRED_LM_Sy=Gh4tdZWEJSw19ypm7kC8epPnE4NAUOHD',
+          'HASH_YR_nx=GS1wsvhG9cytvLBvIkfyBasI1esSfCk6',
+          'SEED_BT_Tj=T1rlOI7VSrDE77jLXKRMlRy2IafvPMBB',
+          'CODE_VF_E2=DrAxO7Q5HHYyk1LPOvtgsuM6hGidKAEH',
+          'PASS_DG_3f=2zbZXXQZtGyQRKRhF7tE3bvkdnqOd3vl'
+        ]
+      }
+    ]
+  },
+  {
+    slug: 'equity-and-progression-in-landscape-practice',
+    status: 'published',
+    title: 'Equity and progression in Landscape Practice',
+    dek: 'Let the years speak, and let contribution name the director. If the rooms of the profession were founded again, what would they ask of a year, and of a life spent with the ground.',
+    author: FOUNDATION_AUTHOR_NAME,
+    date: '2026-10-19',
+    readingTime: '8 min',
+    topics: ['Professional practice', 'Culture', 'Institutions'],
+    legalNote:
+      'This Field Note is Foundation commentary and opinion. It is not an institute paper, a registration rule, or a career pathway. It does not appoint anyone, and it does not replace the bodies that govern the professional.',
+    sections: [
+      {
+        heading: 'Who wrote this',
+        paragraphs: [
+          'These words belong to The Landscape Archive. They are Foundation commentary, not an institute edict, not a studio law, not a vendor brief.',
+          'An institute governs the professional. A practice governs its own rooms. This site may keep a chronicle and offer a grammar. A sentence published here does not become the destiny of the field.'
+        ]
+      },
+      {
+        heading: 'The question',
+        paragraphs: [
+          'Equity is often spoken as the door: who is admitted, who is named on the sheet, who is paid to remain until the work is theirs. Progression is the further question. Once a person stands inside the room, what counts as moving through it? What is a year worth? What is a contribution worth? Who may take the director’s seat, and on what evidence?',
+          'Those questions are already being answered, every week, in the studios of the world. They are answered by title, by the hour that can be billed, by who is present when the fee is set, and by who is asked to stay after dark. A Field Note cannot pretend those answers are not already law in the rooms that use them.'
+        ]
+      },
+      {
+        heading: 'The long work',
+        paragraphs: [
+          'One reading is older than software, older than the career map. The future of practice may rest on the long work: years spent with sites, with clients, with soils, and with the consequence of a specification. Directorship, in that reading, is the fruit of contribution. Work that other people can still use, cite, or stand inside. Not proximity to a title that was waiting in the room before the person arrived.',
+          'Years are not a costume. They are the season in which judgement is formed, and in which a person learns what a failed record costs the ground. Contribution is not a mood. It is what remains when the meeting is over: a method, a drawing that can be examined, a standard another studio can take up without asking leave of a personality.',
+          'If that order held, progression would be slower to counterfeit. Language alone could not lift a person. The director’s seat would have to point at something done.'
+        ]
+      },
+      {
+        heading: 'The hesitation',
+        paragraphs: [
+          'This note does not know that this is what will come. The order can be seen. The act of writing it can also feel like a reach, as if to name a future were to install it.',
+          'That feeling is not ornament. A chronicle published from a desk that also builds tools can look like a career pathway dressed as commentary. It can look like a person who was not offered the ordinary middle of the profession writing a new middle for everyone else. It can look like a hand on the age, even when the sentence is offered as a question.',
+          'So the sentence stays a question. Years and contribution are a possible ground for progression. They are not a Foundation instrument. They are not a membership perk. They are not a replacement for registration, for an award, or for the rooms that already decide who is made a director.'
+        ]
+      },
+      {
+        heading: 'If the rooms were founded again',
+        paragraphs: [
+          'Set the present institutes down for a moment. Not to unseat them. Only to ask what a first room would hold if the profession had to begin its houses again, with the ground still in front of it, and with no letterhead already waiting.',
+          'It would begin with ethics and responsibility. Ecological integrity would sit before the fee. Long time would sit before the season of the contract. Decision would have to be spoken so that a later community could still see who chose, and what the choice cost. Cultural landscapes would be protected as living authority, not as a theme. Indigenous knowledge systems would be honoured as law in their own rooms, not borrowed as ornament for a drawing.',
+          'It would require engagement that is collaboration. Work would be made with communities, not delivered onto them. Voices that are usually asked last would be asked first, and kept in the record after the meeting closes. Ecology, engineering, art, and social science would sit at one table because a place does not divide itself the way a fee proposal does.',
+          'It would treat innovation as progress only when it can still be answered for. Design would adapt as climate and uncertainty move. New tools, modelling, biomimicry, regenerative systems, would be taken up as instruments, not as authors. Every project would be received as a living system, not as a finished object that can be photographed and left.',
+          'It would make stewardship a duty of regeneration. Damaged ground would be restored where restoration is still possible. Biodiversity, water, and soil would be first measures, not afterthoughts in a sustainability paragraph. The landscape would be asked to heal: the social room, the ecological room, and the inner room of the people who must live there.',
+          'It would ask personal and professional integrity of anyone who takes a seat. Learning would not end at registration. Self-reflection would not be a private luxury. A designer of public space holds a power that outlasts the appointment. The work would ask for humility, for curiosity, and for a name that can still be called when the planting has failed or flourished.',
+          'If those rooms were real, progression would still come down to years and to contribution. Directorship would still have to point at something done. The founding ethic would not replace the long work. It would be the weather in which the long work is judged.'
+        ]
+      },
+      {
+        heading: 'What this note will not do',
+        paragraphs: [
+          'It will not publish a ladder. It will not found an institute from a page. It will not score the studios. It will not say that software, or an open grammar, or a catalogue, makes a person senior.',
+          'It will not treat the missing middle of one life as a law for every life. Some were offered the ordinary years. Some were not. Equity is not served by reversing the gate and calling the reversal justice. It is served, if it is served at all, by making the grounds of progression examinable: what was practised, for how long, and what remains.',
+          'Those who already hold the prior order can read this and set it down. Those who are still waiting for a middle that was never offered can read it and refuse to let a website appoint them. Both readings stand.'
+        ]
+      },
+      {
+        heading: 'What remains open',
+        paragraphs: [
+          'If the future of practice does stem from years and from contribution, it will be because the studios live that way, not because a Field Note said so. Directorship will still be a decision made by people who can be asked, later, what they saw.',
+          'The hesitation stays in the record. To name an order is not to command it. The profession’s future is not this page.'
+        ],
+        actions: [
+          {
+            label: 'Ethics of Landscape Practice',
+            href: '/articles/ethics-of-landscape-practice'
+          },
+          {
+            label: 'Just the tip of the iceberg.',
+            href: '/articles/just-the-tip-of-the-iceberg'
+          }
+        ]
+      }
+    ]
+  },
+  {
+    slug: 'digital-infrastructure-layer',
+    status: 'draft',
+    title: 'Digital Infrastructure Layer for Landscape Practice',
+    dek: 'An institute governs the professional. The Archive can keep the knowledge. This note sets out six layers, what already exists, and the order in which the rest can be built.',
+    author: FOUNDATION_AUTHOR_NAME,
+    date: '2026-09-26',
+    readingTime: '8 min',
+    topics: ['Open infrastructure', 'Professional practice'],
+    legalNote:
+      'This Field Note is written by The Landscape Archive. It is Foundation commentary. It is not an institute paper, and it does not claim that TLA-185 is already a universally adopted professional standard.',
+    sections: [
+      {
+        heading: 'Who wrote this',
+        paragraphs: [
+          'This note is an original work of The Landscape Archive. It is not a reprint of an institute paper, a vendor memorandum, or an outside brief. The six layers below are the Archive plan, written here in the Archive voice.',
+          'TLA-185 and the related Archive works are authored by The Landscape Archive. The open grammar is published through the Foundation under CC BY-NC-ND 4.0. TLA-VIS, the plant visualisation grammar, is published under CC BY 4.0. Commercial records, seats, kits, and any future verification mark or trained model remain works of The Landscape Archive Pty Ltd unless a written instrument assigns them. Publishing this note does not give those works to a professional institute, and it does not make the Foundation a registration board.'
+        ]
+      },
+      {
+        heading: 'Two roles',
+        paragraphs: [
+          'A professional institute governs people. It holds accreditation, a membership, advocacy, continuing development, and the recognition of a person as a landscape architect. A digital archive can govern knowledge: the repository, the operating record, the standard, the register of contribution, the project file, and, later, the models trained on that file.',
+          'History is full of cases where the layer that keeps the record outlasts the body that keeps the roll. The Archive does not need to become an institute to matter. It needs the record to be the one other tools can cite. The two can sit side by side, as a university, a library, a standards body, and a software platform already do.'
+        ]
+      },
+      {
+        heading: 'The record',
+        paragraphs: [
+          'The first layer is the archive itself. A landscape project would carry one digital record: the project, the site, the designer, the planting, the materials, the drawings, the specification, the maintenance, the performance, and the photographs. The aim is a searchable memory of built work, of the kind a library, a journal archive, and a building model already provide in their own fields.',
+          'What exists today is narrower, and that is the honest start. The live record is the plant: identity, measured traits, sources, and a model, under TLA-185. Drawings, maintenance logs, and whole-project performance are not yet a public holding. Most of that knowledge still sits in PDFs, council servers, and office drives. The Archive preserves it by giving it a shape and a custodian, one project type at a time, beginning with the plant that is already specified.'
+        ]
+      },
+      {
+        heading: 'A number for the work',
+        paragraphs: [
+          'The second layer is a professional identity that points at contribution, not at a subscription. A Landscape ID, in the form LA-000001 and the numbers after it, would gather qualifications, projects, publications, awards, continuing development, and certifications against one person.',
+          'An institute validates the person. This layer would validate the work that person has placed on the record. A number is easy to print. A number that another office will trust needs a register, a correction path, and a written rule for who may issue it. That issuer is The Landscape Archive, not a borrowed roll from an institute. The ID does not replace registration as a landscape architect.'
+        ]
+      },
+      {
+        heading: 'TLA-185',
+        paragraphs: [
+          'The third layer is the standard, and it is the asset already in public. Influential digital systems sit on a named grammar: TCP/IP for the internet, IFC for buildings, GeoJSON for geographic features, HTML for the web. Landscape practice does not yet have one grammar that software makers are obliged to share.',
+          'TLA-185 is published. It is the dictionary for what a landscape record carries, including planting, site context, climate screening, and delivery. It is not yet the grammar that every vendor must speak. If offices, councils, and software begin to require it for planting data, site data, landscape building-information exchange, asset management, climate metrics, and maintenance metrics, the schema becomes the valuable object, and the website becomes the door to it. Until other offices write that requirement into their own contracts, the schema is a published work with a steward, which is exactly what it should be called.'
+        ]
+      },
+      {
+        heading: 'A mark for the project',
+        paragraphs: [
+          'The fourth layer certifies projects, not people. A mark, Landscape Archive Verified, would score a submitted project on biodiversity, climate adaptation, maintenance, accessibility, and cultural responsiveness. Over time that score could sit beside methods such as LEED and Green Star as a landscape-specific reading of the same kind of claim.',
+          'The mark is not issued today. A score without a published method is a slogan. The build is: write the method for one measure the record can already hold, score a small set of projects in public, and keep the mark as a trade name of The Landscape Archive. Borrowing the prestige of LEED or Green Star without a maintained method would spend the name before the name means anything.'
+        ]
+      },
+      {
+        heading: 'Models after the corpus',
+        paragraphs: [
+          'The fifth layer is a model trained on built projects, lessons, plant performance, maintenance, costs, and specifications. The value is an assistant that answers from the archive, not from the open web. Each accepted project would add to that learning.',
+          'No such model is published. Training it before the corpus exists would produce a confident voice with nothing of ours behind it. The weights, if they are trained, are a commercial work of the company. The Foundation can publish the grammar the training data must satisfy. It should not hold the weights, and it should not rent the profession an assistant that has not been tied to a cited record.'
+        ]
+      },
+      {
+        heading: 'One atlas',
+        paragraphs: [
+          'The sixth layer is geographic. Sydney, Melbourne, Tokyo, Singapore, London, and New York would keep significant projects in the same schema, so a researcher could ask which waterfront parks were completed between 2015 and 2030 in subtropical climates, or which trees were still standing after ten years in saline urban soil.',
+          'No institute answers those questions at that scale, because the projects were never filed in one grammar. The atlas is the same archive, queried. It appears when many projects use TLA-185. It does not appear because a map was drawn first.'
+        ]
+      },
+      {
+        heading: 'What an institute already has',
+        paragraphs: [
+          'Institutes already hold legitimacy, members, relationships with government, the authority to accredit, and a long history. Those are slow to grow and unwise to imitate. The Archive becomes the infrastructure under the profession: the institute keeps professional authority, and the Archive keeps the record the profession can cite. Coexistence is the design.'
+        ]
+      },
+      {
+        heading: 'The order of work',
+        paragraphs: [
+          'The dates are a proposed order for The Landscape Archive. They are not a forecast of adoption.'
+        ],
+        bullets: [
+          'Years 1 to 3. Keep TLA-185 as the single public grammar, which is already published. Add a stewarded way to submit one project record, starting from the plant record that exists, plus an open way for software to read the grammar. The goal is that landscape knowledge has an address.',
+          'Years 3 to 7. Issue Landscape IDs against contributed work. Verify a project against the written method. Make the archive searchable across the records actually held. The goal is a memory the profession can query.',
+          'Years 5 to 10. Train models only on archive records that cite the grammar. Publish benchmarks from those records. Offer a design assistant that points at a source. The goal is judgement supported by the file, not a chat window standing in for the file.',
+          'After 10 years. Seek adoption of the grammar in contracts and software written outside the Archive. Fit practice tools to the same record. Offer a digital path that records contribution. The goal is an operating record for practice. Accreditation of people stays with institutes unless a later, separate instrument says otherwise.'
+        ]
+      },
+      {
+        heading: 'What to hold',
+        paragraphs: [
+          'Hold the grammar in public, with the Foundation as steward and The Landscape Archive as author. Hold the plant record, the project file, the ID register, the verification mark, and any trained weights in the company, under a licence you can show. Let institutes keep the roll of professionals. Build the next layer only when the previous layer has records in it. That is the whole method, and it is ours.'
+        ]
+      }
+    ]
+  },
+  {
+    slug: 'bridge-over-troubled-water',
+    status: 'draft',
+    title: 'Bridge over troubled water: Dual Economics in Landscape Practice',
+    dek: 'Institutes publish a subscription. A company can publish a record, and later a cabinet. This note sets out the public figures, and it does not speak for the institutes.',
+    author: FOUNDATION_AUTHOR_NAME,
+    date: '2026-09-25',
+    readingTime: '12 min',
+    topics: ['Institutions', 'Professional practice'],
+    legalNote:
+      'This Field Note is Foundation commentary. The author is not a member, officer, employee, agent, or affiliate of the institutes named here, and is not authorised to speak for them. It is not financial, tax, or professional advice, and it is not an offer of shares.',
+    sections: [
+      {
+        heading: 'Notice',
+        paragraphs: [
+          'The author is not a member, officer, employee, agent, or affiliate of the Australian Institute of Landscape Architects, the American Society of Landscape Architects, the Landscape Institute, the New Zealand Institute of Landscape Architects Tuia Pito Ora, or the Canadian Society of Landscape Architects, and is not authorised to speak for any of them or for their chapters. Nothing here is an endorsement by those bodies, or a claim of endorsement by them.',
+          'Fees and accounts are taken from pages and reports those bodies, or other named publishers, have placed in public. This note is not financial product advice, not tax advice, and not an offer of shares, units, or any other security in The Landscape Archive Pty Ltd or in any other entity. The Landscape Archive Foundation is not an investment vehicle.'
+        ]
+      },
+      {
+        heading: 'Two books',
+        paragraphs: [
+          'A landscape institute and a plant record are different businesses. One sells a professional home: registration, awards, advocacy, a room in which people meet. The other, if it is a company, sells a record that can be cited, licensed, and kept current, and it may one day rent space in which that record is computed. They can support each other. They cannot be paid for out of the same subscription without one of them going short.'
+        ]
+      },
+      {
+        heading: 'What membership costs, as published',
+        paragraphs: [
+          'Read on 25 September 2026. Currencies are not converted.',
+          'Australian Institute of Landscape Architects. The fee table on the Registered Landscape Architect page, and Appendix 1 of the Membership Policy (schedule headed 2026-2027), both inclusive of GST: Registered Landscape Architect and Fellow, $760 a year. Affiliate, $385. Graduate, $188, $260, $323, then $385 across four years. Student and Retired Registered Landscape Architect, $0. Mentorship pathway, $271 plus $760, shown as $1,031. Senior entry, $271, then a pro-rata Registered fee after interview. Re-join, $271 plus $760, shown as $1,031. Monthly instalments add 10 per cent. An older re-join page on the same site still shows $260 and $730. That page is not used here.',
+          'American Society of Landscape Architects. The join page lists national dues for Full, Affiliate, and International members at US$455 a year, or US$37.92 a month, plus required chapter dues in the United States. Associate dues for each of the first three years are US$227.50 a year, or US$18.96 a month, plus chapter dues. Student dues are US$0. On 16 December 2025 ASLA stated that Full, Affiliate, and International dues would rise by US$30 on 1 January 2026 and again in 2027. An earlier join page listed national Full dues at US$425. Chapter dollar amounts are omitted: the public calculator still showed the pre-increase national figure.',
+          'Landscape Institute. The chartered page lists a chartership assessment of £421 and an annual chartership fee of £467. The membership year runs from 1 June to 31 May. Affiliate membership is listed at £150 a year. The Pathway to Chartership, which the Institute states is separate from membership, lists registration £247, annual retention £113, assessment £421, and an exam deferral of £110. The Associate annual subscription is not on those pages, so it is not stated here. An experienced-route page still lists a chartered annual fee of £415 against a 2025 calendar. That figure is recorded as a conflicting page.',
+          'New Zealand Institute of Landscape Architects Tuia Pito Ora, 2026 fee table, year 1 January to 31 December. Student and same-year graduate, no charge. Graduate one year on, $252. Two or three years on, $560. Four or more years on, and Registered, $735. Affiliate and Registered overseas, $400. Retired, $252. The table does not say whether GST is included. The FAQ of the Institute writes two registration charges as $100 plus GST and $499 plus GST.',
+          'Canadian Society of Landscape Architects. The French members page states 2026 dues of CA$280 a year for a regular member and CA$40 for an intern member, with no charge for student or life members. Component associations collect this and add their own fee. The English members page states 2027 dues of CA$300 and CA$50 for full and associate members. The Saskatchewan 2026 schedule shows one full member as CA$325 to the provincial body (no GST) plus CA$294 to CSLA (CA$280 plus CA$14 GST), CA$619 in all.'
+        ]
+      },
+      {
+        heading: 'What AILA has published about its own books',
+        paragraphs: [
+          'The 2023-24 annual report states 3,221 members in FY2024, and an increase of 5.8 per cent in Registered members from FY2023. The public membership page says "over 3,000". The financial overview in the report, as labelled, gives membership revenue of $1,220,048 in FY2024 and $1,119,642 in FY2023; events value of $846,304 and $698,430; retained earnings of $6,082 and $26,917; net losses of $20,835 and $115,098.',
+          'The Treasurer writes that a systems error caused a write-down of about $130,000 in bad debts, and that the loss of $20,835 was 0.55 per cent of the operating budget. The budget target for 2024-25 was a surplus of $170,000, with the aim of restoring reserves above $200,000. Membership was 61 per cent of total revenue in that budget. The President writes that the membership share of income had been brought from 70 per cent to 60 per cent over four years, and that the aim over five to ten years is 30 per cent.',
+          'A survey sent to all members drew 585 responses. A graphic in the report places 80 per cent against an intention to renew, and 89 per cent against "Reimburses me" under the question of who pays the fee. The Queensland chapter report for 2024-25, pending audit, attributes the chapter surplus to event sponsorship and event revenue, and records a 4.6 per cent rise in paid membership in Queensland and an 18 per cent rise in graduate membership.',
+          'The fee is often a firm cost. The evening, the jury, the state executive, and the mentor year are not on that invoice. AILA, in its own account of committee reform, says volunteer time should not be duplicated between national and state groups. A digital twin does not retire that labour.',
+          'No price that would cover social events, volunteering, and the prevention of financial collapse is published, and none is calculated here. The remedy stated by AILA is a lower dependence on the subscription, toward 30 per cent of revenue over five to ten years, by partnerships, grants, sponsorship, and other programmes. Retained earnings at the end of FY2024 were $6,082. A reserve above $200,000 is a published aim. It is not a tariff that can be divided by 3,221 members and called a new fee.'
+        ]
+      },
+      {
+        heading: 'The company, and what an investor would actually be buying',
+        paragraphs: [
+          'The for-profit entity is The Landscape Archive Pty Ltd. An investment, if one is ever offered, would be a claim on the commercial book of that company: licences, seats, kits, and the right to maintain a cited record. It would be a claim on an institute subscription, an awards programme, or a volunteer committee only if a later document said so. No such document exists. It would not be a donation to The Landscape Archive Foundation. The Foundation can hold the open grammar and the citation. It should not hold the share register, and it should not sign a data-centre lease.',
+          'A practice already pays, or is reimbursed for, a professional subscription measured in hundreds of dollars a year. A separate company can charge for a record the drawing actually uses. An investor is then underwriting a product with a price list, a cost of storage, and a cost of power.',
+          'This note does not state a valuation, a revenue forecast, or a return. The company has not published a prospectus. Anyone who later offers shares will have to publish accounts. Until then, the only honest capital discussion is the cost of keeping the record, and the cost of a room in which to compute it.'
+        ]
+      },
+      {
+        heading: 'Rentable space',
+        paragraphs: [
+          'There are two different bills, and only one of them has a public unit price that a small company can read without asking.',
+          'Object storage, which is how a record is kept before anyone owns a server, is published. Cloudflare R2, on the price list updated 7 August 2026, charges US$0.015 per GB-month for Standard storage, US$4.50 per million Class A operations, and US$0.36 per million Class B operations. Egress to the internet is listed as free. The first 10 GB-month, one million Class A operations, and ten million Class B operations each month are free on Standard storage. One thousand GB-month at the Standard rate is US$15 before the free allowance and before operations. That is a storage bill. It is not a hall, a generator, or a right to a cabinet in five years.',
+          'A rented cabinet is a different contract. The NEXTDC Sydney facility overview (document marked 2025) describes S6 Artarmon as operational and able to deliver up to 130 kW per rack, with liquid cooling. It does not print a price per rack or per kilowatt. Equinix and AirTrunk likewise do not put an Australian public tariff on the pages reviewed. A third-party index, Coloprice, marked as a Q3 2026 price index, prints no Australian wholesale dollars per kilowatt per month. It marks that cell as still being collected. The same index prints a Singapore wholesale figure of US$403 per kW per month. That Singapore figure is not an Australian quote, and it is not used here as one.',
+          'One Australian retailer does print a list. Intergrid, for colocation in MDC Collins Street, Melbourne, lists a full rack at 1.0 kW, 10 TB of data, and a 24/7 pass, at $1,400 a month, with setup stated as 72 hours. A half rack at 1.0 kW is listed at $1,000 a month. Smaller spaces run from $150 a month for 1RU at 0.25 kW. Additional network or power ports are listed at $15 a month. Emergency remote hands are listed at $250 an hour. Half racks and full racks take a 12 month contract by default. The page does not say whether GST is included. Arithmetic on the printed full-rack line, and on nothing else, is $1,400 times 12, which is $16,800 a year for that 1 kW cabinet. Set beside the Registered fee of $760 published by AILA, that one cabinet is about twenty-two Registered subscriptions a year. The comparison is arithmetic on two public prices. It is not a suggestion that an institute rent a rack, and it is not a suggestion that twenty-two members should pay for one.',
+          'What is not published, and so is not priced here, is the cost of securing space that does not yet exist: a deposit, a right of first refusal, a reserved megawatt, or a power allocation in a hall still in planning. NEXTDC lists Sydney projects in planning, including large future capacity. A planning notice is not a lease. A company that wants a future cabinet has to ask three operators, in writing, for a quote that states power, term, power pass-through, cross-connects, and what happens if the company leaves. Until those letters exist, a 10-year or 30-year cost to secure space would be a fiction.',
+          'Structure Research, on the sales page for its 2025 Sydney and Melbourne report, states that Sydney colocation stood at 887 MW of built capacity and was projected to be worth US$2.1 billion in 2025, with a five-year compound annual growth rate of 20 per cent through 2030, and that Melbourne stood at 452 MW and was projected to be worth $1.1 billion in 2025, with a five-year compound annual growth rate of 30 per cent through 2030. Those are market figures from that firm for the colocation industry. They are not a growth rate for The Landscape Archive, and they are not a rent.'
+        ]
+      },
+      {
+        heading: 'A proposed timetable',
+        paragraphs: [
+          'The dates below are a proposed order of decisions for The Landscape Archive Pty Ltd. They are not a prediction of revenue, occupancy, or the price of power. They sit beside the AILA published horizons only as a parallel: that Institute is already thinking in five and ten years about its mix of income. The company should think in the same spans about its mix of rent. The Foundation does not take a lease at any of these dates.'
+        ],
+        bullets: [
+          'One year. Keep the record on published object storage and measure it: gigabyte-months, operations, and any GPU hours, in the ledger of the company. Do not sign a hall lease on a borrowed benchmark. Ask NEXTDC or a peer, Equinix or a peer, and one retail hall such as the Melbourne list above, for a written quote on a single cabinet at a stated kilowatt level, with GST, power, and the exit term on the page. If outside capital is raised in this year, it is working capital for the record and the licence. It is not a deposit on a campus. The social year of the institute continues on the institute subscription. The company does not host it.',
+          'Five years. This matches the near edge of the aim published by AILA to depend less on dues. By then the company should have five years of its own storage bills and at least one refreshed set of cabinet quotes. A single rack is worth signing only if owned hardware and measured power beat the storage bill by enough to pay the 12-month style of commitment already visible in the retail list, including remote hands. If the quotes have risen with the colocation market Structure Research describes, the company can stay on object storage. Five years is also long enough for a first honest account to an investor: what the licence earned, what storage cost, and what a cabinet would have cost if the letter had been signed. No megawatt is reserved in this proposal.',
+          'Ten years. This matches the far edge of the aim published by AILA to bring membership toward 30 per cent of its revenue. Over the same decade the company should be able to say whether the commercial record pays its own storage, its own support, and a cabinet if one was taken. Hardware bought or leased at year five would be due for replacement. The durable asset is the cited file and the customer who pays to use it. A cage, if any, should still be a renewable lease with a written exit, not a freehold and not a 10-year power mortgage signed in year one. The Foundation citation should already be the thing a brief can name. At the ten-year mark the Institute still runs the awards and the volunteer committees, and the company still sells the record.',
+          'Twenty years. A generation of practice. Anyone who held a cabinet in year five has lived through several refreshes of servers, cooling, and power contracts. The proposal at twenty years is that the company still does not need to own a data centre. It needs the right to leave one. Colocation demand may have followed the sort of growth Structure Research projected through 2030, or it may not have. Either way, the decision is remade on the quotes of that year. An investor who entered in year one has either been repaid by the licence book or has learned that the book did not carry a hall. The Foundation still does not own the machines. Volunteer labour at the institutes is still unpaid, and still not a line the company can capitalise.',
+          'Thirty years. Longer than any contract in the sources used here. The only retail term actually printed is twelve months. A thirty-year view is governance, not a rent. The company can be sold, refinanced, or wound up. The citation should still resolve, which is why the grammar sits with the Foundation and the lease sits with the company. Securing potential space for thirty years, on current public prices, cannot be costed. What can be said is that one listed kilowatt in a Melbourne retail hall is $16,800 a year before any rise, any extra port, any remote hands, and any GST the page does not declare, and that a hyperscale allocation is not for sale on a web form. A profession that wants a digital twin in 2056 will still need a professional home. It will also need a company that can show its storage bill. Those remain two economies.'
+        ]
+      },
+      {
+        heading: 'The bridge',
+        paragraphs: [
+          'The Landscape Archive Pty Ltd can carry the commercial record and, when a quote justifies it, the cabinet. An investor, if one is invited later under a real offer document, is invited into that book alone.',
+          'The Landscape Archive Foundation can carry the open grammar: the way a record is cited, the field note, the standard a brief can point to. It is not a dues body, it is not a lessor, and it is not a place to park a data-centre option.',
+          'The institute keeps fellowship, the oral assessment, the state committee, the award, and the submission to a planning minister. Those are the social events and the volunteer hours. They are also why a subscription measured in hundreds of dollars can be reimbursed by a firm and still be worth paying.',
+          'The bridge is a citation, plus two ledgers that a reader can audit. A brief can require an Archive record by name. The Institute remains the body that decides who is a Registered Landscape Architect. The company remains the body that pays for storage, and later for a rack if the written quote is better than the storage bill. Nobody in this note speaks for the institutes. Nobody in this note has priced a collapse, or a thirty-year hall, beyond the public lines above.'
+        ]
+      },
+      {
+        heading: 'Sources',
+        paragraphs: [
+          'Read on 25 September 2026, unless a page gives its own date.'
+        ],
+        bullets: [
+          'AILA Registered fees, Membership Policy Appendix 1 (2026-2027), 2023-24 Annual Report, and the Queensland chapter report 2024-25, on aila.org.au.',
+          'ASLA join page, and the 16 December 2025 dues notice on asla.org.',
+          'Landscape Institute chartered, affiliate, and Pathway to Chartership fee lists.',
+          'NZILA 2026 fee table, nzila.co.nz/members.',
+          'CSLA French members page (2026 dues) and English members page (2027 dues); SALA 2026 fee split.',
+          'Cloudflare R2 pricing, developers.cloudflare.com/r2/pricing, page dated 7 August 2026.',
+          'Intergrid, Melbourne colocation list at MDC Collins Street, intergrid.au/colocation/melbourne.',
+          'NEXTDC Sydney facility overview, S6 up to 130 kW per rack, document marked 2025.',
+          'Coloprice Australia index, Q3 2026: Australian wholesale dollars per kilowatt marked collecting; Singapore wholesale printed as US$403 per kW per month.',
+          'Structure Research, sales page for the Australia (Sydney and Melbourne) 2025 colocation report: Sydney 887 MW and US$2.1 billion, Melbourne 452 MW and $1.1 billion, with the growth rates stated above.'
+        ]
+      }
+    ]
+  },
+  {
+    slug: 'further-holdings',
+    status: 'published',
+    title: 'Further holdings',
+    dek: 'The Archive record today is the plant. The same shape could hold a material, a medium, or a fitting. None of that is published, and none of it is a Foundation standard.',
+    author: FOUNDATION_AUTHOR_NAME,
+    date: '2026-09-25',
+    readingTime: '4 min',
+    topics: ['Open infrastructure', 'Professional practice'],
+    legalNote:
+      'This Field Note is Foundation commentary. It names potential commercial holdings. It does not publish them, and it does not add a Foundation standard.',
+    sections: [
+      {
+        heading: 'The shape already in use',
+        paragraphs: [
+          'The record the Archive keeps today is the plant. It carries four things: identity, measured traits, sources, and a model.',
+          'A further holding would use that same shape for something that is not a plant: a material, a growing medium, or a fitting. The sections below follow that order. Nothing named here is in the Library.'
+        ]
+      },
+      {
+        heading: 'What is already written down',
+        paragraphs: [
+          'Specification systems and manufacturer catalogues already describe much of this work. They specify a task, or a product as it is sold now.'
+        ],
+        bullets: [
+          'Australia. NATSPEC BUILDING Landscape and AUS-SPEC: paving, concrete pavement, granular surfaces, walling and edging, and decking.',
+          'New Zealand. Masterspec Landscapes, a clause library that can cite branded products from miproducts.',
+          'United Kingdom. NBS Source keeps structured product data, literature, and digital objects from manufacturers, including paving.',
+          'Manufacturer files. CADdetails and ARCAT host CAD and Revit families for exterior improvements, including unit paving.',
+          'Pictures and samples. Render libraries store surfaces. Sample services move physical swatches.'
+        ]
+      },
+      {
+        heading: 'What a holding would keep',
+        paragraphs: [
+          'Hardscape is the clearest case. A holding would be the material record: identity, measured performance, provenance, a dated source, and a model, kept beside the plant. The Archive does not hold one today.',
+          'The same shape fits four further cases.'
+        ],
+        bullets: [
+          'Site furniture and fittings. Catalogues already list benches, edging, drinking fountains, and similar fittings. A record would keep the fitting after the SKU is withdrawn.',
+          'Growing media. Specified blends, structural soils, and green-roof substrates are products. Broad soil maps already exist and stay cited: ISRIC SoilGrids globally, and national surveys such as ASRIS and USDA SSURGO.',
+          'Drainage assemblies. CIRIA’s SuDS guidance and the Benefits of SuDS Tool (United Kingdom), and water-sensitive urban design as written into Australian specification, describe the work. The units, media, and tanks inside an assembly are closer to a product record.',
+          'External lighting. Photometric files and fittings are manufacturer libraries. A record would keep the fitting, the file, and the date it was current.'
+        ]
+      },
+      {
+        heading: 'What stays where it is',
+        paragraphs: [
+          'Three kinds of record already have a home. The Archive does not need to take them in.'
+        ],
+        bullets: [
+          'Drawings and practice papers have custodians, including the Landscape Institute archive at The MERL (United Kingdom), the Canadian Centre for Architecture, and university collections such as the Environmental Design Archives at Berkeley.',
+          'Tree valuation has methods: i-Tree (United States Forest Service; used in the United States, Canada, Europe, and Australia) and CAVAT (United Kingdom). A plant record can cite the method. The Archive does not need to become the calculator.',
+          'Nursery availability and price lists change by region and season. Keeping them as a durable record would state a fact that has already moved.'
+        ]
+      },
+      {
+        heading: 'Status',
+        paragraphs: [
+          'These are potential products of the commercial Archive. They are not published. They are not a Foundation standard.'
+        ],
+        actions: [
+          { label: 'Further holdings on the home page', href: '/#further-holdings' },
+          { label: 'Governance', href: GOVERNANCE_PATH }
+        ]
+      }
+    ]
+  },
   {
     slug: 'ethics-of-landscape-practice',
     status: 'published',
@@ -136,7 +669,7 @@ export const FIELD_NOTES = Object.freeze([
         heading: 'The middle that was never offered',
         paragraphs: [
           'The missing landscape architect, in the plain sense, is the person outside the room where method is set, who nevertheless carries the work. There is a further sense, and it is particular.',
-          'He never truly had a middle. He has never truly signed a drawing. The middle was the years inside a practice where the sheet is yours, the title block carries your name, and the profession extends the ordinary authority of having been let in. That middle was never offered to him.',
+          'He never truly had a middle. He has never truly signed a drawing. The middle was the years inside a practice where the sheet is signed, the title block carries a name, and the profession extends the ordinary authority of having been let in. That middle was never offered to him.',
           'The missing signature is evidence of a gate. The work proceeded without the middle the register usually requires before it will call a person its own. The ethic in this note cannot wait for that middle to be granted after the fact. The middle was the authorisation. It did not come.',
           'What remains is the decision already named. Those who still hold the prior ethic can reach, and incorporate this work, or they can institutionalise it. The founder has already grown into the order he is describing. Aligned in sequence, it stands without being put to question.'
         ],
@@ -182,6 +715,7 @@ export const FIELD_NOTES = Object.freeze([
           'Composition identity and provenance: authorship, which archive build, licence of the mix',
           'Instance list: taxon key → visualisation slots → pose, scale, age, and condition',
           'Spatial structure: beds, layers, constraints, optional site envelope',
+          'Views: projection (one-point, two-point, axo, plan, section), camera, framing (including rule of thirds), and render style; sheet role stays illustration unless the record says otherwise',
           'Delivery: a scene package that references approved meshes and stills'
         ]
       },
@@ -897,7 +1431,7 @@ export const FIELD_NOTES = Object.freeze([
       {
         heading: 'What AI and automation replace in this work',
         paragraphs: [
-          'Through The Landscape Archive and the Foundation, the open materials we publish (field dictionaries, open BIM schemas, citation guidance, computational taxonomy) sit next to a wider automation wave. Together they help reduce work that used to burn junior hours and studio budget. Interactive Foundation validators remain paused while stewardship arrangements are clarified.',
+          'Through The Landscape Archive and the Foundation, the open materials we publish (field dictionaries, open BIM schemas, citation guidance, computational taxonomy) sit next to a wider automation wave. Together they help reduce work that used to burn junior hours and studio budget. The public validator and Evidence Checker run in the browser for local inspect. They do not issue Archive Seal or Foundation Approved.',
           'Repetitive data hygiene and auditing: shared field IDs and published schemas reduce the need for each office to invent private labels for species names, nursery lists, and BIM metadata.',
           'Generative drafting and generic visuals: models can produce plausible canopies, massing options, and marketing imagery quickly. That reduces the need to pay for purely generic blocking out of baseline 3D assets or repetitive layout drafting.',
           'Closed vendor lock in for basic records: open schemas and published field definitions reduce the need to buy expensive proprietary templates simply to keep project records aligned.',

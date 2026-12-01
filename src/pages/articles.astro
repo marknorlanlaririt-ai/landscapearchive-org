@@ -19,7 +19,7 @@ import {
       <p class="fieldnotes__lead" data-i18n="articles.lead">
         Writing from the Foundation — on shared vocabulary, definitional debate,
         and what open metadata means for education, economics, and honest disclosure.
-        Essays are published under CC BY-NC-ND 4.0. Self-serve validators are paused.
+        Essays are public under CC BY-NC-ND 4.0.
       </p>
     </div>
 
@@ -31,10 +31,12 @@ import {
               <div class="note-card__meta">
                 {article.topics?.map((topic) => <span class="note-card__topic">{topic}</span>)}
               </div>
-              <h2 class="note-card__title">
+              <h2 class:list={['note-card__title', { 'note-card__title--italic': article.titleItalic }]}>
                 <a href={`/articles/${article.slug}`} data-i18n={`fn.${article.slug}.title`}>{article.title}</a>
               </h2>
-              <p class="note-card__dek" data-i18n={`fn.${article.slug}.dek`}>{article.dek}</p>
+              {article.dek ? (
+                <p class="note-card__dek" data-i18n={`fn.${article.slug}.dek`}>{article.dek}</p>
+              ) : null}
               <p class="note-card__byline">
                 {formatArticleDate(article.date)}
                 {article.readingTime && <span> · {article.readingTime}</span>}
@@ -113,6 +115,11 @@ import {
     border-radius: 0;
   }
 
+  .note-card__title--italic,
+  .note-card__title--italic a {
+    font-style: italic;
+  }
+
   .note-card__title {
     font-size: clamp(1.3rem, 3vw, 1.7rem);
     margin: 0 0 0.5rem;
@@ -138,6 +145,13 @@ import {
     font-size: 0.78rem;
     letter-spacing: 0.03em;
     color: var(--ink-muted);
+  }
+
+  .note-card__members {
+    color: var(--accent-strong);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-size: 0.7rem;
   }
 
   .fieldnotes__planned {

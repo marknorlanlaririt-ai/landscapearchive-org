@@ -5,6 +5,41 @@
 
 const NOTES = [
   {
+    slug: 'secrets-and-variables',
+    en: {
+      title: 'Secrets and variables',
+      dek: ''
+    }
+  },
+  {
+    slug: 'equity-and-progression-in-landscape-practice',
+    en: {
+      title: 'Equity and progression in Landscape Practice',
+      dek: 'Let the years speak, and let contribution name the director. If the rooms of the profession were founded again, what would they ask of a year, and of a life spent with the ground.'
+    }
+  },
+  {
+    slug: 'digital-infrastructure-layer',
+    en: {
+      title: 'Digital Infrastructure Layer for Landscape Practice',
+      dek: 'An institute governs the professional. The Archive can keep the knowledge. This note sets out six layers, what already exists, and the order in which the rest can be built.'
+    }
+  },
+  {
+    slug: 'bridge-over-troubled-water',
+    en: {
+      title: 'Bridge over troubled water: Dual Economics in Landscape Practice',
+      dek: 'Institutes publish a subscription. A company can publish a record, and later a cabinet. This note sets out the public figures, and it does not speak for the institutes.'
+    }
+  },
+  {
+    slug: 'further-holdings',
+    en: {
+      title: 'Further holdings',
+      dek: 'The Archive record today is the plant. The same shape could hold a material, a medium, or a fitting. None of that is published, and none of it is a Foundation standard.'
+    }
+  },
+  {
     slug: 'ethics-of-landscape-practice',
     en: {
       title: 'Ethics of Landscape Practice',
@@ -889,7 +924,7 @@ export const FIELD_NOTES_CHROME_MESSAGES = (() => {
       if (locale === 'slug') continue
       if (!out[locale]) out[locale] = {}
       out[locale][`fn.${note.slug}.title`] = strings.title
-      out[locale][`fn.${note.slug}.dek`] = strings.dek
+      if (strings.dek) out[locale][`fn.${note.slug}.dek`] = strings.dek
     }
   }
   return out

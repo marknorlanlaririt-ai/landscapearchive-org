@@ -246,8 +246,10 @@ async function main() {
     const feed = await probe(`${base}/field-notes.json`, { accept: 'application/json' })
     const count = Number(feed.json?.count ?? -1)
     const articles = Array.isArray(feed.json?.articles) ? feed.json.articles : null
-    const first = articles?.[0]
-    const hasBody = Boolean(first?.title && Array.isArray(first?.sections) && first.sections.length > 0)
+    // Title-only notes (empty sections) are valid; require at least one titled essay.
+    const hasListedEssay = Boolean(
+      articles?.some((a) => a?.title && Array.isArray(a?.sections))
+    )
     const pass =
       !feed.error
       && feed.status === 200
@@ -255,7 +257,7 @@ async function main() {
       && count > 0
       && Array.isArray(articles)
       && articles.length > 0
-      && hasBody
+      && hasListedEssay
     checks.push({
       id: 'field-notes-json-public',
       label: 'GET /field-notes.json lists public essays',
@@ -264,7 +266,7 @@ async function main() {
         ? feed.error
         : pass
           ? `HTTP 200 · count ${count}`
-          : `HTTP ${feed.status || 0} · count=${count} · articles=${articles ? articles.length : 'missing'} · body=${hasBody}`
+          : `HTTP ${feed.status || 0} · count=${count} · articles=${articles ? articles.length : 'missing'} · listed=${hasListedEssay}`
     })
   }
 
@@ -285,7 +287,7 @@ async function main() {
         )
       )
     const hasFieldNoteListing = updates.some((u) =>
-      /\/articles\/just-the-tip-of-the-iceberg\/?$/i.test(String(u?.href || ''))
+      u?.kind === 'field-note' || /\/articles\/[a-z0-9-]+\/?$/i.test(String(u?.href || ''))
     )
     const pass =
       !feed.error
