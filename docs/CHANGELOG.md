@@ -1,4 +1,24 @@
-﻿## 2026-12-01 - Field note dek rewrite: Oops, I did it again
+﻿## 2026-12-04 - Footer link to Archive Studio+
+
+**Scope:** foundation, footer
+**Status:** in-progress
+
+### Did
+- Added a footer link to https://archivestudioplus.com in the Landscape Archive column.
+
+### Why
+The production brief asked for a clear public link from landscapearchive.org to Archive Studio+. This deploy is the prior published tip plus that link. The local Father and Son note is not in this upload.
+
+### Files touched
+- `src/components/SiteFooter.astro`
+
+### Follow-ups / blockers
+- Wrangler deploy to `landscapearchive-org` follows. Deployment id recorded after it lands.
+
+### Links
+- https://archivestudioplus.com
+
+## 2026-12-01 - Field note dek rewrite: Oops, I did it again
 
 **Scope:** foundation, field-notes
 **Status:** done
