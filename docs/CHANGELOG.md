@@ -1,4 +1,26 @@
-﻿## 2026-12-04 - Remove Oops and Father and Son field notes
+﻿## 2026-12-04 - Restore Father and Son and Oops on the public list
+
+**Scope:** foundation, field-notes
+**Status:** done
+
+### Did
+- Put `father-and-son` and `oops-i-did-it-again` back on the published Field Notes list, original copy only.
+
+### Why
+The sites-fix brief says keep Father and Son (original copy, no song lyrics) and the public field-notes allowlist. A commit a few minutes earlier had removed both. This puts that list back before any further Foundation deploy.
+
+### Files touched
+- `src/data/articles.js`
+- `src/data/fieldNoteFatherAndSon.js`
+- `src/data/fieldNoteOopsIDidItAgain.js`
+
+### Follow-ups / blockers
+- If Mark did want both notes unpublished, say so and they can come off in one commit.
+
+### Links
+- https://landscapearchive.org/field-notes/father-and-son
+
+## 2026-12-04 - Remove Oops and Father and Son field notes
 
 **Scope:** foundation, field-notes
 **Status:** in-progress
