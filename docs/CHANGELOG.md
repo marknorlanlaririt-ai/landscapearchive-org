@@ -1,4 +1,27 @@
-﻿## 2026-12-04 - Field note: Father and Son
+﻿## 2026-12-04 - Remove Oops and Father and Son field notes
+
+**Scope:** foundation, field-notes
+**Status:** in-progress
+
+### Did
+- Removed published Field Notes `oops-i-did-it-again` and `father-and-son` from the articles registry and deleted their data modules.
+- Every other published note stays. Article routes are shared, so no route files were removed. Those two URLs are no longer generated.
+
+### Why
+Mark asked to unpublish those two notes only. The removal sits on `051dcee` (insights beacon / Outfit). Unrelated footer and registry WIP stays in the existing stash.
+
+### Files touched
+- `src/data/articles.js`
+- `src/data/fieldNoteOopsIDidItAgain.js` (deleted)
+- `src/data/fieldNoteFatherAndSon.js` (deleted)
+
+### Follow-ups / blockers
+- Pages deploy follows this commit, after the in-flight `051dcee` deploy finishes, so the sites-fix build is not overwritten mid-upload.
+
+### Links
+- https://landscapearchive.org/articles/
+
+## 2026-12-04 - Field note: Father and Son
 
 **Scope:** foundation, field-notes
 **Status:** done
