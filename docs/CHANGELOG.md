@@ -1,4 +1,33 @@
-﻿## 2026-12-04 - Footer link to Archive Studio+
+## 2026-12-04 - Field note: Father and Son
+
+**Scope:** foundation, field-notes
+**Status:** done
+
+### Did
+- Published *Father and Son* (`father-and-son`) on top of the Studio+ footer link. Italic title, no sections, no Next Steps, no credit line.
+- Body is the four approved paragraphs, blank-line breaks. Paragraphs 3 and 4 render in `<em>`. Paragraphs 1–2 stay roman.
+- Registry stays the full published set. Count goes from 28 to 29. No notes removed.
+
+### Why
+Mark approved this original field-note copy. The footer deploy had replaced production without the note, so this puts the note back on that tip.
+
+### Files touched
+- `src/data/fieldNoteFatherAndSon.js`
+- `src/data/fieldNoteDek.js`
+- `src/data/articles.js`
+- `src/pages/articles.astro`
+- `src/pages/articles/[slug].astro`
+- `docs/CHANGELOG.md`
+
+### Follow-ups / blockers
+- None for this note.
+
+### Links
+- https://landscapearchive.org/articles/father-and-son
+- https://landscapearchive.org/articles
+
+---
+## 2026-12-04 - Footer link to Archive Studio+
 
 **Scope:** foundation, footer
 **Status:** in-progress
@@ -18,6 +47,7 @@ The production brief asked for a clear public link from landscapearchive.org to 
 ### Links
 - https://archivestudioplus.com
 
+---
 ## 2026-12-01 - Field note dek rewrite: Oops, I did it again
 
 **Scope:** foundation, field-notes

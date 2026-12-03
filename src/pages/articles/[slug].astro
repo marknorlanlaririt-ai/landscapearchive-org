@@ -7,6 +7,7 @@ import {
   formatArticleDate
 } from '../../data/articles.js'
 import { SCHEMA_PORTAL_URL } from '../../data/site.js'
+import { fieldNoteDekParagraphs } from '../../data/fieldNoteDek.js'
 
 export function getStaticPaths() {
   return PUBLISHED_FIELD_NOTES.map((article) => ({
@@ -16,6 +17,7 @@ export function getStaticPaths() {
 }
 
 const { article } = Astro.props
+const dekParagraphs = fieldNoteDekParagraphs(article)
 
 const articlePath = `/articles/${article.slug}`
 const articleUrl = new URL(articlePath, Astro.site ?? 'https://landscapearchive.org').toString()
@@ -62,7 +64,23 @@ const articleJsonLd = {
     <div class="essay__head prose">
       <p class="eyebrow"><a class="essay__back" href="/articles">Field Notes</a></p>
       <h1 class:list={[{ 'essay__title--italic': Boolean(article.titleItalic) }]}>{article.title}</h1>
-      {article.dek ? <p class="essay__dek">{article.dek}</p> : null}
+      {
+        dekParagraphs.length ? (
+          <div class="essay__dek">
+            {dekParagraphs.map((part) =>
+              part.italic ? (
+                <p>
+                  <em>{part.text}</em>
+                </p>
+              ) : (
+                <p>{part.text}</p>
+              )
+            )}
+          </div>
+        ) : article.dek ? (
+          <p class="essay__dek">{article.dek}</p>
+        ) : null
+      }
       <p class="essay__byline">
         {article.author} · {formatArticleDate(article.date)}
         {article.readingTime && <span> · {article.readingTime}</span>}
@@ -124,6 +142,15 @@ const articleJsonLd = {
     line-height: 1.55;
     color: var(--ink-soft);
     white-space: pre-line;
+  }
+
+  .essay__dek p {
+    margin: 0;
+    white-space: pre-line;
+  }
+
+  .essay__dek p + p {
+    margin-top: 1.05em;
   }
 
   .essay__byline {

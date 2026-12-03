@@ -10,6 +10,7 @@ import { ALGORITHM_OF_PLANTS_NOTE } from './fieldNoteAlgorithmOfPlants.js'
 import { EVERMORE_NOTE } from './fieldNoteEvermore.js'
 import { FEARLESS_NOTE } from './fieldNoteFearless.js'
 import { NATURE_VERSUS_NURTURE_NOTE } from './fieldNoteNatureVersusNurture.js'
+import { FATHER_AND_SON_NOTE } from './fieldNoteFatherAndSon.js'
 import { OOPS_I_DID_IT_AGAIN_NOTE } from './fieldNoteOopsIDidItAgain.js'
 
 /**
@@ -77,6 +78,7 @@ export const FIELD_NOTES_NEXT_STEPS = Object.freeze({
       ]
 })
 export const FIELD_NOTES = Object.freeze([
+  FATHER_AND_SON_NOTE,
   OOPS_I_DID_IT_AGAIN_NOTE,
   EVERMORE_NOTE,
   FEARLESS_NOTE,
