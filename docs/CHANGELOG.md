@@ -1,10 +1,11 @@
 ﻿## 2026-12-04 - Redirect withdrawn Oops and Father and Son URLs
 
 **Scope:** foundation, field-notes
-**Status:** in-progress
+**Status:** done
 
 ### Did
 - Added 301s from `/articles/oops-i-did-it-again` and `/articles/father-and-son` to `/articles`, with the other withdrawn notes.
+- Production Pages `7646f893` from `1863f36`. Live redirects return 301 to `/articles`. `field-notes.json` count is 27.
 
 ### Why
 The notes are off the registry and `field-notes.json`. The pretty URLs were still being served from a seven-day edge cache of the previous deploy.
@@ -13,7 +14,7 @@ The notes are off the registry and `field-notes.json`. The pretty URLs were stil
 - `public/_redirects`
 
 ### Follow-ups / blockers
-- Redeploy Foundation so the redirects are on the production alias.
+- Live. Direct URLs 301 to `/articles`. Worker `6d795003` and Studio+ were not redeployed.
 
 ### Links
 - https://landscapearchive.org/articles
