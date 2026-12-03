@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024.000 1024.000" fill="none">
+  <style>
+    #t, #a, #shelf {
+      transform-box: fill-box;
+    }
+    #t {
+      transform-origin: 50% 50%;
+      animation: tla-t 2.20s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    #a {
+      transform-origin: 50% 100%;
+      animation: tla-a 2.20s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    #shelf {
+      transform-origin: 50% 0%;
+      animation: tla-shelf 2.20s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes tla-t {
+      0% { opacity: 0; transform: translateY(-4%); }
+      29.55% { opacity: 1; transform: translateY(0); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes tla-a {
+      0%, 18.18% { opacity: 0; transform: translateY(8%); }
+      52.27% { opacity: 1; transform: translateY(0); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes tla-shelf {
+      0%, 47.73% { opacity: 0; transform: scaleY(0); }
+      81.82% { opacity: 1; transform: scaleY(1); }
+      100% { opacity: 1; transform: scaleY(1); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #t, #a, #shelf {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+  <rect id="background-field" width="1024.000" height="1024.000" fill="#131313"/>
+  <g id="mark" transform="translate(171.8377,28.1039) scale(0.89693431)">
+    <g id="shelf"><path d="M 225.00 747.50 L 347.50 747.50 L 470.50 844.00 L 330.50 847.50 Z" fill="#1A5F5B" stroke="none"/></g>
+    <g id="t"><path d="M 225.00 747.50 L 225.00 235.50 L 102.50 235.50 L 102.50 136.50 L 469.00 136.50 L 469.00 235.50 L 347.50 235.50 L 347.50 747.50 Z" fill="#CEF1F2" stroke="#CEF1F2" stroke-width="1" stroke-linejoin="miter" stroke-linecap="square" stroke-miterlimit="2.2"/></g>
+    <g id="a"><path d="M 470.50 334.50 L 605.00 334.50 L 656.00 942.50 L 533.00 942.50 L 525.50 844.00 L 470.50 844.00 Z" fill="#CEF1F2" stroke="#CEF1F2" stroke-width="1" stroke-linejoin="miter" stroke-linecap="square" stroke-miterlimit="2.2"/></g>
+  </g>
+</svg>

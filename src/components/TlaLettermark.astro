@@ -11,34 +11,16 @@ const {
   title = 'The Landscape Archive Foundation'
 } = Astro.props
 
-/** Locked S3 mark — forest on paper. Do not reshape. */
-const STROKE = '#2E6B5A'
-const PATH =
-  'M 420.00 594.00 L 420.00 698.00 L 280.00 698.00 L 140.00 698.00 L 140.00 677.00 L 140.00 585.00 L 140.00 113.00 L 140.00 0.00 L 280.00 0.00 L 280.00 576.00 M 420.94 576.05 L 487.00 -56.00 L 347.00 -56.00 L 317.42 227.05 M 411.00 585.00 L 280.00 585.00 L 149.00 585.00 M 131.00 113.00 L 0.00 113.00 L 0.00 698.00 L -140.00 698.00 L -140.00 811.00 L 280.00 811.00 L 280.00 707.00 M 316.48 236.00 L 420.00 236.00 L 420.00 328.00 L 308.00 328.00 L 308.00 236.00 L 316.48 236.00 Z'
+/** Round-23 folded T–A. Previous S3 stroke kept in TlaLettermark.astro.bak-logo-s3-20261201. */
 ---
 
-<svg
+<img
   class:list={['tla-lettermark', className]}
+  src="/brand/tla-r23-20261204/svg/tla-r23-solid-transparent.svg?v=tla-r23-1"
   width={size}
   height={size}
-  viewBox="0 0 249.939 249.939"
-  xmlns="http://www.w3.org/2000/svg"
-  fill="none"
-  role="img"
-  aria-label={title}
->
-  <g transform="translate(85.1562,211.5026) scale(0.229226,-0.229226)">
-    <path
-      d={PATH}
-      fill="none"
-      stroke={STROKE}
-      stroke-width="18"
-      stroke-linejoin="miter"
-      stroke-linecap="square"
-      stroke-miterlimit="2.2"
-    />
-  </g>
-</svg>
+  alt={title}
+/>
 
 <style>
   .tla-lettermark {

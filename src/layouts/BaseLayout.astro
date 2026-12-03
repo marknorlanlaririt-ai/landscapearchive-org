@@ -47,7 +47,7 @@ const {
   title,
   description = SITE_DESCRIPTION,
   path = Astro.url.pathname,
-  ogImage = '/og-foundation.png',
+  ogImage = '/brand/tla-r23-20261204/social/og-image-1200x630.png?v=tla-r23-1',
   ogImageAlt = 'The Landscape Archive Foundation — landscape architecture archive and plant library',
   ogType = 'website',
   showDraftBanner = true,
@@ -74,7 +74,7 @@ const orgJsonLd = {
   alternateName: 'TLA Foundation',
   url: SITE_ORIGIN,
   description: SITE_DESCRIPTION,
-  logo: new URL('/tla-foundation-mark.svg', SITE_ORIGIN).toString(),
+  logo: new URL('/brand/tla-r23-20261204/svg/tla-r23-solid-transparent.svg?v=tla-r23-1', SITE_ORIGIN).toString(),
   sameAs: [
     ...(isOpenStandardGithubPubliclyAvailable() ? [OPEN_STANDARD_GITHUB_URL] : []),
     SCHEMA_PORTAL_URL,
@@ -114,9 +114,9 @@ const structuredData = [orgJsonLd, websiteJsonLd, webPageJsonLd].filter(Boolean)
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" href="/favicon.ico" sizes="any" />
-    <link rel="icon" type="image/svg+xml" href="/tla-foundation-mark.svg" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="icon" href="/brand/tla-r23-20261204/ico/favicon.ico?v=tla-r23-1" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/brand/tla-r23-20261204/png/solid-32-field.png?v=tla-r23-1" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/brand/tla-r23-20261204/apple/apple-touch-icon-180.png?v=tla-r23-1" />
 
     <title>{fullTitle}</title>
     <meta name="description" content={description} />

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="569.50" height="822.00" viewBox="94.500 128.500 569.500 822.000" fill="none">
+  <g id="mark">
+    <path d="M 225.00 747.50 L 347.50 747.50 L 470.50 844.00 L 330.50 847.50 Z" fill="#1A5F5B" stroke="none"/>
+    <path d="M 225.00 747.50 L 225.00 235.50 L 102.50 235.50 L 102.50 136.50 L 469.00 136.50 L 469.00 235.50 L 347.50 235.50 L 347.50 747.50 Z" fill="#CEF1F2" stroke="#CEF1F2" stroke-width="1" stroke-linejoin="miter" stroke-linecap="square" stroke-miterlimit="2.2"/>
+    <path d="M 470.50 334.50 L 605.00 334.50 L 656.00 942.50 L 533.00 942.50 L 525.50 844.00 L 470.50 844.00 Z" fill="#CEF1F2" stroke="#CEF1F2" stroke-width="1" stroke-linejoin="miter" stroke-linecap="square" stroke-miterlimit="2.2"/>
+  </g>
+</svg>
