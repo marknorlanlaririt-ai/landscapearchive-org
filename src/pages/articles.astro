@@ -5,6 +5,7 @@ import {
   PLANNED_FIELD_NOTES,
   formatArticleDate
 } from '../data/articles.js'
+import { fieldNoteDekParagraphs } from '../data/fieldNoteDek.js'
 ---
 
 <BaseLayout
@@ -26,7 +27,9 @@ import {
     {
       PUBLISHED_FIELD_NOTES.length > 0 && (
         <section class="fieldnotes__list" aria-label="Published essays">
-          {PUBLISHED_FIELD_NOTES.map((article) => (
+          {PUBLISHED_FIELD_NOTES.map((article) => {
+            const dekParts = fieldNoteDekParagraphs(article)
+            return (
             <article class="note-card">
               <div class="note-card__meta">
                 {article.topics?.map((topic) => <span class="note-card__topic">{topic}</span>)}
@@ -34,7 +37,19 @@ import {
               <h2 class:list={['note-card__title', { 'note-card__title--italic': article.titleItalic }]}>
                 <a href={`/articles/${article.slug}`} data-i18n={`fn.${article.slug}.title`}>{article.title}</a>
               </h2>
-              {article.dek ? (
+              {dekParts.length ? (
+                <div class="note-card__dek">
+                  {dekParts.map((part) =>
+                    part.italic ? (
+                      <p>
+                        <em>{part.text}</em>
+                      </p>
+                    ) : (
+                      <p>{part.text}</p>
+                    )
+                  )}
+                </div>
+              ) : article.dek ? (
                 <p class="note-card__dek" data-i18n={`fn.${article.slug}.dek`}>{article.dek}</p>
               ) : null}
               <p class="note-card__byline">
@@ -42,7 +57,8 @@ import {
                 {article.readingTime && <span> · {article.readingTime}</span>}
               </p>
             </article>
-          ))}
+            )
+          })}
         </section>
       )
     }
@@ -138,6 +154,14 @@ import {
     margin: 0 0 0.8rem;
     color: var(--ink-soft);
     max-width: var(--measure);
+  }
+
+  .note-card__dek p {
+    margin: 0;
+  }
+
+  .note-card__dek p + p {
+    margin-top: 0.75em;
   }
 
   .note-card__byline {

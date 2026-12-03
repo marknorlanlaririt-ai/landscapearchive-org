@@ -1,4 +1,33 @@
-﻿## 2026-12-01 - Field note dek rewrite: Oops, I did it again
+﻿## 2026-12-04 - Field note: Father and Son
+
+**Scope:** foundation, field-notes
+**Status:** done
+
+### Did
+- Published *Father and Son* (`father-and-son`) as a dek-only Field Note, same pattern as Oops: italic title, no sections, no Next Steps, no credit line.
+- Body is the four approved paragraphs, blank-line breaks. Paragraphs 3 and 4 render in `<em>`. Paragraphs 1–2 stay roman.
+- Registry stays the full published set. Count goes from 28 to 29. No notes removed.
+
+### Why
+Mark approved this original field-note copy for the Foundation Field Notes list and the Archive mirror.
+
+### Files touched
+- `src/data/fieldNoteFatherAndSon.js`
+- `src/data/fieldNoteDek.js`
+- `src/data/articles.js`
+- `src/pages/articles.astro`
+- `src/pages/articles/[slug].astro`
+- `docs/CHANGELOG.md`
+
+### Follow-ups / blockers
+- Archive snapshot sync and Pages deploy from `la-frontend-apex-refresh` so `/api/field-notes` serves the note on the public allowlist.
+
+### Links
+- https://landscapearchive.org/articles/father-and-son
+- https://landscapearchive.org/articles
+
+---
+## 2026-12-01 - Field note dek rewrite: Oops, I did it again
 
 **Scope:** foundation, field-notes
 **Status:** done
