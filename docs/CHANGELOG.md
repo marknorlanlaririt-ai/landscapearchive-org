@@ -1,4 +1,24 @@
-﻿## 2026-12-04 - Unpublish Oops and Father and Son
+﻿## 2026-12-04 - Redirect withdrawn Oops and Father and Son URLs
+
+**Scope:** foundation, field-notes
+**Status:** in-progress
+
+### Did
+- Added 301s from `/articles/oops-i-did-it-again` and `/articles/father-and-son` to `/articles`, with the other withdrawn notes.
+
+### Why
+The notes are off the registry and `field-notes.json`. The pretty URLs were still being served from a seven-day edge cache of the previous deploy.
+
+### Files touched
+- `public/_redirects`
+
+### Follow-ups / blockers
+- Redeploy Foundation so the redirects are on the production alias.
+
+### Links
+- https://landscapearchive.org/articles
+
+## 2026-12-04 - Unpublish Oops and Father and Son
 
 **Scope:** foundation, field-notes
 **Status:** in-progress
