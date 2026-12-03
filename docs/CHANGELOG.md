@@ -1,4 +1,28 @@
-﻿## 2026-12-04 - Restore Father and Son and Oops on the public list
+﻿## 2026-12-04 - Unpublish Oops and Father and Son
+
+**Scope:** foundation, field-notes
+**Status:** in-progress
+
+### Did
+- Removed `oops-i-did-it-again` and `father-and-son` from the published registry again and deleted their data modules.
+- Every other published note stays. This sits on `e78cee6`.
+
+### Why
+Mark asked for those two published notes to come off the live sites. The sites-fix restore put them back. This takes only those two off again.
+
+### Files touched
+- `src/data/articles.js`
+- `src/data/fieldNoteOopsIDidItAgain.js` (deleted)
+- `src/data/fieldNoteFatherAndSon.js` (deleted)
+
+### Follow-ups / blockers
+- Pages deploy follows this commit.
+
+### Links
+- https://landscapearchive.org/articles/
+- https://landscapearchive.org/field-notes.json
+
+## 2026-12-04 - Restore Father and Son and Oops on the public list
 
 **Scope:** foundation, field-notes
 **Status:** done
