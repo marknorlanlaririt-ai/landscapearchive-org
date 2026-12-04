@@ -1,4 +1,24 @@
-﻿## 2026-12-04 - Field Notes essays require sign-in
+﻿## 2026-12-04 - Record the Field Notes sign-in deploy
+
+**Scope:** foundation, field-notes
+**Status:** done
+
+### Did
+- Production Pages `935c64ad` from `42d8d34`. `/field-notes.json` is 27 titles and no essay sections. `/articles/four-things-land-art-technology-data` shows the title and the sign-in dialog. The essay is not in the page.
+
+### Why
+The sign-in gate is live on the Foundation site. The essay is fetched from the Archive after sign-in.
+
+### Files touched
+- `docs/CHANGELOG.md`
+
+### Follow-ups / blockers
+- Live on `935c64ad`. PR 848 stays unmerged.
+
+### Links
+- https://landscapearchive.org/articles/four-things-land-art-technology-data
+
+## 2026-12-04 - Field Notes essays require sign-in
 
 **Scope:** foundation, field-notes
 **Status:** in-progress
