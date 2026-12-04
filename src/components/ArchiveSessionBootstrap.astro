@@ -41,12 +41,19 @@ import {
       })
     }
 
+    function publishSession(loggedIn, email) {
+      document.dispatchEvent(new CustomEvent('la-foundation-session', {
+        detail: { loggedIn: !!loggedIn, email: email || '' }
+      }))
+    }
+
     function applyLoggedOutState() {
       document.documentElement.dataset.archiveLoggedIn = 'false'
       document.querySelectorAll('[data-member-only]').forEach(function (el) {
         el.hidden = true
       })
       setSessionChrome(false, '')
+      publishSession(false, '')
       if (isMemberOnlyPath(window.location.pathname)) {
         window.location.replace('/governance')
       }
@@ -58,6 +65,7 @@ import {
         el.hidden = false
       })
       setSessionChrome(true, email || '')
+      publishSession(true, email || '')
     }
 
     function readStoredOrgAccess() {

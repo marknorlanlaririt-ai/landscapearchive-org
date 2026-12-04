@@ -2,14 +2,14 @@ import { PUBLISHED_FIELD_NOTES } from '../data/articles.js'
 import { SITE_ORIGIN } from '../data/site.js'
 import {
   archiveFieldNoteUrl,
-  fieldNotePublicPreview,
   stripFieldNoteHtml
 } from '../data/fieldNoteAccess.js'
 
 /**
  * Public Field Notes index at /field-notes.json.
- * Full notes are also on /articles. The Archive snapshot is synced from
- * src/data/articles.js by la-frontend/scripts/sync-field-notes-articles.mjs.
+ * Titles, deks, and dates only. Essay sections are not in this feed.
+ * The Archive snapshot is synced from src/data/articles.js by
+ * la-frontend/scripts/sync-field-notes-articles.mjs.
  */
 
 function mapArticle(article) {
@@ -25,9 +25,8 @@ function mapArticle(article) {
     path,
     url: `${SITE_ORIGIN}${path}`,
     archiveUrl: archiveFieldNoteUrl(article.slug),
-    preview: fieldNotePublicPreview(article),
-    sections: Array.isArray(article.sections) ? article.sections : [],
-    membersOnly: false
+    membersOnly: false,
+    signInRequired: true
   }
 }
 
@@ -38,6 +37,7 @@ export async function GET() {
     generatedAt: new Date().toISOString(),
     source: SITE_ORIGIN,
     membersOnly: false,
+    signInRequired: true,
     count: articles.length,
     articles
   }
@@ -45,7 +45,7 @@ export async function GET() {
   return new Response(JSON.stringify(body, null, 2), {
     headers: {
       'Content-Type': 'application/json; charset=utf-8',
-      'Cache-Control': 'public, max-age=300, stale-while-revalidate=3600'
+      'Cache-Control': 'public, max-age=60, must-revalidate'
     }
   })
 }

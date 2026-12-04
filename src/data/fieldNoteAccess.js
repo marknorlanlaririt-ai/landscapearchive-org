@@ -1,7 +1,7 @@
 /**
- * Field Notes are public Foundation essays (CC BY-NC-ND).
- * Preview helpers remain for feeds and cards. Full bodies render on
- * /articles and /articles/:slug.
+ * Field Note titles stay on the public index. The essay opens after sign-in.
+ * Preview helpers remain for internal card text. Do not put essay sections
+ * in a public feed.
  */
 import { ARCHIVE_ORIGIN } from './site.js'
 

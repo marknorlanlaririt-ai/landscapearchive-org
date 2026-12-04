@@ -1,4 +1,29 @@
-﻿## 2026-12-04 - Redirect withdrawn Oops and Father and Son URLs
+﻿## 2026-12-04 - Field Notes essays require sign-in
+
+**Scope:** foundation, field-notes
+**Status:** in-progress
+
+### Did
+- `/articles` still lists titles, deks, and dates. `/articles/{slug}` shows the title and opens the existing Foundation sign-in. The essay is not in the page.
+- `/field-notes.json` keeps the 27 titles and no longer includes essay sections. `oops-i-did-it-again` and `father-and-son` stay unpublished.
+
+### Why
+Mark asked for every Field Note to sit behind sign-in for now. The index can stay visible. A signed-out visitor, including on a direct URL, must not be able to read the essay.
+
+### Files touched
+- `src/pages/articles/[slug].astro`
+- `src/pages/articles.astro`
+- `src/pages/field-notes.json.js`
+- `src/components/ArchiveSessionBootstrap.astro`
+- `public/_headers`
+
+### Follow-ups / blockers
+- Pages deploy follows this commit. The essay is fetched from the Archive sign-in gate after this deploy. PR 848 stays unmerged.
+
+### Links
+- https://landscapearchive.org/articles
+
+## 2026-12-04 - Redirect withdrawn Oops and Father and Son URLs
 
 **Scope:** foundation, field-notes
 **Status:** done

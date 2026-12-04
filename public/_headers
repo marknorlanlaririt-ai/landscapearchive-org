@@ -55,7 +55,17 @@
 
 # Public marketing feeds (apex mirror + Ad Studio)
 /field-notes.json
-  Cache-Control: public, max-age=300, stale-while-revalidate=3600
+  Cache-Control: public, max-age=60, must-revalidate
+
+# Essay HTML must not linger after the sign-in gate.
+/articles
+  Cache-Control: public, max-age=60, must-revalidate
+
+/articles/*
+  Cache-Control: public, max-age=60, must-revalidate
+
+/articles.html
+  Cache-Control: public, max-age=60, must-revalidate
 
 /recent-updates.json
   Cache-Control: public, max-age=300, stale-while-revalidate=3600

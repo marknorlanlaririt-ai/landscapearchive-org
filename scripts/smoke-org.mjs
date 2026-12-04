@@ -222,23 +222,25 @@ async function main() {
       redirect: 'manual'
     })
     const loc = String(sample.location || '')
+    const hasTitle = /Four things/i.test(sample.bodyText || '')
     const hasEssay = /None of the four is enough alone/i.test(sample.bodyText || '')
       || /We keep returning to four words/i.test(sample.bodyText || '')
     const redirectedAway = /app\.landscapearchive\.com\.au\/field-notes/i.test(loc)
     const pass =
       !sample.error
       && sample.status === 200
-      && hasEssay
+      && hasTitle
+      && !hasEssay
       && !redirectedAway
     checks.push({
-      id: 'field-notes-public-essay',
-      label: 'GET /articles/:slug is a public essay',
+      id: 'field-notes-signin-gate',
+      label: 'GET /articles/:slug shows the title and withholds the essay',
       pass,
       detail: sample.error
         ? sample.error
         : pass
-          ? `HTTP 200 · essay present`
-          : `Expected HTTP 200 with essay body, got HTTP ${sample.status || 0} Location=${loc || '(none)'} essay=${hasEssay}`
+          ? `HTTP 200 · title present · essay withheld`
+          : `Expected HTTP 200 with title and no essay, got HTTP ${sample.status || 0} Location=${loc || '(none)'} title=${hasTitle} essay=${hasEssay}`
     })
   }
 
@@ -246,27 +248,33 @@ async function main() {
     const feed = await probe(`${base}/field-notes.json`, { accept: 'application/json' })
     const count = Number(feed.json?.count ?? -1)
     const articles = Array.isArray(feed.json?.articles) ? feed.json.articles : null
-    // Title-only notes (empty sections) are valid; require at least one titled essay.
-    const hasListedEssay = Boolean(
-      articles?.some((a) => a?.title && Array.isArray(a?.sections))
+    const leaksEssay = Boolean(
+      articles?.some((article) => Array.isArray(article?.sections) && article.sections.some((section) =>
+        (section?.paragraphs || []).length || (section?.bullets || []).length
+      ))
+    )
+    const hasTitles = Boolean(articles?.length && articles.every((article) => article?.title))
+    const withdrawn = Boolean(
+      articles?.some((article) => article?.slug === 'oops-i-did-it-again' || article?.slug === 'father-and-son')
     )
     const pass =
       !feed.error
       && feed.status === 200
-      && feed.json?.membersOnly !== true
-      && count > 0
+      && count === 27
       && Array.isArray(articles)
-      && articles.length > 0
-      && hasListedEssay
+      && articles.length === 27
+      && hasTitles
+      && !leaksEssay
+      && !withdrawn
     checks.push({
       id: 'field-notes-json-public',
-      label: 'GET /field-notes.json lists public essays',
+      label: 'GET /field-notes.json lists titles without essay bodies',
       pass,
       detail: feed.error
         ? feed.error
         : pass
           ? `HTTP 200 · count ${count}`
-          : `HTTP ${feed.status || 0} · count=${count} · articles=${articles ? articles.length : 'missing'} · listed=${hasListedEssay}`
+          : `HTTP ${feed.status || 0} · count=${count} · articles=${articles ? articles.length : 'missing'} · titles=${hasTitles} · leak=${leaksEssay} · withdrawn=${withdrawn}`
     })
   }
 

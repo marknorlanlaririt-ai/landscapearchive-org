@@ -48,7 +48,7 @@ export const foundationPrivacyPage = Object.freeze({
       id: 'what-we-collect',
       heading: 'What this site collects',
       paragraphs: [
-        'Open specification pages, the field registry, draft dictionary, public validator, Evidence Checker, and Field Notes are readable without an account.',
+        'Open specification pages, the field registry, draft dictionary, public validator, and Evidence Checker are readable without an account. Field Note titles are listed; the essay opens after sign-in.',
         'When you send a volunteer application, director expression of interest, term proposal, or draft consultation, we receive the name, email, organisation, and written material you submit so the Archive desk can review it.',
         'If you sign in, the Foundation site confirms your existing Landscape Archive session through the identity bridge. That session is the same account used for web Accounts, Landscape Archive Tools, the Revit connector / Hub tray, and organisation seats.'
       ]
@@ -259,7 +259,7 @@ export const foundationFaqPage = Object.freeze({
       id: 'public-pages',
       heading: 'What can I read without signing in?',
       paragraphs: [
-        'The open specification, registry, draft dictionary, public validator, Evidence Checker, governance, awards, volunteer programme, and Field Notes remain public.',
+        'The open specification, registry, draft dictionary, public validator, Evidence Checker, governance, awards, and volunteer programme remain public. Field Note titles are listed; the essay opens after sign-in.',
         'Member programme pages that already belong to an Archive account open after sign-in.'
       ]
     },
