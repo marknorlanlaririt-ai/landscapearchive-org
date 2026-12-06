@@ -1,4 +1,28 @@
-﻿## 2026-12-06 - Field Notes read the Foundation session
+﻿## 2026-12-06 - Membership links point at Studio+
+
+**Scope:** foundation, membership
+**Status:** in-progress
+
+### Did
+- Professional Membership links on Adopt and in Field Note next steps now go to https://archivestudioplus.com.
+- Shipped with the Field Notes host-session gate already live on `94b5bf92`.
+
+### Why
+Mark asked the membership door to leave the Archive pricing URL and open on Studio+.
+
+### Files touched
+- `src/data/articles.js`
+- `src/data/adoptContent.js`
+
+### Follow-ups / blockers
+- Rollback before this deploy: `node C:\Users\larir\TLA-automation\briefs\pages-rollback.mjs landscapearchive-org 94b5bf92-67fd-4952-9faf-d18221cbb32b`
+- No DNS, Access, Stripe, or secret changes.
+
+### Links
+- https://landscapearchive.org/adopt
+- https://archivestudioplus.com
+
+## 2026-12-06 - Field Notes read the Foundation session
 
 **Scope:** foundation, field-notes, auth
 **Status:** done

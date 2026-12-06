@@ -245,7 +245,7 @@ export function buildAdoptSections() {
         '<strong>Institute</strong> — <a href="#institution-join">Institution Join Kit</a>, then TLA Institute on the desktop. Cite one dictionary; bind a jurisdiction pack.',
         '<strong>Studio / practice</strong> — <a href="#studio-pilot">Studio Pilot Kit</a>. Cite the dictionary or procurement sentence in one brief.',
         '<strong>Model plants</strong> — <a href="https://landscapearchive.com.au/plant-workbench">on the Australian Hub</a>.',
-        '<strong>Buy AU fill</strong> — <a href="https://landscapearchive.com.au/pricing/plans?plan=professional-membership">Professional Membership</a> on landscapearchive.com.au for commercial documentation rights and AU Library depth. Citing the grammar stays free.'
+        '<strong>Buy AU fill</strong> — <a href="https://archivestudioplus.com">Professional Membership</a> on landscapearchive.com.au for commercial documentation rights and AU Library depth. Citing the grammar stays free.'
       ],
       actions: [
         { label: 'Institution Join Kit', href: '#institution-join' },
@@ -258,7 +258,7 @@ export function buildAdoptSections() {
         },
         {
           label: 'Professional Membership (AU Hub)',
-          href: 'https://landscapearchive.com.au/pricing/plans?plan=professional-membership',
+          href: 'https://archivestudioplus.com',
           external: true
         }
       ]

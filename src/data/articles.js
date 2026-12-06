@@ -32,7 +32,7 @@ export const APEX_FOR_STUDIOS_URL = 'https://landscapearchive.com.au/for-studios
 
 /** Self-serve Professional Membership checkout (landscapearchive.com.au). */
 export const APEX_PROFESSIONAL_MEMBERSHIP_URL =
-  'https://landscapearchive.com.au/pricing/plans?plan=professional-membership'
+  'https://archivestudioplus.com'
 
 /**
  * Shared closing section appended to every published Field Note.
