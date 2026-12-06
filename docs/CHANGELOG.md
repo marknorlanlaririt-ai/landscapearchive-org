@@ -1,11 +1,11 @@
 ﻿## 2026-12-06 - Membership links point at Studio+
 
 **Scope:** foundation, membership
-**Status:** in-progress
+**Status:** done
 
 ### Did
 - Professional Membership links on Adopt and in Field Note next steps now go to https://archivestudioplus.com.
-- Shipped with the Field Notes host-session gate already live on `94b5bf92`.
+- Production Pages `8f99e474-d950-4fed-b665-a412bb72f26c`, on top of the Field Notes host-session gate.
 
 ### Why
 Mark asked the membership door to leave the Archive pricing URL and open on Studio+.
