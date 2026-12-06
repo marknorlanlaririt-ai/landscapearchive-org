@@ -1,8 +1,5 @@
 ---
-import {
-  ARCHIVE_VOLUNTEER_APPLICATION_URL,
-  buildOrgSignInUrl
-} from '../data/memberAccess.js'
+import { buildOrgSignInUrl } from '../data/memberAccess.js'
 import { ARCHIVE_ORIGIN } from '../data/site.js'
 
 const skillOptions = Object.freeze([
@@ -49,7 +46,7 @@ const signInUrl = buildOrgSignInUrl('/volunteers#apply')
     <form
       class="volunteer-apply__form"
       data-volunteer-form
-      data-api-url={ARCHIVE_VOLUNTEER_APPLICATION_URL}
+      data-api-url="/api/volunteer-application"
       hidden
     >
       <label class="volunteer-apply__field">
@@ -184,20 +181,26 @@ const signInUrl = buildOrgSignInUrl('/volunteers#apply')
       }
     }
 
-    function syncVolunteerApplyState() {
-      var loggedIn = document.documentElement.dataset.archiveLoggedIn === 'true' && Boolean(readStoredOrgAccess()?.token)
-      setVolunteerApplyState(loggedIn)
+    function syncVolunteerApplyState(loggedIn) {
+      var signedIn = typeof loggedIn === 'boolean'
+        ? loggedIn
+        : document.documentElement.dataset.archiveLoggedIn === 'true'
+      setVolunteerApplyState(signedIn)
     }
 
+    document.addEventListener('la-foundation-session', function (event) {
+      syncVolunteerApplyState(Boolean(event.detail && event.detail.loggedIn))
+    })
+
     syncVolunteerApplyState()
-    window.setInterval(syncVolunteerApplyState, 1500)
 
     formEl.addEventListener('submit', async function (event) {
       event.preventDefault()
 
       var apiUrl = formEl.getAttribute('data-api-url') || ''
       var stored = readStoredOrgAccess()
-      if (!apiUrl || !stored || !stored.token) {
+      var hostSignedIn = document.documentElement.dataset.archiveLoggedIn === 'true'
+      if (!apiUrl || (!hostSignedIn && !(stored && stored.token))) {
         if (statusEl instanceof HTMLElement) {
           statusEl.hidden = false
           statusEl.textContent = 'Sign in again before submitting your application.'
@@ -225,8 +228,8 @@ const signInUrl = buildOrgSignInUrl('/volunteers#apply')
       try {
         var response = await fetch(apiUrl, {
           method: 'POST',
-          headers: { 'content-type': 'application/json' },
-          credentials: 'include',
+          headers: { 'content-type': 'application/json', accept: 'application/json' },
+          credentials: 'same-origin',
           body: JSON.stringify({
             name: String(formData.get('name') || '').trim(),
             email: String(formData.get('email') || '').trim(),
@@ -239,7 +242,7 @@ const signInUrl = buildOrgSignInUrl('/volunteers#apply')
             website: String(formData.get('website') || '').trim(),
             privacyAccepted: formData.get('privacyAccepted') === 'yes',
             pagePath: window.location.pathname,
-            orgAccessToken: stored.token
+            orgAccessToken: stored && stored.token ? stored.token : ''
           })
         })
 

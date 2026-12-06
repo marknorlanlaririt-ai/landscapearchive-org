@@ -1,9 +1,5 @@
 ---
-import {
-  ARCHIVE_DIRECTOR_APPLICATION_URL,
-  buildOrgSignInUrl,
-  DIRECTOR_APPLY_PATH
-} from '../data/memberAccess.js'
+import { buildOrgSignInUrl, DIRECTOR_APPLY_PATH } from '../data/memberAccess.js'
 import { ARCHIVE_ORIGIN } from '../data/site.js'
 
 const experienceOptions = Object.freeze([
@@ -90,7 +86,7 @@ const signInUrl = buildOrgSignInUrl(DIRECTOR_APPLY_PATH)
     <form
       class="director-apply__form"
       data-director-form
-      data-api-url={ARCHIVE_DIRECTOR_APPLICATION_URL}
+      data-api-url="/api/director-application"
       hidden
     >
       <fieldset class="director-apply__fieldset">
@@ -320,20 +316,26 @@ const signInUrl = buildOrgSignInUrl(DIRECTOR_APPLY_PATH)
       }
     }
 
-    function syncDirectorApplyState() {
-      var loggedIn = document.documentElement.dataset.archiveLoggedIn === 'true' && Boolean(readStoredOrgAccess()?.token)
-      setDirectorApplyState(loggedIn)
+    function syncDirectorApplyState(loggedIn) {
+      var signedIn = typeof loggedIn === 'boolean'
+        ? loggedIn
+        : document.documentElement.dataset.archiveLoggedIn === 'true'
+      setDirectorApplyState(signedIn)
     }
 
+    document.addEventListener('la-foundation-session', function (event) {
+      syncDirectorApplyState(Boolean(event.detail && event.detail.loggedIn))
+    })
+
     syncDirectorApplyState()
-    window.setInterval(syncDirectorApplyState, 1500)
 
     formEl.addEventListener('submit', async function (event) {
       event.preventDefault()
 
       var apiUrl = formEl.getAttribute('data-api-url') || ''
       var stored = readStoredOrgAccess()
-      if (!apiUrl || !stored || !stored.token) {
+      var hostSignedIn = document.documentElement.dataset.archiveLoggedIn === 'true'
+      if (!apiUrl || (!hostSignedIn && !(stored && stored.token))) {
         if (statusEl instanceof HTMLElement) {
           statusEl.hidden = false
           statusEl.textContent = 'Sign in again before submitting your expression of interest.'
@@ -391,8 +393,8 @@ const signInUrl = buildOrgSignInUrl(DIRECTOR_APPLY_PATH)
       try {
         var response = await fetch(apiUrl, {
           method: 'POST',
-          headers: { 'content-type': 'application/json' },
-          credentials: 'include',
+          headers: { 'content-type': 'application/json', accept: 'application/json' },
+          credentials: 'same-origin',
           body: JSON.stringify({
             fullName: String(formData.get('fullName') || '').trim(),
             preferredName: String(formData.get('preferredName') || '').trim(),
@@ -417,7 +419,7 @@ const signInUrl = buildOrgSignInUrl(DIRECTOR_APPLY_PATH)
             accuracyDeclared: formData.get('accuracyDeclared') === 'yes',
             invitationUnderstood: formData.get('invitationUnderstood') === 'yes',
             pagePath: window.location.pathname,
-            orgAccessToken: stored.token
+            orgAccessToken: stored && stored.token ? stored.token : ''
           })
         })
 

@@ -1,4 +1,66 @@
-﻿## 2026-12-04 - Record the Field Notes sign-in deploy
+﻿## 2026-12-06 - Field Notes read the Foundation session
+
+**Scope:** foundation, field-notes, auth
+**Status:** done
+
+### Did
+- Field Notes load the essay from same-origin `/api/field-note` after `la_foundation_session` verifies. Signed-out responses have no essay sections.
+- Production Pages `94b5bf92-67fd-4952-9faf-d18221cbb32b`. Rollback target recorded before deploy: `40fe0230-0b35-49cb-a5f7-4c1d08ec4a90`.
+- Volunteer and director application forms open on that same host session. Submits go through same-origin proxies that attach the session token for Archive.
+- `/events` already followed the host session probe. Awards, the volunteer programme page, and the director page stay public.
+
+### Why
+The new sign-in cookie is host-only on landscapearchive.org. The essay request still went to landscapearchive.com.au, which only accepted a WordPress cookie or the old `la_org_access` token. Browsers do not send the Foundation cookie on that cross-site fetch, so a signed-in member still saw the sign-in dialog. The volunteer and director forms had the same old-token check.
+
+### Files touched
+- `functions/_lib/foundationSession.js`
+- `functions/_lib/fieldNoteArticle.js`
+- `functions/_lib/forwardMemberApplication.js`
+- `functions/api/field-note.js`
+- `functions/api/volunteer-application.js`
+- `functions/api/director-application.js`
+- `functions/auth/session.js`
+- `src/pages/articles/[slug].astro`
+- `src/layouts/BaseLayout.astro`
+- `src/components/VolunteerApplicationForm.astro`
+- `src/components/DirectorApplicationForm.astro`
+
+### Follow-ups / blockers
+- Archive volunteer and director storage still has to accept `foundationSessionToken` on landscapearchive.com.au. That check is in the Archive checkout and is not part of this Foundation deploy.
+- No DNS, Access, Stripe, or secret changes.
+
+### Links
+- https://landscapearchive.org/articles/four-things-land-art-technology-data
+- Rollback: `node C:\Users\larir\TLA-automation\briefs\pages-rollback.mjs landscapearchive-org 40fe0230-0b35-49cb-a5f7-4c1d08ec4a90`
+
+## 2026-12-06 - Foundation sign-in reads the return address
+
+**Scope:** foundation, auth
+**Status:** in-progress
+
+### Did
+- `/sign-in?return=/volunteers` is read in the browser, not baked as `/sign-in`.
+- Social and email continue to `landscapearchive.com.au/auth/start` with that return.
+- Added `/auth/callback`, `/auth/session`, and `/auth/sign-out` so a one-time ticket can become a host-only cookie. Not deployed.
+
+### Why
+The live page ignored `return` because the static build froze it. Foundation cannot see the Archive cookie, so the return has to come back as a first-party session.
+
+### Files touched
+- `src/pages/sign-in.astro`
+- `src/components/ArchiveSessionBootstrap.astro`
+- `functions/auth/callback.js`
+- `functions/auth/session.js`
+- `functions/auth/sign-out.js`
+
+### Follow-ups / blockers
+- Do not deploy `landscapearchive-org` until Mark reviews the Archive auth host.
+- WordPress still needs the `allowed_redirect_hosts` snippet.
+
+### Links
+- `C:\Users\larir\Downloads\CURSOR-ALL-IN-ONE-20261206.md`
+
+## 2026-12-04 - Record the Field Notes sign-in deploy
 
 **Scope:** foundation, field-notes
 **Status:** done

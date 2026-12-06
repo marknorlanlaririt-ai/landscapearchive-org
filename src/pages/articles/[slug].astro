@@ -6,10 +6,7 @@ import {
 } from '../../data/articles.js'
 import { ARCHIVE_ORIGIN, SCHEMA_PORTAL_URL, SITE_ORIGIN } from '../../data/site.js'
 import { fieldNoteDekParagraphs } from '../../data/fieldNoteDek.js'
-import {
-  ARCHIVE_ORG_SIGN_IN_URL,
-  buildArchiveOrgAccessGateUrl
-} from '../../data/memberAccess.js'
+import { ARCHIVE_ORG_SIGN_IN_URL } from '../../data/memberAccess.js'
 
 export function getStaticPaths() {
   return PUBLISHED_FIELD_NOTES.map((article) => ({
@@ -23,10 +20,10 @@ const dekParagraphs = fieldNoteDekParagraphs(article)
 
 const articlePath = `/articles/${article.slug}`
 const articleUrl = new URL(articlePath, Astro.site ?? SITE_ORIGIN).toString()
-const socialHandoffUrl = buildArchiveOrgAccessGateUrl(articlePath)
+const socialHandoffUrl = `/sign-in?return=${encodeURIComponent(articlePath)}`
 const forgotPasswordUrl = `${ARCHIVE_ORIGIN}/forgot-password`
 const signUpUrl = `${ARCHIVE_ORIGIN}/sign-up`
-const fieldNoteApi = `${ARCHIVE_ORIGIN}/api/foundation/field-note?slug=${encodeURIComponent(article.slug)}`
+const fieldNoteApi = `/api/field-note?slug=${encodeURIComponent(article.slug)}`
 
 const ogImageUrl = new URL('/og-foundation.png', Astro.site ?? 'https://landscapearchive.org').toString()
 const isPersonAuthor = /\s/.test(String(article.author || '').trim())
@@ -314,7 +311,7 @@ const articleJsonLd = {
         if (token) headers['x-la-org-access'] = token
         fetch(fieldNoteApi, {
           method: 'GET',
-          credentials: 'include',
+          credentials: 'same-origin',
           cache: 'no-store',
           headers: headers
         }).then(function (response) {
@@ -463,9 +460,9 @@ const articleJsonLd = {
         onSession(Boolean(event.detail && event.detail.loggedIn))
       })
 
-      if (document.documentElement.dataset.archiveLoggedIn === 'true') onSession(true)
-      else if (document.documentElement.dataset.archiveLoggedIn === 'false') onSession(false)
-      else openDialog()
+      var sessionState = document.documentElement.dataset.archiveLoggedIn
+      if (sessionState === 'true') onSession(true)
+      else if (sessionState === 'false') onSession(false)
     })()
   </script>
 </BaseLayout>
