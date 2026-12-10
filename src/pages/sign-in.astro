@@ -20,19 +20,20 @@ const signUpUrl = `${ARCHIVE_ORIGIN}/sign-up`
   noindex={true}
 >
   <div class="page sign-in">
-    <div class="sign-in__intro prose">
-      <p class="eyebrow">The Landscape Archive Foundation</p>
-      <h1>Sign in</h1>
-      <p class="sign-in__lead">
-        Member programme pages use your existing Landscape Archive account. The open
-        specification, registry, governance, awards, and volunteer programme stay available without an account.
-      </p>
-    </div>
-
     <section class="sign-in__panel" aria-labelledby="sign-in-panel-title">
-      <h2 id="sign-in-panel-title">Landscape Archive account</h2>
+      <img class="sign-in__mark" src="/brand/tla-r23-20261204/svg/tla-r23-solid-transparent.svg?v=tla-r23-1" width="48" height="48" alt="" />
+      <h1 id="sign-in-panel-title">Sign in</h1>
+      <p class="sign-in__lead">to the Foundation</p>
 
-      <form class="sign-in__form" data-org-sign-in-form novalidate>
+      <div class="sign-in__providers" data-org-sign-in-social>
+        <a class="sign-in__provider" data-social="google" href={socialHandoffUrl}><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.55 10.24v3.82h5.44c-.71 2.32-2.65 3.97-5.44 3.97a6.03 6.03 0 1 1 0-12.06c1.5 0 2.87.55 3.92 1.45l2.82-2.82A9.97 9.97 0 0 0 12.55 2C7.02 2 2.54 6.48 2.54 12s4.48 10 10.01 10c8.39 0 10.25-7.85 9.42-11.75l-9.42-.01Z"/></svg><span>Google</span></a>
+        <a class="sign-in__provider" data-social="microsoft" href={socialHandoffUrl}><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 3h8.2v8.2H3V3Zm9.8 0H21v8.2h-8.2V3ZM3 12.8h8.2V21H3v-8.2Zm9.8 0H21V21h-8.2v-8.2Z"/></svg><span>Microsoft</span></a>
+        <a class="sign-in__provider" data-social="apple" href={socialHandoffUrl}><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.7 12.6c0-2.2 1.8-3.3 1.9-3.4-1-1.5-2.6-1.7-3.2-1.7-1.4-.1-2.6.8-3.3.8s-1.7-.8-2.9-.8c-1.5 0-2.8.9-3.6 2.2-1.5 2.7-.4 6.6 1.1 8.8.7 1.1 1.6 2.3 2.7 2.2 1.1 0 1.5-.7 2.8-.7s1.7.7 2.9.7 1.9-1.1 2.6-2.2c.8-1.2 1.1-2.3 1.2-2.4-.1 0-2.2-.8-2.2-3.5Zm-2-6.4c.6-.7 1-1.7.9-2.7-0.9 0-1.9.6-2.5 1.3-.6.6-1.1 1.7-.9 2.6 1 .1 1.9-.5 2.5-1.2Z"/></svg><span>Apple</span></a>
+        <a class="sign-in__provider" data-social="linkedin" href={socialHandoffUrl}><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.7 3.2A1.7 1.7 0 0 0 3 4.9v14.2a1.7 1.7 0 0 0 1.7 1.7h14.6a1.7 1.7 0 0 0 1.7-1.7V4.9a1.7 1.7 0 0 0-1.7-1.7H4.7Zm1.3 6.1h2.4v8.4H6V9.3Zm1.2-3.8a1.4 1.4 0 1 1 0 2.8 1.4 1.4 0 0 1 0-2.8ZM17.9 17.7h-2.4v-4.1c0-1 0-2.2-1.4-2.2s-1.6 1.1-1.6 2.1v4.2H10V9.3h2.3v1.1h.1c.3-.6 1.1-1.3 2.3-1.3 2.5 0 2.9 1.6 2.9 3.7v4.9Z"/></svg><span>LinkedIn</span></a>
+        <button type="button" class="sign-in__provider" data-org-email-step><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M4 7.5h16v10H4z"/><path fill="none" stroke="currentColor" stroke-width="1.6" d="M4 8l8 6 8-6"/></svg><span>Continue with email</span></button>
+      </div>
+
+      <form class="sign-in__form" data-org-sign-in-form hidden novalidate>
         <label class="sign-in__field">
           <span>Email</span>
           <input
@@ -59,9 +60,9 @@ const signUpUrl = `${ARCHIVE_ORIGIN}/sign-up`
         <div class="sign-in__row">
           <label class="sign-in__remember">
             <input type="checkbox" name="remember" value="yes" checked data-org-sign-in-remember />
-            <span>Remember me</span>
+            <span>Keep me signed in</span>
           </label>
-          <a class="sign-in__helper" href={forgotPasswordUrl} rel="noopener">Forgot password</a>
+          <a class="sign-in__helper" href={forgotPasswordUrl} rel="noopener">Reset password</a>
         </div>
 
         <p class="sign-in__message sign-in__message--error" data-org-sign-in-error hidden role="alert"></p>
@@ -93,28 +94,16 @@ const signUpUrl = `${ARCHIVE_ORIGIN}/sign-up`
 
         <div class="sign-in__actions">
           <button class="sign-in__primary" type="submit" data-org-two-factor-submit>Verify code</button>
-          <button class="sign-in__secondary" type="button" data-org-two-factor-cancel>Back</button>
+          <button class="sign-in__secondary" type="button" data-org-two-factor-cancel>Cancel</button>
         </div>
       </form>
 
-      <div class="sign-in__social" data-org-sign-in-social>
-        <p class="sign-in__social-title">Or continue with</p>
-        <div class="sign-in__social-links">
-          <a class="sign-in__social-link" href={socialHandoffUrl} rel="noopener">Google, Microsoft, Apple, or LinkedIn</a>
-        </div>
-      </div>
-
-      <div class="sign-in__footer-links">
-        <a class="sign-in__secondary" href="/governance">Continue without signing in</a>
-      </div>
-
-      <p class="sign-in__foot">
-        Need an account?
-        <a href={signUpUrl} rel="noopener">Create one on Landscape Archive</a>
-      </p>
-      <p class="sign-in__interim">{FOUNDATION_HOSTING_NOTICE}</p>
       <p class="sign-in__status" data-sign-in-status hidden aria-live="polite"></p>
     </section>
+    <p class="sign-in__legal"><a href="https://landscapearchive.com.au/help">Help</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></p>
+    <p class="sign-in__outside"><a href="/governance">Continue without signing in</a></p>
+    <p class="sign-in__outside">Need an account? <a href={signUpUrl} rel="noopener">Create one on Landscape Archive</a></p>
+    <p class="sign-in__interim">{FOUNDATION_HOSTING_NOTICE}</p>
   </div>
 </BaseLayout>
 
@@ -145,12 +134,17 @@ const signUpUrl = `${ARCHIVE_ORIGIN}/sign-up`
     }
 
     var liveReturn = readLiveReturn()
-    var socialLink = document.querySelector('[data-org-sign-in-social] a')
-    if (socialLink) {
-      var start = new URL('https://landscapearchive.com.au/auth/start')
-      start.searchParams.set('return', new URL(liveReturn || '/', window.location.origin).toString())
-      socialLink.href = start.toString()
-    }
+    var orgReturn = new URL(liveReturn || '/', window.location.origin).toString()
+    var finish = new URL('https://landscapearchive.com.au/auth/finish')
+    finish.searchParams.set('return', orgReturn)
+    var wpLogin = 'https://blog.landscapearchive.com.au/wp-login.php'
+    document.querySelectorAll('[data-social]').forEach(function (link) {
+      var url = new URL(wpLogin)
+      url.searchParams.set('loginSocial', link.getAttribute('data-social'))
+      url.searchParams.set('redirect', finish.toString())
+      url.searchParams.set('redirect_to', finish.toString())
+      link.href = url.toString()
+    })
 
     var signInForm = document.querySelector('[data-org-sign-in-form]')
     var twoFactorForm = document.querySelector('[data-org-two-factor-form]')
@@ -171,10 +165,14 @@ const signUpUrl = `${ARCHIVE_ORIGIN}/sign-up`
       return
     }
 
-    signInForm.querySelectorAll('.sign-in__field, .sign-in__row').forEach(function (el) {
-      el.hidden = true
-    })
-    if (signInSubmit) signInSubmit.textContent = 'Continue'
+    var providers = document.querySelector('[data-org-sign-in-social]')
+    var emailStep = document.querySelector('[data-org-email-step]')
+    function showEmailStep() {
+      if (providers) providers.hidden = true
+      signInForm.hidden = false
+      if (emailInput) emailInput.focus()
+    }
+    if (emailStep) emailStep.addEventListener('click', showEmailStep)
 
     var challengeToken = ''
     var rememberMe = true
@@ -207,7 +205,7 @@ const signUpUrl = `${ARCHIVE_ORIGIN}/sign-up`
       signInForm.hidden = false
       twoFactorForm.hidden = true
       if (socialBlock) {
-        socialBlock.hidden = false
+        socialBlock.hidden = true
       }
       challengeToken = ''
       showError(twoFactorError, '')
@@ -281,7 +279,26 @@ const signUpUrl = `${ARCHIVE_ORIGIN}/sign-up`
 
     signInForm.addEventListener('submit', function (event) {
       event.preventDefault()
-      window.location.assign(authStartUrl())
+      showError(signInError, '')
+      rememberMe = rememberInput ? rememberInput.checked : true
+      setSubmitting(signInSubmit, true, 'Sign in', 'Signing in…')
+      postSignIn(buildPayload()).then(function (result) {
+        var body = result.body || {}
+        if (body.requiresTwoFactor && body.challengeToken) {
+          challengeToken = body.challengeToken
+          showTwoFactorStep(body.message)
+          return
+        }
+        if (!result.response.ok || body.ok === false) {
+          showError(signInError, body.error || body.message || 'Email or password was not recognised.')
+          return
+        }
+        completeSignIn()
+      }).catch(function () {
+        showError(signInError, 'Sign-in could not finish. Try again.')
+      }).finally(function () {
+        setSubmitting(signInSubmit, false, 'Sign in', 'Signing in…')
+      })
     })
 
     twoFactorForm.addEventListener('submit', function (event) {
@@ -498,5 +515,184 @@ const signUpUrl = `${ARCHIVE_ORIGIN}/sign-up`
     margin: 1rem 0 0;
     font-size: 0.92rem;
     color: var(--accent-strong);
+  }
+</style>
+
+<style is:global>
+  body:has(.sign-in) {
+    background: #f7f6f2 !important;
+    color: #1c1a17 !important;
+    font-family: Poppins, var(--font-sans), sans-serif !important;
+  }
+  body:has(.sign-in) .site-footer,
+  body:has(.sign-in) .la-ledger {
+    display: none !important;
+  }
+  body:has(.sign-in) .sign-in__intro {
+    text-align: center;
+  }
+  body:has(.sign-in) .sign-in__lead {
+    color: #d4d4d0 !important;
+    font-size: 14px !important;
+    text-align: center;
+    margin: 8px 0 0;
+  }
+  body:has(.sign-in) .sign-in__panel,
+  body:has(.sign-in) .sign-in__panel h1,
+  body:has(.sign-in) .sign-in__lead,
+  body:has(.sign-in) .sign-in__provider {
+    font-family: Poppins, sans-serif !important;
+  }
+  body:has(.sign-in) .sign-in__panel h1 {
+    margin: 0;
+    text-align: center;
+    color: #f2f2f0;
+    font-size: 28px;
+    font-weight: 600;
+  }
+  body:has(.sign-in) .sign-in__outside,
+  body:has(.sign-in) .sign-in__interim {
+    width: min(400px, calc(100% - 32px));
+    margin: 12px auto;
+    color: #4a443f;
+    font-size: 14px;
+    line-height: 1.45;
+    text-align: center;
+  }
+  body:has(.sign-in) .sign-in__outside a {
+    color: #1c1a17;
+  }
+  body:has(.sign-in) .sign-in__mark {
+    display: block;
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 16px;
+  }
+  body:has(.sign-in) .sign-in__back {
+    position: absolute;
+    top: 14px;
+    left: 16px;
+    min-height: 0 !important;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #d4d4d0;
+    font: 400 13px/1 Poppins, sans-serif;
+    cursor: pointer;
+  }
+  body:has(.sign-in) .sign-in__providers[hidden],
+  body:has(.sign-in) .sign-in__form[hidden],
+  body:has(.sign-in) .sign-in__back[hidden] {
+    display: none !important;
+  }
+  body:has(.sign-in) .sign-in__providers {
+    display: grid;
+    gap: 10px;
+    margin-top: 28px;
+  }
+  body:has(.sign-in) .sign-in__provider svg {
+    position: absolute;
+    left: 14px;
+    width: 18px;
+    height: 18px;
+  }
+  body:has(.sign-in) .sign-in__provider {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 44px;
+    min-height: 44px;
+    padding: 0 16px;
+    box-sizing: border-box;
+    border: 1px solid #2a2a2a;
+    border-radius: 8px;
+    background: #141414;
+    color: #f2f2f0;
+    font: 500 14px/1 Poppins, sans-serif;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  body:has(.sign-in) .sign-in__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  body:has(.sign-in) .sign-in__remember input {
+    accent-color: #cef1f2;
+    width: 16px;
+    height: 16px;
+    min-height: 0;
+  }
+  body:has(.sign-in) .sign-in__field input::placeholder {
+    color: #8d8d8a;
+  }
+  body:has(.sign-in) .sign-in__primary {
+    width: 100%;
+  }
+  body:has(.sign-in) .sign-in__field,
+  body:has(.sign-in) .sign-in__social-title,
+  body:has(.sign-in) .sign-in__remember,
+  body:has(.sign-in) .sign-in__helper {
+    color: #d4d4d0 !important;
+    font-size: 13px !important;
+  }
+  body:has(.sign-in) .sign-in__social-link,
+  body:has(.sign-in) button,
+  body:has(.sign-in) .sign-in__primary {
+    text-decoration: none !important;
+  }
+  body:has(.sign-in) .sign-in__legal {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin: 8px auto 28px;
+    font-size: 14px;
+  }
+  body:has(.sign-in) .sign-in__legal a {
+    color: #4a443f;
+    text-decoration: none;
+  }
+  body:has(.sign-in) .sign-in__panel,
+  body:has(.sign-in) .sign-in {
+    background: transparent;
+    color: #f2f2f0;
+  }
+  body:has(.sign-in) .sign-in__panel {
+    position: relative;
+    width: min(400px, calc(100% - 32px));
+    margin: 24px auto 8px;
+    background: #181818;
+    border: 1px solid #2a2a2a;
+    border-radius: 12px;
+    padding: 32px;
+    box-sizing: border-box;
+  }
+  body:has(.sign-in) input,
+  body:has(.sign-in) button {
+    min-height: 44px;
+  }
+  body:has(.sign-in) .sign-in__field input {
+    background: #131313 !important;
+    color: #f2f2f0 !important;
+    border: 1px solid #2a2a2a !important;
+  }
+  body:has(.sign-in) .sign-in__primary {
+    background: #f2f2f0 !important;
+    color: #131313 !important;
+    border-color: #f2f2f0 !important;
+  }
+  body:has(.sign-in) a:focus-visible,
+  body:has(.sign-in) button:focus-visible,
+  body:has(.sign-in) input:focus-visible {
+    outline: 2px solid #f2f2f0;
+    outline-offset: 2px;
+  }
+  .la-ledger {
+    margin: 0;
+    color: #a8a8a4;
+    font: 400 13px/1.4 Poppins, sans-serif;
   }
 </style>
