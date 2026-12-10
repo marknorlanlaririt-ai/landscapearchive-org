@@ -5,6 +5,20 @@
 
 const NOTES = [
   {
+    slug: 'the-12-days-of-christmas',
+    en: {
+      title: 'The 12 days of Christmas',
+      dek: ''
+    }
+  },
+  {
+    slug: 'secrets-and-variables-part-two',
+    en: {
+      title: 'Secrets and variables, part two',
+      dek: ''
+    }
+  },
+  {
     slug: 'secrets-and-variables',
     en: {
       title: 'Secrets and variables',

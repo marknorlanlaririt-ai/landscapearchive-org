@@ -8,6 +8,7 @@ import { SCHEMA_PORTAL_URL } from './site.js'
 import { TLAVIS_DISPLAY_ID, TLAVIS_PATH } from './tlaVis.js'
 import { ALGORITHM_OF_PLANTS_NOTE } from './fieldNoteAlgorithmOfPlants.js'
 import { EVERMORE_NOTE } from './fieldNoteEvermore.js'
+import { TWELVE_DAYS_NOTE } from './fieldNoteTwelveDays.js'
 import { FEARLESS_NOTE } from './fieldNoteFearless.js'
 import { NATURE_VERSUS_NURTURE_NOTE } from './fieldNoteNatureVersusNurture.js'
 
@@ -76,6 +77,7 @@ export const FIELD_NOTES_NEXT_STEPS = Object.freeze({
       ]
 })
 export const FIELD_NOTES = Object.freeze([
+  TWELVE_DAYS_NOTE,
   EVERMORE_NOTE,
   FEARLESS_NOTE,
   NATURE_VERSUS_NURTURE_NOTE,
@@ -178,6 +180,64 @@ export const FIELD_NOTES = Object.freeze([
           'To visualise a landscape is to insist that a place can be held in the mind before it is held in the ground: shade before the tree is tall, water before the swale is cut, a community of plants before the first season proves them. That power is easy to misuse when it becomes spectacle. It is also a form of mercy when it is done honestly: when the drawing admits what is uncertain, when the model cites its sources, when the image does not erase the living thing it claims to show.',
           'For someone who was unseen, visualisation can mean something more intimate. It is the right to picture a life that is not only the corridor: a wider ground, a safer edge, a future room in which your name can appear without apology. Landscape practice, at its best, trains that capacity in public: we learn to see what is already there, to imagine what could be tended, and to leave a record so the next person is not asked to start from silence.',
           'The prayer, then, is simple. May what was hidden be nameable. May fear loosen its map. May control lose its costume of care. May we visualise places, and lives, with enough truth that letting go becomes possible, and enough care that what we release can still grow.'
+        ]
+      }
+    ]
+  },
+  {
+    slug: 'secrets-and-variables-part-two',
+    status: 'published',
+    title: 'Secrets and variables, part two',
+    dek: '',
+    author: FOUNDATION_AUTHOR_NAME,
+    date: '2026-12-10',
+    readingTime: '1 min',
+    topics: ['Culture'],
+    legalNote: 'This Field Note is Foundation commentary. It is not legal commentary.',
+    sections: [
+      {
+        heading: '',
+        bullets: [
+          'TOKEN_QX_Gd=MVvYk0xNMqal8NcWjD0lQPNeh2OmvDGm',
+          'VAR_NM_lA=lAoQ3ZVVB1noAUOdJyIpraRIYVg4DbmM',
+          'KEY_HZ_69=BFaldCC60fKkRijfF58V4FAt6MK3jNEk',
+          'AUTH_JP_pv=fdwZgaA8zw8G9bYarA5IVw40QgVSWg1P',
+          'SIG_WK_Xw=2gpwh7Rri1M2vGKOnZWb5652BbQPHnHT',
+          'CRED_LM_eW=0DDeLVYmDl2IKkWswxKwULM8i9RH7zLO',
+          'HASH_YR_xn=ixy8PUqKf2KB9R0h16JDtOlSW6Vn831r',
+          'SEED_BT_GK=iFioiv8SFNHYyWUINStEcSUzfHos1GLC',
+          'CODE_VF_O5=e9pzFfsqhUhfawqP4mUaUqoUz69qWnme',
+          'PASS_DG_4S=3dqq9vJy4MWKklCUPGULvw2t9PpF0RT0'
+        ]
+      },
+      {
+        heading: '',
+        bullets: [
+          'TOKEN_QX_Rl=ZaY9IfQb1C1MXM99wWTUwVH7Y0lL8Hzt',
+          'VAR_NM_e1=FwYR5QurXX1CABwxY9HxsJfcxhph6Ege',
+          'KEY_HZ_N2=oTPNT7kYgj4WZgo2ixlxF2YmYxQKaUkY',
+          'AUTH_JP_DG=3HkGpHrvDRi0eJM7bCmJ9BjYnTqsk8uW',
+          'SIG_WK_x3=5zZYZrKpN61lrl1b1VM1Y4CB3QBc2B9X',
+          'CRED_LM_8U=oHSPO37BDrADHy4HJl1ZCLmn60PttWkH',
+          'HASH_YR_dU=YYA1LUzEFBfC55sCpWUgz3ktseXxtxFJ',
+          'SEED_BT_Xi=HibI44FgCcuhd3YLZ9mrXutlnJQ4dxr6',
+          'CODE_VF_Vp=NgPd1yUwqFviSWIj1gqq8AtEhXPqYQ5Z',
+          'PASS_DG_8g=1kKBIA1KX2OhN6I7ptBwG85o42JHgQyt'
+        ]
+      },
+      {
+        heading: '',
+        bullets: [
+          'TOKEN_QX_ab=WeqHBv1nazvx6j0DZsKGmZOwJZA0qMRw',
+          'VAR_NM_Xm=AhWBuiNEEM7rvrvJAX8eQygvEUGGEWNy',
+          'KEY_HZ_AB=N6lzSyZF1zkNtz2aVkD5qkuHOQOcDiuX',
+          'AUTH_JP_Bb=KfncszXiMKG4trHirs0kdCngAObjf6DZ',
+          'SIG_WK_6h=cYnpJzTxJHrZN6V306PW0ilGYMo3f12u',
+          'CRED_LM_hW=U8iXTIe7caO9ISCdoCG8k1qxEahBgRET',
+          'HASH_YR_OJ=37akaRsCMMHyEQ4lTjIf5m5K0ta0PTyp',
+          'SEED_BT_7n=tpX9BM0oEhz5mr5L0uuNO5YjYwBcMaYI',
+          'CODE_VF_eP=50514dalUPetUf00PdDral2MoHMPU3HL',
+          'PASS_DG_P8=SOG3jgdAH4Dj1IveCQxYfQQg6FBda848'
         ]
       }
     ]

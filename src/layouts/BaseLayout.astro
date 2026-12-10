@@ -173,6 +173,23 @@ const structuredData = [orgJsonLd, websiteJsonLd, webPageJsonLd].filter(Boolean)
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} is:inline />
   </head>
   <body>
+    <div id="tla-boot" aria-hidden="true">
+      <object data="/brand/tla-r23-20261204/loader/tla-r23-loader.svg?v=20261211" type="image/svg+xml" width="112" height="112" tabindex="-1"></object>
+    </div>
+    <style is:inline>
+      #tla-boot{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:#131313}
+      #tla-boot object{width:112px;height:112px;border:0;pointer-events:none}
+    </style>
+    <script is:inline>
+      (function () {
+        function clearBoot() {
+          var node = document.getElementById('tla-boot');
+          if (node) node.remove();
+        }
+        if (document.readyState === 'complete') clearBoot();
+        else window.addEventListener('load', clearBoot);
+      })();
+    </script>
     <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
     <SiteHeader activePath={path} />
     {showDraftBanner && <DraftBanner />}
@@ -242,5 +259,6 @@ const structuredData = [orgJsonLd, websiteJsonLd, webPageJsonLd].filter(Boolean)
         left: 0;
       }
     </style>
+    <script src="/la-account-chip.js" defer></script>
   </body>
 </html>

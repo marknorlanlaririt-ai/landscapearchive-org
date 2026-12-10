@@ -66,6 +66,11 @@ const articleJsonLd = {
   <article class="page essay">
     <div class="essay__head prose">
       <p class="eyebrow"><a class="essay__back" href="/articles">Field Notes</a></p>
+      {
+        article.slug === 'secrets-and-variables-part-two' ? (
+          <p class="essay__part"><a href="/articles/secrets-and-variables">Part one</a></p>
+        ) : null
+      }
       <h1 class:list={[{ 'essay__title--italic': Boolean(article.titleItalic) }]}>{article.title}</h1>
       {
         dekParagraphs.length ? (
@@ -160,6 +165,17 @@ const articleJsonLd = {
   }
 
   .essay__back {
+    color: var(--accent-strong);
+    text-decoration: none;
+  }
+
+  .essay__part {
+    margin: 0 0 0.35rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+  }
+
+  .essay__part a {
     color: var(--accent-strong);
     text-decoration: none;
   }

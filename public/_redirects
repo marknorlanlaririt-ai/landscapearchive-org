@@ -14,6 +14,16 @@
 /articles/ai-data-infrastructure-and-landscape-architecture /articles 301
 /articles/from-a-room-to-a-person-founders-parentification-end-game /articles 301
 
+# October note. This address opens that article.
+/field-notes/secrets-and-variables /articles/secrets-and-variables 301
+/field-notes/secrets-and-variables/ /articles/secrets-and-variables 301
+
+# Part two is its own page. The trailing-slash URL serves it without a redirect.
+/field-notes/secrets-and-variables-part-two/ /field-notes/secrets-and-variables-part-two 200
+
+# Twelve days is its own page. The trailing-slash URL serves it without a redirect.
+/field-notes/the-12-days-of-christmas/ /field-notes/the-12-days-of-christmas 200
+
 # Composition gap note moved from standards stub to Field Note
 /standards/composition /articles/above-the-record-and-the-plant 301
 /docs/TLA_COMP_WORKING_DRAFT.md /articles/above-the-record-and-the-plant 301

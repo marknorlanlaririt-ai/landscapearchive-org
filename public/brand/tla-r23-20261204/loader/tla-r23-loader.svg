@@ -1,41 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024.000 1024.000" fill="none">
   <style>
-    #t, #a, #shelf {
-      transform-box: fill-box;
-    }
-    #t {
-      transform-origin: 50% 50%;
-      animation: tla-t 2.60s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-    }
-    #a {
-      transform-origin: 50% 100%;
-      animation: tla-a 2.60s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-    }
-    #shelf {
-      transform-origin: 50% 0%;
-      animation: tla-shelf 2.60s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-    }
+    #t, #a, #shelf { transform-box: fill-box; }
+    #t { animation: tla-t 2.8s ease-in-out infinite; }
+    #a { animation: tla-a 2.8s ease-in-out infinite; }
+    #shelf { animation: tla-shelf 2.8s ease-in-out infinite; }
     @keyframes tla-t {
-      0% { opacity: 0; transform: translateY(-4%); }
-      25.00% { opacity: 1; transform: translateY(0); }
-      82.69% { opacity: 1; transform: translateY(0); }
-      98.08% { opacity: 0; transform: translateY(0); }
-      100% { opacity: 0; transform: translateY(0); }
+      0% { opacity: 0; transform: translate(12.3%, 8%); }
+      42% { opacity: 1; transform: none; }
+      72% { opacity: 1; transform: none; }
+      100% { opacity: 0; transform: translate(12.3%, 8%); }
     }
     @keyframes tla-a {
-      0%, 15.38% { opacity: 0; transform: translateY(8%); }
-      44.23% { opacity: 1; transform: translateY(0); }
-      82.69% { opacity: 1; transform: translateY(0); }
-      98.08% { opacity: 0; transform: translateY(0); }
-      100% { opacity: 0; transform: translateY(0); }
+      0%, 14% { opacity: 0; transform: translate(-24.2%, -7%); }
+      52% { opacity: 1; transform: none; }
+      72% { opacity: 1; transform: none; }
+      100% { opacity: 0; transform: translate(-24.2%, -7%); }
     }
     @keyframes tla-shelf {
-      0%, 40.38% { opacity: 0; transform: scaleY(0); }
-      69.23% { opacity: 1; transform: scaleY(1); }
-      82.69% { opacity: 1; transform: scaleY(1); }
-      98.08% { opacity: 0; transform: scaleY(1); }
-      100% { opacity: 0; transform: scaleY(1); }
+      0%, 28% { opacity: 0; }
+      62% { opacity: 1; }
+      72% { opacity: 1; }
+      100% { opacity: 0; }
     }
     @media (prefers-reduced-motion: reduce) {
       #t, #a, #shelf {

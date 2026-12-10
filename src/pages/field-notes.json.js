@@ -13,7 +13,9 @@ import {
  */
 
 function mapArticle(article) {
-  const path = `/articles/${article.slug}`
+  const path = article.slug === 'the-12-days-of-christmas'
+    ? '/field-notes/the-12-days-of-christmas'
+    : `/articles/${article.slug}`
   return {
     slug: article.slug,
     title: article.title,

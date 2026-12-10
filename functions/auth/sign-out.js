@@ -1,8 +1,21 @@
 /**
- * Clear the Foundation cookie, then clear the Archive cookie on the auth host.
+ * Clear the Foundation cookie, then clear the other two sites.
  */
 
 const ORG_HOSTS = new Set(['landscapearchive.org', 'www.landscapearchive.org'])
+const ALLOWED = new Set([
+  'https://landscapearchive.com.au',
+  'https://www.landscapearchive.com.au',
+  'https://landscapearchive.org',
+  'https://www.landscapearchive.org',
+  'https://archivestudioplus.com',
+  'https://www.archivestudioplus.com'
+])
+const CHAIN = [
+  ['studio', 'https://archivestudioplus.com/auth/sign-out'],
+  ['org', 'https://landscapearchive.org/auth/sign-out'],
+  ['comau', 'https://landscapearchive.com.au/auth/sign-out']
+]
 
 function publicOrigin(request) {
   try {
@@ -20,12 +33,37 @@ function publicOrigin(request) {
   return `https://${host}`
 }
 
+function safeReturn(raw, fallback) {
+  try {
+    const url = new URL(String(raw || ''))
+    if (url.protocol === 'https:' && ALLOWED.has(url.origin)) return url.toString()
+  } catch {
+    // Use the fallback.
+  }
+  return fallback
+}
+
 async function onRequest(context) {
   const origin = publicOrigin(context.request)
-  const next = new URL('https://landscapearchive.com.au/auth/sign-out')
-  next.searchParams.set('return', `${origin}/`)
+  const url = new URL(context.request.url)
+  const via = new Set(
+    String(url.searchParams.get('via') || '')
+      .split(',')
+      .map((item) => item.trim())
+      .filter(Boolean)
+  )
+  via.add('org')
+  const returnHref = safeReturn(url.searchParams.get('return') || '', `${origin}/`)
+  const next = CHAIN.find(([id]) => !via.has(id))
+  let location = returnHref
+  if (next) {
+    const dest = new URL(next[1])
+    dest.searchParams.set('return', returnHref)
+    dest.searchParams.set('via', [...via].join(','))
+    location = dest.toString()
+  }
   const headers = new Headers({
-    location: next.toString(),
+    location,
     'cache-control': 'no-store',
     'referrer-policy': 'no-referrer'
   })

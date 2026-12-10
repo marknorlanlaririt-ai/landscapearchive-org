@@ -1,0 +1,244 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import {
+  FIELD_NOTES_NEXT_STEPS,
+  formatArticleDate,
+  getArticle
+} from '../../data/articles.js'
+import { SCHEMA_PORTAL_URL, SITE_ORIGIN } from '../../data/site.js'
+import { fieldNoteDekParagraphs } from '../../data/fieldNoteDek.js'
+
+const article = getArticle('the-12-days-of-christmas')
+if (!article) {
+  throw new Error('The note the-12-days-of-christmas is not in src/data/articles.js')
+}
+
+const dekParagraphs = fieldNoteDekParagraphs(article)
+const sections = [
+  ...(Array.isArray(article.sections) ? article.sections : []),
+  ...(article.omitNextSteps ? [] : [article.nextSteps || FIELD_NOTES_NEXT_STEPS])
+].filter(Boolean)
+
+const articlePath = '/field-notes/the-12-days-of-christmas'
+const articleUrl = new URL(articlePath, Astro.site ?? SITE_ORIGIN).toString()
+
+const ogImageUrl = new URL('/og-foundation.png', Astro.site ?? 'https://landscapearchive.org').toString()
+const isPersonAuthor = /\s/.test(String(article.author || '').trim())
+const articleJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: article.title,
+  description: article.dek || article.title,
+  url: articleUrl,
+  mainEntityOfPage: articleUrl,
+  datePublished: article.date,
+  dateModified: article.date,
+  image: [ogImageUrl],
+  author: isPersonAuthor
+    ? { '@type': 'Person', name: article.author }
+    : { '@type': 'Organization', name: article.author },
+  isAccessibleForFree: true,
+  ...(Array.isArray(article.topics) && article.topics.length
+    ? { articleSection: article.topics[0], keywords: article.topics.join(', ') }
+    : {}),
+  publisher: {
+    '@type': 'Organization',
+    name: 'The Landscape Archive Foundation',
+    logo: {
+      '@type': 'ImageObject',
+      url: new URL('/tla-foundation-mark.svg', Astro.site ?? 'https://landscapearchive.org').toString()
+    }
+  }
+}
+---
+
+<BaseLayout
+  title={article.title}
+  description={article.dek || article.title}
+  path={articlePath}
+  ogType="article"
+  articlePublishedTime={article.date}
+  articleAuthor={article.author}
+>
+  <article class="page essay">
+    <div class="essay__head prose">
+      <p class="eyebrow"><a class="essay__back" href="/articles">Field Notes</a></p>
+      <h1 class:list={[{ 'essay__title--italic': Boolean(article.titleItalic) }]}>{article.title}</h1>
+      {
+        dekParagraphs.length ? (
+          <div class="essay__dek">
+            {dekParagraphs.map((part) =>
+              part.italic ? (
+                <p>
+                  <em>{part.text}</em>
+                </p>
+              ) : (
+                <p>{part.text}</p>
+              )
+            )}
+          </div>
+        ) : article.dek ? (
+          <p class="essay__dek">{article.dek}</p>
+        ) : null
+      }
+      <p class="essay__byline">
+        {article.author} · {formatArticleDate(article.date)}
+        {article.readingTime && <span> · {article.readingTime}</span>}
+      </p>
+      {
+        article.topics && (
+          <div class="essay__topics">
+            {article.topics.map((topic) => <span class="essay__topic">{topic}</span>)}
+          </div>
+        )
+      }
+    </div>
+
+    <div class="essay__body">
+      {
+        article.legalNote && <p class="essay__legal-note">{article.legalNote}</p>
+      }
+      {
+        sections.map((section) => {
+          const actions = (section.actions || []).filter((action) => action?.href && action?.label)
+          return (
+            <section class="section-block" id={section.id || undefined}>
+              <div class="prose">
+                {section.heading ? <h2>{section.heading}</h2> : null}
+                {(section.paragraphs || []).map((paragraph) => <p set:html={paragraph} />)}
+                {section.bullets?.length ? (
+                  <ul class="bullet-list">
+                    {section.bullets.map((item) => <li set:html={item} />)}
+                  </ul>
+                ) : null}
+                {actions.length ? (
+                  <p>
+                    {actions.map((action, index) => (
+                      <>
+                        {index > 0 ? ' ' : null}
+                        <a
+                          href={action.href}
+                          target={action.external ? '_blank' : undefined}
+                          rel={action.external ? 'noopener noreferrer' : undefined}
+                        >
+                          {action.label}
+                        </a>
+                      </>
+                    ))}
+                  </p>
+                ) : null}
+              </div>
+            </section>
+          )
+        })
+      }
+    </div>
+
+    <footer class="essay__foot">
+      <p>
+        Open grammar (
+        <a href={`${SCHEMA_PORTAL_URL}/dictionary`} rel="noopener">field dictionary</a>
+        ) remains publicly citable.
+      </p>
+      <p><a href="/articles">← All Field Notes</a></p>
+    </footer>
+  </article>
+
+  <script type="application/ld+json" set:html={JSON.stringify(articleJsonLd)} is:inline />
+</BaseLayout>
+
+<style>
+  .essay {
+    max-width: 46rem;
+  }
+
+  .essay__head {
+    padding-block: clamp(2.6rem, 6vw, 4rem) 0.5rem;
+  }
+
+  .essay__back {
+    color: var(--accent-strong);
+    text-decoration: none;
+  }
+
+  .essay__part {
+    margin: 0 0 0.35rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+  }
+
+  .essay__part a {
+    color: var(--accent-strong);
+    text-decoration: none;
+  }
+
+  .essay__title--italic {
+    font-style: italic;
+  }
+
+  .essay__dek {
+    font-size: 1.2rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    white-space: pre-line;
+  }
+
+  .essay__dek p {
+    margin: 0;
+    white-space: pre-line;
+  }
+
+  .essay__dek p + p {
+    margin-top: 1.05em;
+  }
+
+  .essay__byline {
+    font-size: 0.82rem;
+    letter-spacing: 0.03em;
+    color: var(--ink-muted);
+  }
+
+  .essay__topics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.6rem;
+  }
+
+  .essay__topic {
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-strong);
+    background: transparent;
+    padding: 0.1rem 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+  }
+
+  .essay__body {
+    margin-top: 1.4rem;
+  }
+
+  .essay__foot {
+    margin-top: 2.5rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--line-soft);
+    font-size: 0.85rem;
+    color: var(--ink-muted);
+  }
+
+  :global(.essay__legal-note) {
+    font-size: 0.82rem;
+    line-height: 1.55;
+    padding: 0.85rem 1rem;
+    margin-bottom: 1rem;
+    border: 1px solid var(--line-soft);
+    border-radius: var(--radius-sm);
+    background: var(--paper-raised);
+  }
+
+  .essay__foot a {
+    color: var(--accent-strong);
+  }
+</style>

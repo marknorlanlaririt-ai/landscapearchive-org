@@ -284,9 +284,9 @@ async function main() {
     const pass =
       !feed.error
       && feed.status === 200
-      && count === 27
+      && count === 29
       && Array.isArray(articles)
-      && articles.length === 27
+      && articles.length === 29
       && hasTitles
       && !leaksEssay
       && !withdrawn
@@ -299,6 +299,66 @@ async function main() {
         : pass
           ? `HTTP 200 · count ${count}`
           : `HTTP ${feed.status || 0} · count=${count} · articles=${articles ? articles.length : 'missing'} · titles=${hasTitles} · leak=${leaksEssay} · withdrawn=${withdrawn}`
+    })
+  }
+
+  // 3c. October address opens the original article. Part two is its own page.
+  {
+    const line = 'TOKEN_QX_0S=A12Q5WKHsfSmB8jnVCaR3LmsFJrcv9ap'
+    const replica = await probe(`${base}/field-notes/secrets-and-variables/`, { redirect: 'manual' })
+    const loc = String(replica.location || '')
+    const sentToArticle = /\/articles\/secrets-and-variables\/?$/i.test(loc)
+    const pass =
+      !replica.error
+      && (replica.status === 301 || replica.status === 302)
+      && sentToArticle
+    checks.push({
+      id: 'secrets-field-notes-original',
+      label: 'GET /field-notes/secrets-and-variables/ opens the October article',
+      pass,
+      detail: replica.error
+        ? replica.error
+        : pass
+          ? `HTTP ${replica.status} · ${loc}`
+          : `Expected redirect to the October article, got HTTP ${replica.status || 0} Location=${loc || '(none)'}`
+    })
+    const partTwo = await probe(`${base}/field-notes/secrets-and-variables-part-two/`, { redirect: 'manual' })
+    const partBody = partTwo.bodyText || ''
+    const partPass =
+      !partTwo.error
+      && partTwo.status === 200
+      && !partTwo.location
+      && /Secrets and variables, part two/.test(partBody)
+      && /Part one/.test(partBody)
+      && /This Field Note is Foundation commentary\. It is not legal commentary\./.test(partBody)
+      && /Next Steps/.test(partBody)
+      && !partBody.includes(line)
+    checks.push({
+      id: 'secrets-part-two',
+      label: 'GET /field-notes/secrets-and-variables-part-two/ renders part two',
+      pass: partPass,
+      detail: partTwo.error
+        ? partTwo.error
+        : partPass
+          ? 'HTTP 200 · part two, Part one link, Next Steps'
+          : `Expected HTTP 200 part two, got HTTP ${partTwo.status || 0} Location=${partTwo.location || '(none)'}`
+    })
+    const original = await probe(`${base}/articles/secrets-and-variables`, { redirect: 'manual' })
+    const originalBody = original.bodyText || ''
+    const originalPass =
+      !original.error
+      && original.status === 200
+      && originalBody.includes(line)
+      && /Next Steps/.test(originalBody)
+    checks.push({
+      id: 'secrets-october-article',
+      label: 'GET /articles/secrets-and-variables still serves the October note',
+      pass: originalPass,
+      detail: original.error
+        ? original.error
+        : originalPass
+          ? `HTTP 200 · October body unchanged`
+          : `Expected HTTP 200 with the October body, got HTTP ${original.status || 0}`
     })
   }
 

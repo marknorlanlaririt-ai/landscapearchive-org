@@ -1,35 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024.000 1024.000" fill="none">
   <style>
-    #t, #a, #shelf {
-      transform-box: fill-box;
-    }
-    #t {
-      transform-origin: 50% 50%;
-      animation: tla-t 2.20s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-    #a {
-      transform-origin: 50% 100%;
-      animation: tla-a 2.20s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-    #shelf {
-      transform-origin: 50% 0%;
-      animation: tla-shelf 2.20s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
+    #t, #a, #shelf { transform-box: fill-box; }
+    #t { animation: tla-t 2.4s ease-in-out forwards; }
+    #a { animation: tla-a 2.4s ease-in-out forwards; }
+    #shelf { animation: tla-shelf 2.4s ease-in-out forwards; }
     @keyframes tla-t {
-      0% { opacity: 0; transform: translateY(-4%); }
-      29.55% { opacity: 1; transform: translateY(0); }
-      100% { opacity: 1; transform: translateY(0); }
+      0% { opacity: 0; transform: translate(12.3%, 8%); }
+      50% { opacity: 1; transform: none; }
+      100% { opacity: 1; transform: none; }
     }
     @keyframes tla-a {
-      0%, 18.18% { opacity: 0; transform: translateY(8%); }
-      52.27% { opacity: 1; transform: translateY(0); }
-      100% { opacity: 1; transform: translateY(0); }
+      0%, 16% { opacity: 0; transform: translate(-24.2%, -7%); }
+      62% { opacity: 1; transform: none; }
+      100% { opacity: 1; transform: none; }
     }
     @keyframes tla-shelf {
-      0%, 47.73% { opacity: 0; transform: scaleY(0); }
-      81.82% { opacity: 1; transform: scaleY(1); }
-      100% { opacity: 1; transform: scaleY(1); }
+      0%, 32% { opacity: 0; }
+      74% { opacity: 1; }
+      100% { opacity: 1; }
     }
     @media (prefers-reduced-motion: reduce) {
       #t, #a, #shelf {

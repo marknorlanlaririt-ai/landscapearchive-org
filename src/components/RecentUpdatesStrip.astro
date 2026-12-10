@@ -29,7 +29,7 @@ const fieldNotes = fieldNotesAsPublicUpdates()
               <li class="updates-strip__item">
                 <time class="updates-strip__date" datetime={item.date}>{formatShortDate(item.date)}</time>
                 <h3 class="updates-strip__item-title">
-                  <a class="updates-strip__link" href={item.href}>
+                  <a class:list={['updates-strip__link', { 'updates-strip__link--italic': item.titleItalic }]} href={item.href}>
                     {item.title}
                   </a>
                 </h3>
@@ -169,6 +169,10 @@ const fieldNotes = fieldNotesAsPublicUpdates()
   .updates-strip__link {
     color: var(--ink);
     text-decoration: none;
+  }
+
+  .updates-strip__link--italic {
+    font-style: italic;
   }
 
   .updates-strip__link:hover {

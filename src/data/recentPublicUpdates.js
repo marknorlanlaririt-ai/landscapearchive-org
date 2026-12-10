@@ -227,7 +227,12 @@ export function fieldNotesAsPublicUpdates(limit = FIELD_NOTES_IN_UPDATES_LIMIT) 
         date: note.date,
         title: note.title,
         summary: String(note.dek || '').replace(/\s+/g, ' ').trim(),
-        href: `/articles/${note.slug}`,
+        href: note.slug === 'the-12-days-of-christmas'
+          ? '/field-notes/the-12-days-of-christmas'
+          : note.slug === 'secrets-and-variables-part-two'
+            ? '/field-notes/secrets-and-variables-part-two'
+            : `/articles/${note.slug}`,
+        titleItalic: note.slug === 'the-12-days-of-christmas',
         kind: 'field-note'
       }))
   )

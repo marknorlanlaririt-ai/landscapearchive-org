@@ -6,6 +6,22 @@ import {
   formatArticleDate
 } from '../data/articles.js'
 import { fieldNoteDekParagraphs } from '../data/fieldNoteDek.js'
+
+function publishedNoteHref(article) {
+  if (article.slug === 'the-12-days-of-christmas') return '/field-notes/the-12-days-of-christmas'
+  if (article.slug === 'secrets-and-variables-part-two') return '/field-notes/secrets-and-variables-part-two'
+  return `/articles/${article.slug}`
+}
+
+/** Newest first, same date order as the homepage strip. Same day keeps source order. */
+const publishedNotes = [...PUBLISHED_FIELD_NOTES]
+  .map((article, index) => ({ article, index }))
+  .sort((a, b) => {
+    const byDate = String(b.article.date).localeCompare(String(a.article.date))
+    if (byDate !== 0) return byDate
+    return a.index - b.index
+  })
+  .map(({ article }) => article)
 ---
 
 <BaseLayout
@@ -24,9 +40,9 @@ import { fieldNoteDekParagraphs } from '../data/fieldNoteDek.js'
     </div>
 
     {
-      PUBLISHED_FIELD_NOTES.length > 0 && (
+      publishedNotes.length > 0 && (
         <section class="fieldnotes__list" aria-label="Published essays">
-          {PUBLISHED_FIELD_NOTES.map((article) => {
+          {publishedNotes.map((article) => {
             const dekParts = fieldNoteDekParagraphs(article)
             return (
             <article class="note-card">
@@ -34,7 +50,10 @@ import { fieldNoteDekParagraphs } from '../data/fieldNoteDek.js'
                 {article.topics?.map((topic) => <span class="note-card__topic">{topic}</span>)}
               </div>
               <h2 class:list={['note-card__title', { 'note-card__title--italic': article.titleItalic }]}>
-                <a href={`/articles/${article.slug}`} data-i18n={`fn.${article.slug}.title`}>{article.title}</a>
+                <a
+                  href={publishedNoteHref(article)}
+                  data-i18n={`fn.${article.slug}.title`}
+                >{article.title}</a>
               </h2>
               {dekParts.length ? (
                 <div class="note-card__dek">

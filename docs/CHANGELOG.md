@@ -1,4 +1,142 @@
-﻿## 2026-12-10 - Field Notes readable without sign-in
+﻿## 2026-12-10 - The 12 days of Christmas
+
+**Scope:** foundation, field-notes
+**Status:** done
+
+### Did
+- Added the Field Note “The 12 days of Christmas”, dated 10 December 2026, Culture, 1 min, empty dek, italic title.
+- Body is the one sentence Mark supplied. No dek and no Next Steps, matching the short notes that omit that close. The usual page footer stays.
+- `/field-notes/the-12-days-of-christmas/` renders the note. It is first on `/articles` (same day as part two, earlier in source order) and on the homepage strip.
+
+### Why
+Mark asked for this note on the Foundation site, listed with the other Field Notes and readable without sign-in.
+
+### Files touched
+- `src/data/fieldNoteTwelveDays.js`
+- `src/data/articles.js`
+- `src/pages/field-notes/the-12-days-of-christmas.astro`
+- `src/pages/articles.astro`
+- `src/pages/field-notes.json.js`
+- `src/data/recentPublicUpdates.js`
+- `src/components/RecentUpdatesStrip.astro`
+- `src/i18n/fieldNotesChrome.js`
+- `public/_redirects`
+- `scripts/smoke-org.mjs`
+
+### Follow-ups / blockers
+- Production Pages `e14bf7fb-8167-4e85-a5ef-7661e63111a6`. Rollback: `node C:\Users\larir\TLA-automation\briefs\pages-rollback.mjs landscapearchive-org 30e55f22-5521-4e22-a627-481ab19b390b`
+- No DNS, Access, Stripe, or secret changes. No m-laririt-m deploy.
+
+### Links
+- https://landscapearchive.org/field-notes/the-12-days-of-christmas/
+
+## 2026-12-10 - Field Notes list newest first
+
+**Scope:** foundation, field-notes
+**Status:** done
+
+### Did
+- `/articles` now lists published notes newest first, the same date order as the homepage strip. Same-day notes keep their source order.
+- “Secrets and variables, part two” (10 December 2026) is the first card. The October note stays at its October date. No note was dropped. Bodies, titles, and sign-in were not changed.
+
+### Why
+The card was already in the page, directly above the October note, because the list followed source order. A 10 December note therefore sat under “The prayer.” (31 October). The homepage sorts by date, so it showed there. Mark looks at the top of `/articles` and did not see it.
+
+### Files touched
+- `src/pages/articles.astro`
+
+### Follow-ups / blockers
+- Production Pages `30e55f22-5521-4e22-a627-481ab19b390b`. Rollback: `node C:\Users\larir\TLA-automation\briefs\pages-rollback.mjs landscapearchive-org 5a6dabff-0829-4df0-86e2-8799da39240d`
+- No DNS, Access, Stripe, or secret changes. No m-laririt-m deploy.
+
+### Links
+- https://landscapearchive.org/articles
+
+## 2026-12-10 - Secrets and variables, part two
+
+**Scope:** foundation, field-notes
+**Status:** done
+
+### Did
+- Added a separate Field Note, “Secrets and variables, part two”, dated 10 December 2026, Culture, 1 min, empty dek.
+- It uses the same commentary line and Next Steps as the October note, with 30 new made-up lines. None of those lines are copied from the October note.
+- `/field-notes/secrets-and-variables-part-two/` renders that note. `/field-notes/secrets-and-variables/` redirects to the October article. The October article body was not edited.
+- Field Notes lists both, with part two beside part one. Part two has a Part one link to the October article. Both are readable without sign-in.
+
+### Why
+Mark asked for the field-notes copy of the October note to become its own note, and for the original address to keep opening the October note.
+
+### Files touched
+- `src/data/articles.js`
+- `src/i18n/fieldNotesChrome.js`
+- `src/pages/field-notes/secrets-and-variables-part-two.astro`
+- `src/pages/articles/[slug].astro`
+- `src/pages/articles.astro`
+- `src/data/recentPublicUpdates.js`
+- `public/_redirects`
+- `scripts/smoke-org.mjs`
+
+### Follow-ups / blockers
+- Production Pages `5a6dabff-0829-4df0-86e2-8799da39240d`. Rollback: `node C:\Users\larir\TLA-automation\briefs\pages-rollback.mjs landscapearchive-org 63ad0522-2cb3-4bcc-99cd-853c0dda2db0`
+- No DNS, Access, Stripe, or secret changes. No m-laririt-m deploy.
+
+### Links
+- https://landscapearchive.org/field-notes/secrets-and-variables-part-two/
+- https://landscapearchive.org/field-notes/secrets-and-variables/
+- https://landscapearchive.org/articles/secrets-and-variables
+
+## 2026-12-10 - Secrets and variables Field Note page
+
+**Scope:** foundation, field-notes
+**Status:** done
+
+### Did
+- Rendered `/field-notes/secrets-and-variables` from the October note in `src/data/articles.js`. Title, empty dek, body, date, Culture tag, and Next Steps are that same object.
+- The Field Notes list entry links to that page. `/articles/secrets-and-variables` is unchanged.
+- Removed the redirect from the field-notes URL to `/articles/`.
+
+### Why
+Mark asked for the field-notes address to be the October note itself, not a redirect and not the Field Notes index.
+
+### Files touched
+- `src/pages/field-notes/secrets-and-variables.astro`
+- `src/pages/articles.astro`
+- `public/_redirects`
+- `scripts/smoke-org.mjs`
+
+### Follow-ups / blockers
+- Production Pages `63ad0522-2cb3-4bcc-99cd-853c0dda2db0`. Rollback: `node C:\Users\larir\TLA-automation\briefs\pages-rollback.mjs landscapearchive-org 9ae903a9-d036-49ce-958c-704c3269a0a1`
+- No DNS, Access, Stripe, or secret changes. No m-laririt-m deploy.
+
+### Links
+- https://landscapearchive.org/field-notes/secrets-and-variables/
+- https://landscapearchive.org/articles/secrets-and-variables
+
+## 2026-12-10 - Secrets and variables field-notes alias
+
+**Scope:** foundation, field-notes
+**Status:** done
+
+### Did
+- Pointed `/field-notes/secrets-and-variables` and the trailing-slash URL at the existing note `/articles/secrets-and-variables`.
+- Left the note body, dek, date, Culture tag, and Next Steps exactly as published from `src/data/articles.js`. The Field Notes list already shows that same entry.
+
+### Why
+Mark identified the live 27 October 2026 note as the original. The `/field-notes/` address was serving the homepage instead of that note.
+
+### Files touched
+- `public/_redirects`
+- `scripts/smoke-org.mjs`
+
+### Follow-ups / blockers
+- Production Pages `9ae903a9-d036-49ce-958c-704c3269a0a1`. Rollback: `node C:\Users\larir\TLA-automation\briefs\pages-rollback.mjs landscapearchive-org 5639c835-a832-43aa-8815-61e39fbb1f7a`
+- No DNS, Access, Stripe, or secret changes. No m-laririt-m deploy. Note body not rewritten.
+
+### Links
+- https://landscapearchive.org/field-notes/secrets-and-variables/
+- https://landscapearchive.org/articles/secrets-and-variables
+
+## 2026-12-10 - Field Notes readable without sign-in
 
 **Scope:** foundation, field-notes
 **Status:** done
