@@ -1,4 +1,62 @@
-﻿## 2026-12-06 - Membership links point at Studio+
+﻿## 2026-12-10 - Field Notes readable without sign-in
+
+**Scope:** foundation, field-notes
+**Status:** done
+
+### Did
+- Removed the Field Note read gate. The essay is in the page, and `/api/field-note` returns the same body without a session.
+- Removed the “Sign in to read a note” line from the Field Notes list. Sign-in still goes through https://landscapearchive.com.au/auth/start and returns to the same .org page, including www. `/auth/callback`, the session cookie, and sign-out stay.
+- Searched org, Archive, and apex-refresh history for a Secrets and variables dek or essay. None exists. The note stays the 2026-10-27 title with an empty dek and the existing fabricated key lines. No new prose was written.
+
+### Why
+Mark opened Field Notes to everyone on landscapearchive.org and asked for the earlier Secrets essay only if it was already written.
+
+### Files touched
+- `functions/api/field-note.js`
+- `functions/_lib/fieldNoteArticle.js`
+- `src/pages/articles/[slug].astro`
+- `src/pages/articles.astro`
+- `src/pages/field-notes.json.js`
+- `src/pages/sign-in.astro`
+- `src/i18n/sectionMessages.js`
+- `src/data/articles.js`
+- `src/data/fieldNoteAccess.js`
+- `src/data/foundationLegalPages.js`
+- `src/components/FieldNoteMemberGate.astro`
+- `scripts/smoke-org.mjs`
+
+### Follow-ups / blockers
+- Secrets and variables has no prose dek or essay in git. Mark needs to supply that text if the fabricated key lines are not the note he wants.
+- Production Pages `5639c835-a832-43aa-8815-61e39fbb1f7a`. Rollback: `node C:\Users\larir\TLA-automation\briefs\pages-rollback.mjs landscapearchive-org 8464c40e-078c-47d0-b62f-7fdb418c7c5c`
+- No DNS, Access, Stripe, or secret changes. No m-laririt-m deploy.
+
+### Links
+- https://landscapearchive.org/articles
+- https://landscapearchive.org/articles/secrets-and-variables
+
+## 2026-12-06 - .org sign-in returns to the same page
+
+**Scope:** foundation, auth
+**Status:** in-progress
+
+### Did
+- Sign-in links on Foundation pages go to https://landscapearchive.com.au/auth/start with the current page as the return, including www when the visitor is on www.
+- A Field Note sign-in form uses that same return instead of the old Archive org-sign-in post.
+
+### Why
+A sign-in that only opened /sign-in lost the page the person was reading, and the old form could finish on the app host.
+
+### Files touched
+- `src/layouts/BaseLayout.astro`
+- `src/pages/articles/[slug].astro`
+
+### Follow-ups / blockers
+- Confirm production id before deploy. Keep the Field Notes host-session gate.
+
+### Links
+- https://landscapearchive.org/
+
+## 2026-12-06 - Membership links point at Studio+
 
 **Scope:** foundation, membership
 **Status:** done

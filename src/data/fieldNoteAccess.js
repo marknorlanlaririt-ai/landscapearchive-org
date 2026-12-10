@@ -1,5 +1,5 @@
 /**
- * Field Note titles stay on the public index. The essay opens after sign-in.
+ * Field Note titles stay on the public index. Essays are readable without sign-in.
  * Preview helpers remain for internal card text. Do not put essay sections
  * in a public feed.
  */

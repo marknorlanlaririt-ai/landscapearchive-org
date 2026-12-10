@@ -153,6 +153,29 @@ import {
         })
     }
 
+    function verifyHostSession() {
+      return fetch('/auth/session', {
+        method: 'GET',
+        credentials: 'same-origin',
+        cache: 'no-store',
+        headers: { accept: 'application/json' }
+      })
+        .then(function (response) {
+          return response.json().catch(function () { return {} })
+        })
+        .then(function (body) {
+          if (body && body.loggedIn) {
+            var user = body.user || {}
+            applyLoggedInState(user.email || user.name || '')
+            return true
+          }
+          return false
+        })
+        .catch(function () {
+          return false
+        })
+    }
+
     function verifyArchiveSession() {
       return fetch(ARCHIVE_SESSION_VERIFY_URL, {
         method: 'GET',
@@ -177,13 +200,7 @@ import {
 
     function signOut() {
       clearStoredOrgAccess()
-      fetch(ARCHIVE_FOUNDATION_SIGN_OUT_URL, {
-        method: 'POST',
-        credentials: 'include',
-        cache: 'no-store',
-        headers: { accept: 'application/json' }
-      }).catch(function () {})
-      applyLoggedOutState()
+      window.location.assign('/auth/sign-out')
     }
 
     function bootstrapMemberAccess() {
@@ -191,6 +208,13 @@ import {
         button.addEventListener('click', signOut)
       })
 
+      verifyHostSession().then(function (loggedIn) {
+        if (loggedIn) return
+        continueBootstrap()
+      })
+    }
+
+    function continueBootstrap() {
       var currentPath = normalizePath(window.location.pathname)
       var urlParams = new URLSearchParams(window.location.search)
       var orgAccessToken = urlParams.get('la_org_access') || ''

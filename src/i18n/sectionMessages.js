@@ -24,7 +24,7 @@ export const SECTION_MESSAGES = {
       'Intended stewardship of the open landscape metadata specification: three-entity structure, Foundation Standards, standards constellation (spine + orbits), institutional asks (EBDA / ELDX), licence, and interim stewardship. Draft terms for consultation only.',
     'articles.eyebrow': 'Field Notes',
     'articles.lead':
-      'Essays from the Foundation. Titles are listed here. Sign in to read a note.'
+      'Writing from the Foundation — on shared vocabulary, definitional debate, and what open metadata means for education, economics, and honest disclosure.'
   },
   es: {
     'home.hero.title': 'Un archivo de arquitectura paisajista y una biblioteca de plantas.',
@@ -43,7 +43,7 @@ export const SECTION_MESSAGES = {
       'Custodia prevista de la especificación abierta de metadatos de paisaje: estructura de tres entidades, Foundation Standards, constelación de estándares (espina + órbitas), peticiones institucionales (EBDA / ELDX), licencia y custodia provisional. Términos en borrador solo para consulta.',
     'articles.eyebrow': 'Field Notes',
     'articles.lead':
-      'Ensayos de la Foundation. Los títulos están en esta lista. Inicie sesión para leer una nota.'
+      'Ensayos de la Foundation. Los títulos están en esta lista.'
   },
   fr: {
     'home.hero.title': 'Une archive d’architecture de paysage et une bibliothèque de plantes.',
@@ -62,7 +62,7 @@ export const SECTION_MESSAGES = {
       'Intendance prévue de la spécification ouverte des métadonnées paysagères : structure à trois entités, Foundation Standards, constellation (épine + orbites), demandes institutionnelles (EBDA / ELDX), licence et intendance provisoire. Termes en brouillon pour consultation uniquement.',
     'articles.eyebrow': 'Field Notes',
     'articles.lead':
-      'Essais de la Foundation. Les titres sont listés ici. Connectez-vous pour lire une note.'
+      'Essais de la Foundation. Les titres sont listés ici.'
   },
   de: {
     'home.hero.title': 'Ein Landschaftsarchitektur-Archiv und eine Pflanzenbibliothek.',
@@ -81,7 +81,7 @@ export const SECTION_MESSAGES = {
       'Vorgesehene Treuhänderschaft der offenen Landschafts-Metadaten-Spezifikation: Drei-Entitäten-Struktur, Foundation Standards, Standards-Konstellation (Spine + Orbits), institutionelle Anfragen (EBDA / ELDX), Lizenz und vorläufige Treuhänderschaft. Entwurfstexte nur zur Konsultation.',
     'articles.eyebrow': 'Field Notes',
     'articles.lead':
-      'Essays der Foundation. Die Titel stehen in dieser Liste. Melden Sie sich an, um eine Note zu lesen.'
+      'Essays der Foundation. Die Titel stehen in dieser Liste.'
   },
   pt: {
     'home.hero.title': 'Um arquivo de arquitetura paisagística e uma biblioteca de plantas.',
@@ -100,7 +100,7 @@ export const SECTION_MESSAGES = {
       'Custódia prevista da especificação aberta de metadados de paisagem: estrutura de três entidades, Foundation Standards, constelação (espinha + órbitas), pedidos institucionais (EBDA / ELDX), licença e custódia provisória. Termos em rascunho apenas para consulta.',
     'articles.eyebrow': 'Field Notes',
     'articles.lead':
-      'Ensaios da Foundation. Os títulos estão nesta lista. Inicie sessão para ler uma nota.'
+      'Ensaios da Foundation. Os títulos estão nesta lista.'
   },
   zh: {
     'home.hero.title': '风景园林档案与植物图书馆。',
@@ -118,7 +118,7 @@ export const SECTION_MESSAGES = {
     'gov.intro.lead':
       '开放景观元数据规范的拟议托管：三实体结构、Foundation Standards、标准星座（主轴 + 轨道）、机构请求（EBDA / ELDX）、许可与临时托管。草案条款仅供磋商。',
     'articles.eyebrow': 'Field Notes',
-    'articles.lead': 'Foundation 的文章。标题列在这里。登录后可以阅读。'
+    'articles.lead': 'Foundation 的文章。标题列在这里。'
   },
   ja: {
     'home.hero.title': 'ランドスケープアーキテクチャのアーカイブと植物ライブラリ。',
@@ -137,7 +137,7 @@ export const SECTION_MESSAGES = {
       'オープン景観メタデータ仕様の想定スチュワードシップ：三者構造、Foundation Standards、標準コンステレーション（スパイン＋オービット）、機関への要請（EBDA / ELDX）、ライセンス、暫定スチュワードシップ。協議用の草案のみ。',
     'articles.eyebrow': 'Field Notes',
     'articles.lead':
-      'Foundation のエッセイです。題名はここに並びます。本文を読むにはサインインしてください。'
+      'Foundation のエッセイです。題名はここに並びます。'
   },
   ko: {
     'home.hero.title': '조경 아카이브와 식물 라이브러리.',
@@ -156,7 +156,7 @@ export const SECTION_MESSAGES = {
       '개방형 조경 메타데이터 사양의 예정된 스튜어드십: 삼체 구조, Foundation Standards, 표준 성좌(스파인 + 궤도), 기관 요청(EBDA / ELDX), 라이선스, 임시 스튜어드십. 협의용 초안만.',
     'articles.eyebrow': 'Field Notes',
     'articles.lead':
-      'Foundation의 에세이입니다. 제목은 여기에 나열됩니다. 글을 읽으려면 로그인하세요.'
+      'Foundation의 에세이입니다. 제목은 여기에 나열됩니다.'
   },
   ms: {
     'home.hero.title': 'Arkib senibina landskap dan perpustakaan tumbuhan.',
@@ -175,7 +175,7 @@ export const SECTION_MESSAGES = {
       'Penjagaan yang dimaksudkan bagi spesifikasi metadata landskap terbuka: struktur tiga entiti, Foundation Standards, konstelasi (tulang belakang + orbit), permintaan institusi (EBDA / ELDX), lesen, dan penjagaan sementara. Terma draf untuk perundingan sahaja.',
     'articles.eyebrow': 'Field Notes',
     'articles.lead':
-      'Esei Foundation. Tajuk disenaraikan di sini. Log masuk untuk membaca nota.'
+      'Esei Foundation. Tajuk disenaraikan di sini.'
   },
   it: {
     'home.hero.title': 'Un archivio di architettura del paesaggio e una biblioteca di piante.',
@@ -194,7 +194,7 @@ export const SECTION_MESSAGES = {
       'Custodia prevista della specifica aperta dei metadati del paesaggio: struttura a tre entità, Foundation Standards, costellazione (spina + orbite), richieste istituzionali (EBDA / ELDX), licenza e custodia provvisoria. Termini in bozza solo per consultazione.',
     'articles.eyebrow': 'Field Notes',
     'articles.lead':
-      'Saggi della Foundation. I titoli sono in questo elenco. Accedi per leggere una nota.'
+      'Saggi della Foundation. I titoli sono in questo elenco.'
   },
   ar: {
     'home.hero.title': 'أرشيف عمارة المشهد ومكتبة نباتات.',
@@ -213,7 +213,7 @@ export const SECTION_MESSAGES = {
       'الوصاية المقصودة على مواصفة بيانات وصف المشهد المفتوحة: هيكل ثلاثي الكيانات، Foundation Standards، كوكبة المعايير (عمود + مدارات)، طلبات مؤسسية (EBDA / ELDX)، الترخيص والوصاية المؤقتة. مسودة للتشاور فقط.',
     'articles.eyebrow': 'Field Notes',
     'articles.lead':
-      'مقالات Foundation. العناوين معروضة هنا. سجّل الدخول لقراءة المقالة.'
+      'مقالات Foundation. العناوين معروضة هنا.'
   },
   hi: {
     'home.hero.title': 'लैंडस्केप आर्किटेक्चर पुरालेख और पादप पुस्तकालय।',
@@ -232,7 +232,7 @@ export const SECTION_MESSAGES = {
       'खुले लैंडस्केप मेटाडेटा विनिर्देश की प्रस्तावित संरक्षकता: तीन-इकाई संरचना, Foundation Standards, मानक नक्षत्र (रीढ़ + कक्षाएँ), संस्थागत अनुरोध (EBDA / ELDX), लाइसेंस और अंतरिम संरक्षकता। केवल परामर्श हेतु ड्राफ्ट।',
     'articles.eyebrow': 'Field Notes',
     'articles.lead':
-      'Foundation के निबंध। शीर्षक यहाँ सूचीबद्ध हैं। नोट पढ़ने के लिए साइन इन करें।'
+      'Foundation के निबंध। शीर्षक यहाँ सूचीबद्ध हैं।'
   },
   id: {
     'home.hero.title': 'Arsip arsitektur lanskap dan pustaka tumbuhan.',
@@ -251,7 +251,7 @@ export const SECTION_MESSAGES = {
       'Penjagaan yang dimaksudkan untuk spesifikasi metadata lanskap terbuka: struktur tiga entitas, Foundation Standards, konstelasi (tulang punggung + orbit), permintaan institusional (EBDA / ELDX), lisensi, dan penjagaan sementara. Draft hanya untuk konsultasi.',
     'articles.eyebrow': 'Field Notes',
     'articles.lead':
-      'Esai Foundation. Judul tercantum di sini. Masuk untuk membaca catatan.'
+      'Esai Foundation. Judul tercantum di sini.'
   },
   nl: {
     'home.hero.title': 'Een landschapsarchitectuurarchief en een plantenbibliotheek.',
@@ -270,7 +270,7 @@ export const SECTION_MESSAGES = {
       'Voorgenomen beheer van de open landschapsmetadata-specificatie: drie-entiteitenstructuur, Foundation Standards, standaardenconstellatie (spine + orbits), institutionele verzoeken (EBDA / ELDX), licentie en tijdelijk beheer. Conceptteksten alleen ter consultatie.',
     'articles.eyebrow': 'Field Notes',
     'articles.lead':
-      'Essays van de Foundation. De titels staan in deze lijst. Meld u aan om een notitie te lezen.'
+      'Essays van de Foundation. De titels staan in deze lijst.'
   },
   ru: {
     'home.hero.title': 'Архив ландшафтной архитектуры и библиотека растений.',
@@ -289,7 +289,7 @@ export const SECTION_MESSAGES = {
       'Предполагаемое хранение открытой спецификации ландшафтных метаданных: структура из трёх сущностей, Foundation Standards, созвездие (ось + орбиты), институциональные запросы (EBDA / ELDX), лицензия и временное хранение. Черновики только для консультации.',
     'articles.eyebrow': 'Field Notes',
     'articles.lead':
-      'Эссе Foundation. Названия перечислены здесь. Войдите, чтобы прочитать заметку.'
+      'Эссе Foundation. Названия перечислены здесь.'
   },
   tr: {
     'home.hero.title': 'Bir peyzaj mimarlığı arşivi ve bitki kütüphanesi.',
@@ -308,7 +308,7 @@ export const SECTION_MESSAGES = {
       'Açık peyzaj meta veri spesifikasyonunun öngörülen vesayeti: üç varlık yapısı, Foundation Standards, standart takımyıldızı (omurga + yörüngeler), kurumsal talepler (EBDA / ELDX), lisans ve geçici vesayet. Yalnızca danışma için taslak terimler.',
     'articles.eyebrow': 'Field Notes',
     'articles.lead':
-      'Foundation denemeleri. Başlıklar burada listelenir. Bir notu okumak için giriş yapın.'
+      'Foundation denemeleri. Başlıklar burada listelenir.'
   },
   th: {
     'home.hero.title': 'คลังงานภูมิสถาปัตยกรรมและห้องสมุดพืช',
@@ -327,7 +327,7 @@ export const SECTION_MESSAGES = {
       'การดูแลที่ตั้งใจไว้ของข้อกำหนดเมทาดาทาภูมิทัศน์แบบเปิด: โครงสร้างสามนิติบุคคล Foundation Standards กลุ่มมาตรฐาน (แกน + วงโคจร) คำขอสถาบัน (EBDA / ELDX) ใบอนุญาต และการดูแลชั่วคราว ร่างเพื่อการปรึกษาเท่านั้น',
     'articles.eyebrow': 'Field Notes',
     'articles.lead':
-      'เรียงความจาก Foundation ชื่อเรื่องแสดงอยู่ในรายการนี้ ลงชื่อเข้าใช้เพื่ออ่านบันทึก'
+      'เรียงความจาก Foundation ชื่อเรื่องแสดงอยู่ในรายการนี้'
   },
   vi: {
     'home.hero.title': 'Một kho lưu trữ kiến trúc cảnh quan và thư viện thực vật.',
@@ -346,7 +346,7 @@ export const SECTION_MESSAGES = {
       'Việc giám hộ dự kiến của đặc tả siêu dữ liệu cảnh quan mở: cấu trúc ba thực thể, Foundation Standards, chòm sao tiêu chuẩn (trục + quỹ đạo), yêu cầu thể chế (EBDA / ELDX), giấy phép và giám hộ tạm thời. Bản nháp chỉ để tham vấn.',
     'articles.eyebrow': 'Field Notes',
     'articles.lead':
-      'Tiểu luận của Foundation. Tiêu đề được liệt kê tại đây. Đăng nhập để đọc một ghi chép.'
+      'Tiểu luận của Foundation. Tiêu đề được liệt kê tại đây.'
   }
 }
 

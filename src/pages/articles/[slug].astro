@@ -1,12 +1,12 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro'
 import {
+  FIELD_NOTES_NEXT_STEPS,
   PUBLISHED_FIELD_NOTES,
   formatArticleDate
 } from '../../data/articles.js'
-import { ARCHIVE_ORIGIN, SCHEMA_PORTAL_URL, SITE_ORIGIN } from '../../data/site.js'
+import { SCHEMA_PORTAL_URL, SITE_ORIGIN } from '../../data/site.js'
 import { fieldNoteDekParagraphs } from '../../data/fieldNoteDek.js'
-import { ARCHIVE_ORG_SIGN_IN_URL } from '../../data/memberAccess.js'
 
 export function getStaticPaths() {
   return PUBLISHED_FIELD_NOTES.map((article) => ({
@@ -17,13 +17,13 @@ export function getStaticPaths() {
 
 const { article } = Astro.props
 const dekParagraphs = fieldNoteDekParagraphs(article)
+const sections = [
+  ...(Array.isArray(article.sections) ? article.sections : []),
+  ...(article.omitNextSteps ? [] : [article.nextSteps || FIELD_NOTES_NEXT_STEPS])
+].filter(Boolean)
 
 const articlePath = `/articles/${article.slug}`
 const articleUrl = new URL(articlePath, Astro.site ?? SITE_ORIGIN).toString()
-const socialHandoffUrl = `/sign-in?return=${encodeURIComponent(articlePath)}`
-const forgotPasswordUrl = `${ARCHIVE_ORIGIN}/forgot-password`
-const signUpUrl = `${ARCHIVE_ORIGIN}/sign-up`
-const fieldNoteApi = `/api/field-note?slug=${encodeURIComponent(article.slug)}`
 
 const ogImageUrl = new URL('/og-foundation.png', Astro.site ?? 'https://landscapearchive.org').toString()
 const isPersonAuthor = /\s/.test(String(article.author || '').trim())
@@ -40,7 +40,7 @@ const articleJsonLd = {
   author: isPersonAuthor
     ? { '@type': 'Person', name: article.author }
     : { '@type': 'Organization', name: article.author },
-  isAccessibleForFree: false,
+  isAccessibleForFree: true,
   ...(Array.isArray(article.topics) && article.topics.length
     ? { articleSection: article.topics[0], keywords: article.topics.join(', ') }
     : {}),
@@ -97,61 +97,49 @@ const articleJsonLd = {
       }
     </div>
 
-    <div class="essay__body" data-field-note-body hidden></div>
-    <p class="essay__status" data-field-note-status hidden></p>
-
-    <dialog class="fn-dialog" data-field-note-dialog aria-labelledby="field-note-signin-title">
-      <div class="fn-dialog__panel">
-        <p class="fn-dialog__kicker">Field Notes</p>
-        <h2 id="field-note-signin-title">Sign in</h2>
-        <p class="fn-dialog__lead">Sign in to read this Field Note.</p>
-
-        <form class="fn-dialog__form" data-field-note-signin novalidate>
-          <label class="fn-dialog__field">
-            <span>Email</span>
-            <input type="email" name="login" autocomplete="username" inputmode="email" required data-fn-email />
-          </label>
-          <label class="fn-dialog__field">
-            <span>Password</span>
-            <input type="password" name="password" autocomplete="current-password" required data-fn-password />
-          </label>
-          <div class="fn-dialog__row">
-            <label class="fn-dialog__remember">
-              <input type="checkbox" name="remember" value="yes" checked data-fn-remember />
-              <span>Remember me</span>
-            </label>
-            <a href={forgotPasswordUrl} rel="noopener">Forgot password</a>
-          </div>
-          <p class="fn-dialog__message" data-fn-error hidden role="alert"></p>
-          <button class="fn-dialog__primary" type="submit" data-fn-submit>Sign in</button>
-        </form>
-
-        <form class="fn-dialog__form" data-field-note-two-factor hidden novalidate>
-          <p data-fn-two-factor-lead>Enter the 6-digit code from your authenticator app.</p>
-          <label class="fn-dialog__field">
-            <span>Authenticator code</span>
-            <input type="text" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required data-fn-code />
-          </label>
-          <p class="fn-dialog__message" data-fn-two-factor-error hidden role="alert"></p>
-          <div class="fn-dialog__actions">
-            <button class="fn-dialog__primary" type="submit" data-fn-two-factor-submit>Verify code</button>
-            <button class="fn-dialog__secondary" type="button" data-fn-two-factor-cancel>Back</button>
-          </div>
-        </form>
-
-        <p class="fn-dialog__social">
-          <a href={socialHandoffUrl} rel="noopener">Continue with Google, Microsoft, Apple, or LinkedIn</a>
-        </p>
-        <p class="fn-dialog__foot">
-          Need an account? <a href={signUpUrl} rel="noopener">Create one on Landscape Archive</a>
-        </p>
-        <button type="button" class="fn-dialog__secondary" data-fn-close>Close</button>
-      </div>
-    </dialog>
+    <div class="essay__body">
+      {
+        article.legalNote && <p class="essay__legal-note">{article.legalNote}</p>
+      }
+      {
+        sections.map((section) => {
+          const actions = (section.actions || []).filter((action) => action?.href && action?.label)
+          return (
+            <section class="section-block" id={section.id || undefined}>
+              <div class="prose">
+                {section.heading ? <h2>{section.heading}</h2> : null}
+                {(section.paragraphs || []).map((paragraph) => <p set:html={paragraph} />)}
+                {section.bullets?.length ? (
+                  <ul class="bullet-list">
+                    {section.bullets.map((item) => <li set:html={item} />)}
+                  </ul>
+                ) : null}
+                {actions.length ? (
+                  <p>
+                    {actions.map((action, index) => (
+                      <>
+                        {index > 0 ? ' ' : null}
+                        <a
+                          href={action.href}
+                          target={action.external ? '_blank' : undefined}
+                          rel={action.external ? 'noopener noreferrer' : undefined}
+                        >
+                          {action.label}
+                        </a>
+                      </>
+                    ))}
+                  </p>
+                ) : null}
+              </div>
+            </section>
+          )
+        })
+      }
+    </div>
 
     <footer class="essay__foot">
-      <p data-field-note-gate-line>
-        Sign in to read this note. Open grammar (
+      <p>
+        Open grammar (
         <a href={`${SCHEMA_PORTAL_URL}/dictionary`} rel="noopener">field dictionary</a>
         ) remains publicly citable.
       </p>
@@ -160,311 +148,6 @@ const articleJsonLd = {
   </article>
 
   <script type="application/ld+json" set:html={JSON.stringify(articleJsonLd)} is:inline />
-
-  <script
-    is:inline
-    define:vars={{
-      ARCHIVE_ORG_SIGN_IN_URL,
-      articleUrl,
-      articlePath,
-      fieldNoteApi
-    }}
-  >
-    (function () {
-      var bodyEl = document.querySelector('[data-field-note-body]')
-      var statusEl = document.querySelector('[data-field-note-status]')
-      var gateLine = document.querySelector('[data-field-note-gate-line]')
-      var dialog = document.querySelector('[data-field-note-dialog]')
-      var signInForm = document.querySelector('[data-field-note-signin]')
-      var twoFactorForm = document.querySelector('[data-field-note-two-factor]')
-      var emailInput = document.querySelector('[data-fn-email]')
-      var passwordInput = document.querySelector('[data-fn-password]')
-      var rememberInput = document.querySelector('[data-fn-remember]')
-      var signInError = document.querySelector('[data-fn-error]')
-      var signInSubmit = document.querySelector('[data-fn-submit]')
-      var twoFactorLead = document.querySelector('[data-fn-two-factor-lead]')
-      var twoFactorCode = document.querySelector('[data-fn-code]')
-      var twoFactorError = document.querySelector('[data-fn-two-factor-error]')
-      var twoFactorSubmit = document.querySelector('[data-fn-two-factor-submit]')
-      var twoFactorCancel = document.querySelector('[data-fn-two-factor-cancel]')
-      var closeButton = document.querySelector('[data-fn-close]')
-      var challengeToken = ''
-      var rememberMe = true
-      var loadingEssay = false
-
-      function showMessage(el, message) {
-        if (!el) return
-        if (!message) {
-          el.hidden = true
-          el.textContent = ''
-          return
-        }
-        el.hidden = false
-        el.textContent = message
-      }
-
-      function setStatus(message) {
-        if (!statusEl) return
-        if (!message) {
-          statusEl.hidden = true
-          statusEl.textContent = ''
-          return
-        }
-        statusEl.hidden = false
-        statusEl.textContent = message
-      }
-
-      function openDialog() {
-        if (!dialog || typeof dialog.showModal !== 'function' || dialog.open) return
-        dialog.showModal()
-      }
-
-      function closeDialog() {
-        if (dialog && dialog.open) dialog.close()
-      }
-
-      function readOrgToken() {
-        try {
-          var raw = sessionStorage.getItem('la-foundation-org-access')
-          if (!raw) return ''
-          var data = JSON.parse(raw)
-          if (!data || !data.token || !data.expiresAt || Number(data.expiresAt) <= Date.now()) return ''
-          return String(data.token)
-        } catch (error) {
-          return ''
-        }
-      }
-
-      function appendHtml(parent, tag, html) {
-        var el = document.createElement(tag)
-        el.innerHTML = String(html || '')
-        parent.appendChild(el)
-      }
-
-      function renderSection(section) {
-        var block = document.createElement('section')
-        block.className = 'section-block'
-        if (section && section.id) block.id = section.id
-        var prose = document.createElement('div')
-        prose.className = 'prose'
-        if (section && section.heading) {
-          var heading = document.createElement('h2')
-          heading.textContent = section.heading
-          prose.appendChild(heading)
-        }
-        ;(section && section.paragraphs || []).forEach(function (paragraph) {
-          appendHtml(prose, 'p', paragraph)
-        })
-        if (section && section.bullets && section.bullets.length) {
-          var list = document.createElement('ul')
-          list.className = 'bullet-list'
-          section.bullets.forEach(function (item) {
-            appendHtml(list, 'li', item)
-          })
-          prose.appendChild(list)
-        }
-        if (section && section.actions && section.actions.length) {
-          var actions = document.createElement('p')
-          section.actions.forEach(function (action) {
-            if (!action || !action.href || !action.label) return
-            var link = document.createElement('a')
-            link.href = action.href
-            link.textContent = action.label
-            if (action.external) {
-              link.target = '_blank'
-              link.rel = 'noopener noreferrer'
-            }
-            actions.appendChild(link)
-            actions.appendChild(document.createTextNode(' '))
-          })
-          prose.appendChild(actions)
-        }
-        block.appendChild(prose)
-        return block
-      }
-
-      function renderEssay(article) {
-        if (!bodyEl || !article) return
-        bodyEl.replaceChildren()
-        if (article.legalNote) {
-          var note = document.createElement('p')
-          note.className = 'essay__legal-note'
-          note.textContent = article.legalNote
-          bodyEl.appendChild(note)
-        }
-        ;(article.sections || []).forEach(function (section) {
-          bodyEl.appendChild(renderSection(section))
-        })
-        if (article.nextSteps) bodyEl.appendChild(renderSection(article.nextSteps))
-        bodyEl.hidden = false
-        if (gateLine) gateLine.hidden = true
-        setStatus('')
-        closeDialog()
-      }
-
-      function loadEssay() {
-        if (loadingEssay || !fieldNoteApi) return
-        loadingEssay = true
-        setStatus('Opening this note…')
-        var headers = { accept: 'application/json' }
-        var token = readOrgToken()
-        if (token) headers['x-la-org-access'] = token
-        fetch(fieldNoteApi, {
-          method: 'GET',
-          credentials: 'same-origin',
-          cache: 'no-store',
-          headers: headers
-        }).then(function (response) {
-          return response.json().catch(function () { return {} }).then(function (payload) {
-            return { response: response, payload: payload }
-          })
-        }).then(function (result) {
-          var payload = result.payload || {}
-          if (result.response.ok && payload.article && Array.isArray(payload.article.sections)) {
-            renderEssay(payload.article)
-            return
-          }
-          setStatus('Sign in to read this Field Note.')
-          openDialog()
-        }).catch(function () {
-          setStatus('This note could not be opened. Sign in, then try again.')
-          openDialog()
-        }).finally(function () {
-          loadingEssay = false
-        })
-      }
-
-      function postSignIn(payload) {
-        return fetch(ARCHIVE_ORG_SIGN_IN_URL, {
-          method: 'POST',
-          credentials: 'include',
-          cache: 'no-store',
-          headers: {
-            accept: 'application/json',
-            'content-type': 'application/json'
-          },
-          body: JSON.stringify(payload)
-        }).then(function (response) {
-          return response.json().catch(function () { return {} }).then(function (body) {
-            return { response: response, body: body }
-          })
-        })
-      }
-
-      function buildPayload(extra) {
-        var payload = {
-          login: emailInput ? emailInput.value.trim() : '',
-          password: passwordInput ? passwordInput.value : '',
-          remember: rememberMe,
-          path: articlePath,
-          return: articleUrl,
-          target: articleUrl
-        }
-        if (extra) {
-          Object.keys(extra).forEach(function (key) {
-            payload[key] = extra[key]
-          })
-        }
-        return payload
-      }
-
-      function completeSignIn(body) {
-        if (body && body.redirectUrl) {
-          window.location.replace(body.redirectUrl)
-          return
-        }
-        window.location.reload()
-      }
-
-      if (signInForm) {
-        signInForm.addEventListener('submit', function (event) {
-          event.preventDefault()
-          showMessage(signInError, '')
-          rememberMe = !rememberInput || rememberInput.checked
-          if (signInSubmit) {
-            signInSubmit.disabled = true
-            signInSubmit.textContent = 'Signing in…'
-          }
-          postSignIn(buildPayload()).then(function (result) {
-            var body = result.body || {}
-            if (body.requiresTwoFactor && body.challengeToken) {
-              challengeToken = String(body.challengeToken)
-              signInForm.hidden = true
-              if (twoFactorForm) twoFactorForm.hidden = false
-              if (twoFactorLead && body.message) twoFactorLead.textContent = body.message
-              if (twoFactorCode) twoFactorCode.focus()
-              return
-            }
-            if (!result.response.ok || !body.ok) {
-              showMessage(signInError, body.error || body.message || 'Sign in failed. Check your email and password.')
-              return
-            }
-            completeSignIn(body)
-          }).catch(function () {
-            showMessage(signInError, 'Could not reach the sign-in service. Try again shortly.')
-          }).finally(function () {
-            if (signInSubmit) {
-              signInSubmit.disabled = false
-              signInSubmit.textContent = 'Sign in'
-            }
-          })
-        })
-      }
-
-      if (twoFactorForm) {
-        twoFactorForm.addEventListener('submit', function (event) {
-          event.preventDefault()
-          showMessage(twoFactorError, '')
-          if (twoFactorSubmit) {
-            twoFactorSubmit.disabled = true
-            twoFactorSubmit.textContent = 'Verifying…'
-          }
-          postSignIn(buildPayload({
-            challengeToken: challengeToken,
-            code: twoFactorCode ? twoFactorCode.value.trim() : ''
-          })).then(function (result) {
-            var body = result.body || {}
-            if (!result.response.ok || !body.ok) {
-              showMessage(twoFactorError, body.error || body.message || 'That code was not recognised. Try again.')
-              return
-            }
-            completeSignIn(body)
-          }).catch(function () {
-            showMessage(twoFactorError, 'Could not verify the code. Try again shortly.')
-          }).finally(function () {
-            if (twoFactorSubmit) {
-              twoFactorSubmit.disabled = false
-              twoFactorSubmit.textContent = 'Verify code'
-            }
-          })
-        })
-      }
-
-      if (twoFactorCancel) {
-        twoFactorCancel.addEventListener('click', function () {
-          if (signInForm) signInForm.hidden = false
-          if (twoFactorForm) twoFactorForm.hidden = true
-          challengeToken = ''
-          showMessage(twoFactorError, '')
-        })
-      }
-
-      if (closeButton) closeButton.addEventListener('click', closeDialog)
-
-      function onSession(loggedIn) {
-        if (loggedIn) loadEssay()
-        else openDialog()
-      }
-
-      document.addEventListener('la-foundation-session', function (event) {
-        onSession(Boolean(event.detail && event.detail.loggedIn))
-      })
-
-      var sessionState = document.documentElement.dataset.archiveLoggedIn
-      if (sessionState === 'true') onSession(true)
-      else if (sessionState === 'false') onSession(false)
-    })()
-  </script>
 </BaseLayout>
 
 <style>
@@ -525,6 +208,10 @@ const articleJsonLd = {
     border-radius: 0;
   }
 
+  .essay__body {
+    margin-top: 1.4rem;
+  }
+
   .essay__foot {
     margin-top: 2.5rem;
     padding-top: 1.4rem;
@@ -541,130 +228,6 @@ const articleJsonLd = {
     border: 1px solid var(--line-soft);
     border-radius: var(--radius-sm);
     background: var(--paper-raised);
-  }
-
-  .essay__status {
-    margin-top: 1.2rem;
-    color: var(--ink-soft);
-  }
-
-  .fn-dialog {
-    width: min(32rem, calc(100vw - 2rem));
-    padding: 0;
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    background: var(--paper);
-    color: var(--ink);
-  }
-
-  .fn-dialog::backdrop {
-    background: rgba(28, 24, 20, 0.46);
-  }
-
-  .fn-dialog__panel {
-    padding: 1.35rem 1.4rem 1.2rem;
-  }
-
-  .fn-dialog__kicker {
-    margin: 0 0 0.35rem;
-    font-size: 0.72rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--accent-strong);
-  }
-
-  .fn-dialog__panel h2 {
-    margin: 0 0 0.4rem;
-    font-size: 1.45rem;
-  }
-
-  .fn-dialog__lead,
-  .fn-dialog__foot,
-  .fn-dialog__social {
-    margin: 0 0 0.9rem;
-    color: var(--ink-soft);
-  }
-
-  .fn-dialog__form {
-    display: grid;
-    gap: 0.75rem;
-    margin-bottom: 0.9rem;
-  }
-
-  .fn-dialog__form[hidden] {
-    display: none;
-  }
-
-  .fn-dialog__field {
-    display: grid;
-    gap: 0.3rem;
-    font-size: 0.92rem;
-    color: var(--ink-soft);
-  }
-
-  .fn-dialog__field input {
-    width: 100%;
-    min-height: 2.6rem;
-    padding: 0.5rem 0.7rem;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-sm);
-    background: #fff;
-    color: var(--ink);
-    font: inherit;
-  }
-
-  .fn-dialog__row,
-  .fn-dialog__actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.7rem 1rem;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .fn-dialog__remember {
-    display: inline-flex;
-    gap: 0.4rem;
-    align-items: center;
-  }
-
-  .fn-dialog__message {
-    margin: 0;
-    color: #8a3b32;
-  }
-
-  .fn-dialog__message[hidden] {
-    display: none;
-  }
-
-  .fn-dialog__primary,
-  .fn-dialog__secondary {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 2.4rem;
-    padding: 0.4rem 0.95rem;
-    border-radius: 2px;
-    font: inherit;
-    cursor: pointer;
-  }
-
-  .fn-dialog__primary {
-    border: 1px solid var(--ink);
-    background: var(--ink);
-    color: var(--paper);
-  }
-
-  .fn-dialog__secondary {
-    border: 1px solid var(--line);
-    background: transparent;
-    color: var(--ink);
-  }
-
-  .fn-dialog__social a,
-  .fn-dialog__foot a,
-  .fn-dialog__row a {
-    color: var(--accent-strong);
   }
 
   .essay__foot a {

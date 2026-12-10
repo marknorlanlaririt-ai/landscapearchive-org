@@ -7,7 +7,7 @@ import {
 
 /**
  * Public Field Notes index at /field-notes.json.
- * Titles, deks, and dates only. Essay sections are not in this feed.
+ * Titles, deks, and dates only. Essay sections are served by /api/field-note.
  * The Archive snapshot is synced from src/data/articles.js by
  * la-frontend/scripts/sync-field-notes-articles.mjs.
  */
@@ -26,7 +26,7 @@ function mapArticle(article) {
     url: `${SITE_ORIGIN}${path}`,
     archiveUrl: archiveFieldNoteUrl(article.slug),
     membersOnly: false,
-    signInRequired: true
+    signInRequired: false
   }
 }
 
@@ -37,7 +37,7 @@ export async function GET() {
     generatedAt: new Date().toISOString(),
     source: SITE_ORIGIN,
     membersOnly: false,
-    signInRequired: true,
+    signInRequired: false,
     count: articles.length,
     articles
   }

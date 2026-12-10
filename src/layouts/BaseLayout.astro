@@ -191,6 +191,41 @@ const structuredData = [orgJsonLd, websiteJsonLd, webPageJsonLd].filter(Boolean)
     <script src="/scripts/foundation-i18n.js?v=20260923a" defer></script>
     <script src="/scripts/section-share.js?v=20260709c" defer></script>
     <script src="/scripts/foundation-chrome-mobile.js" defer></script>
+    <script is:inline>
+      (function () {
+        var here = window.location
+        var host = String(here.hostname || '').toLowerCase()
+        if (host !== 'landscapearchive.org' && host !== 'www.landscapearchive.org') return
+        function sameHostReturn(value) {
+          try {
+            var url = new URL(value, here.origin)
+            if (url.protocol !== 'https:') return ''
+            if (url.hostname.toLowerCase() !== host) return ''
+            return url.origin + url.pathname + url.search + url.hash
+          } catch (error) {
+            return ''
+          }
+        }
+        var current = here.origin + here.pathname + here.search + here.hash
+        document.querySelectorAll('a[href]').forEach(function (anchor) {
+          var raw = anchor.getAttribute('href') || ''
+          if (!raw || raw.indexOf('landscapearchive.com.au/auth/') !== -1) return
+          var parsed
+          try {
+            parsed = new URL(raw, here.origin)
+          } catch (error) {
+            return
+          }
+          var path = parsed.pathname.replace(/\/+$/, '') || '/'
+          if (parsed.hostname.toLowerCase() !== host || path !== '/sign-in') return
+          var specified = parsed.searchParams.get('return') || parsed.searchParams.get('redirect')
+          var target = (specified && sameHostReturn(specified)) || current
+          var start = new URL('https://landscapearchive.com.au/auth/start')
+          start.searchParams.set('return', target)
+          anchor.setAttribute('href', start.toString())
+        })
+      })()
+    </script>
 
     <style>
       .skip-link {

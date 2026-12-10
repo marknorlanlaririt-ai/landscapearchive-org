@@ -1,6 +1,5 @@
 /**
- * Signed-in Field Note body. Published essays only. Callers must withhold
- * this object until the host session (or the previous access token) is valid.
+ * Published Field Note body. Readable without a session.
  */
 
 import { FIELD_NOTES_NEXT_STEPS, getArticle } from '../../src/data/articles.js'

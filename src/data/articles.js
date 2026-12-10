@@ -14,7 +14,7 @@ import { NATURE_VERSUS_NURTURE_NOTE } from './fieldNoteNatureVersusNurture.js'
 /**
  * Field Notes — the Foundation's essays and explainers.
  *
- * Each entry is `status: 'published'` (listed; the essay opens after sign-in),
+ * Each entry is `status: 'published'` (listed and readable without sign-in),
  * `status: 'planned'` (title + dek only, shown as an upcoming commission),
  * or `status: 'draft'` (full prose held for founder review). Drafts are not
  * listed, not routed, and not included in /field-notes.json or the public

@@ -3,22 +3,18 @@ import BaseLayout from '../layouts/BaseLayout.astro'
 import { ARCHIVE_ORIGIN } from '../data/site.js'
 import {
   ARCHIVE_ORG_SIGN_IN_URL,
-  buildArchiveOrgAccessGateUrl,
-  buildOrgSignInUrl,
-  ORG_SIGN_IN_PATH,
-  resolveOrgSignInReturnPath
+  ORG_SIGN_IN_PATH
 } from '../data/memberAccess.js'
 import { FOUNDATION_HOSTING_NOTICE } from '../data/foundationWing.js'
 
-const returnPath = resolveOrgSignInReturnPath(Astro.url.searchParams)
-const socialHandoffUrl = buildArchiveOrgAccessGateUrl(returnPath)
+const socialHandoffUrl = `https://landscapearchive.com.au/auth/start?return=${encodeURIComponent('https://landscapearchive.org/sign-in')}`
 const forgotPasswordUrl = `${ARCHIVE_ORIGIN}/forgot-password`
 const signUpUrl = `${ARCHIVE_ORIGIN}/sign-up`
 ---
 
 <BaseLayout
   title="Sign in"
-  description="Sign in with your Landscape Archive account. Field Notes open after sign-in. The open specification, registry, and public tools stay available without an account."
+  description="Sign in with your Landscape Archive account. The open specification, registry, and public tools stay available without an account."
   path={ORG_SIGN_IN_PATH}
   showDraftBanner={false}
   noindex={true}
@@ -28,8 +24,8 @@ const signUpUrl = `${ARCHIVE_ORIGIN}/sign-up`
       <p class="eyebrow">The Landscape Archive Foundation</p>
       <h1>Sign in</h1>
       <p class="sign-in__lead">
-        Member programme pages use your existing Landscape Archive account. Field Notes
-        open after sign-in. The open specification, registry, governance, awards, and volunteer programme stay available without an account.
+        Member programme pages use your existing Landscape Archive account. The open
+        specification, registry, governance, awards, and volunteer programme stay available without an account.
       </p>
     </div>
 
@@ -126,11 +122,36 @@ const signUpUrl = `${ARCHIVE_ORIGIN}/sign-up`
   is:inline
   define:vars={{
     ARCHIVE_ORG_SIGN_IN_URL,
-    returnPath,
     signInPagePath: ORG_SIGN_IN_PATH
   }}
 >
   (function () {
+    function readLiveReturn() {
+      var params = new URLSearchParams(window.location.search)
+      var raw = params.get('return') || params.get('redirect') || ''
+      if (!raw) return signInPagePath
+      if (raw.charAt(0) === '/' && raw.charAt(1) !== '/' && raw.indexOf('\\') < 0 && raw.indexOf('://') < 0) {
+        return raw
+      }
+      try {
+        var url = new URL(raw, window.location.origin)
+        if (url.protocol !== 'https:') return signInPagePath
+        var host = url.hostname.toLowerCase()
+        if (host !== 'landscapearchive.org' && host !== 'www.landscapearchive.org') return signInPagePath
+        return (url.pathname.replace(/\/+$/, '') || '/') + url.search + url.hash
+      } catch (error) {
+        return signInPagePath
+      }
+    }
+
+    var liveReturn = readLiveReturn()
+    var socialLink = document.querySelector('[data-org-sign-in-social] a')
+    if (socialLink) {
+      var start = new URL('https://landscapearchive.com.au/auth/start')
+      start.searchParams.set('return', new URL(liveReturn || '/', window.location.origin).toString())
+      socialLink.href = start.toString()
+    }
+
     var signInForm = document.querySelector('[data-org-sign-in-form]')
     var twoFactorForm = document.querySelector('[data-org-two-factor-form]')
     var socialBlock = document.querySelector('[data-org-sign-in-social]')
@@ -149,6 +170,11 @@ const signUpUrl = `${ARCHIVE_ORIGIN}/sign-up`
     if (!signInForm || !twoFactorForm) {
       return
     }
+
+    signInForm.querySelectorAll('.sign-in__field, .sign-in__row').forEach(function (el) {
+      el.hidden = true
+    })
+    if (signInSubmit) signInSubmit.textContent = 'Continue'
 
     var challengeToken = ''
     var rememberMe = true
@@ -209,8 +235,8 @@ const signUpUrl = `${ARCHIVE_ORIGIN}/sign-up`
         login: emailInput ? emailInput.value.trim() : '',
         password: passwordInput ? passwordInput.value : '',
         remember: rememberMe,
-        path: returnPath || signInPagePath,
-        return: returnPath || signInPagePath
+        path: liveReturn || signInPagePath,
+        return: liveReturn || signInPagePath
       }
 
       if (extra && typeof extra === 'object') {
@@ -243,42 +269,19 @@ const signUpUrl = `${ARCHIVE_ORIGIN}/sign-up`
       })
     }
 
-    function completeSignIn(body) {
-      if (body && body.redirectUrl) {
-        window.location.replace(body.redirectUrl)
-        return
-      }
+    function authStartUrl() {
+      var start = new URL('https://landscapearchive.com.au/auth/start')
+      start.searchParams.set('return', new URL(liveReturn || '/', window.location.origin).toString())
+      return start.toString()
+    }
 
-      showError(signInStatus, body && body.message ? body.message : 'Signed in successfully.')
+    function completeSignIn() {
+      window.location.replace(authStartUrl())
     }
 
     signInForm.addEventListener('submit', function (event) {
       event.preventDefault()
-      showError(signInError, '')
-      showError(signInStatus, '')
-      rememberMe = !rememberInput || rememberInput.checked
-      setSubmitting(signInSubmit, true, 'Sign in', 'Signing in…')
-
-      postSignIn(buildPayload()).then(function (result) {
-        var body = result.body || {}
-
-        if (body.requiresTwoFactor && body.challengeToken) {
-          challengeToken = String(body.challengeToken)
-          showTwoFactorStep(body.message || 'Enter the 6-digit code from your authenticator app.')
-          return
-        }
-
-        if (!result.response.ok || !body.ok) {
-          showError(signInError, body.error || body.message || 'Sign in failed. Check your email and password.')
-          return
-        }
-
-        completeSignIn(body)
-      }).catch(function () {
-        showError(signInError, 'Could not reach the sign-in service. Try again shortly.')
-      }).finally(function () {
-        setSubmitting(signInSubmit, false, 'Sign in', 'Signing in…')
-      })
+      window.location.assign(authStartUrl())
     })
 
     twoFactorForm.addEventListener('submit', function (event) {

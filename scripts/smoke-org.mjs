@@ -216,31 +216,55 @@ async function main() {
     })
   }
 
-  // 3b. Field Notes — guests receive the full essay
+  // 3b. Field Notes — the essay is on the page, with no read gate
   {
     const sample = await probe(`${base}/articles/four-things-land-art-technology-data`, {
       redirect: 'manual'
     })
     const loc = String(sample.location || '')
-    const hasTitle = /Four things/i.test(sample.bodyText || '')
-    const hasEssay = /None of the four is enough alone/i.test(sample.bodyText || '')
-      || /We keep returning to four words/i.test(sample.bodyText || '')
+    const body = sample.bodyText || ''
+    const hasTitle = /Four things/i.test(body)
+    const hasEssay = /None of the four is enough alone/i.test(body)
+      || /We keep returning to four words/i.test(body)
+    const readGate = /Sign in to read/i.test(body)
     const redirectedAway = /app\.landscapearchive\.com\.au\/field-notes/i.test(loc)
     const pass =
       !sample.error
       && sample.status === 200
       && hasTitle
-      && !hasEssay
+      && hasEssay
+      && !readGate
       && !redirectedAway
     checks.push({
-      id: 'field-notes-signin-gate',
-      label: 'GET /articles/:slug shows the title and withholds the essay',
+      id: 'field-notes-public-essay',
+      label: 'GET /articles/:slug shows the essay without a sign-in gate',
       pass,
       detail: sample.error
         ? sample.error
         : pass
-          ? `HTTP 200 · title present · essay withheld`
-          : `Expected HTTP 200 with title and no essay, got HTTP ${sample.status || 0} Location=${loc || '(none)'} title=${hasTitle} essay=${hasEssay}`
+          ? `HTTP 200 · title and essay present`
+          : `Expected HTTP 200 with title and essay, got HTTP ${sample.status || 0} Location=${loc || '(none)'} title=${hasTitle} essay=${hasEssay} gate=${readGate}`
+    })
+  }
+
+  {
+    const note = await probe(
+      `${base}/api/field-note?slug=four-things-land-art-technology-data`,
+      { accept: 'application/json' }
+    )
+    const sections = note.json?.article?.sections
+    const hasSections = Array.isArray(sections) && sections.length > 0
+    const gated = note.status === 401 || note.json?.signInRequired === true
+    const pass = !note.error && note.status === 200 && note.json?.ok === true && hasSections && !gated
+    checks.push({
+      id: 'field-note-api-public',
+      label: 'GET /api/field-note returns the essay without a session',
+      pass,
+      detail: note.error
+        ? note.error
+        : pass
+          ? `HTTP 200 · ${sections.length} sections`
+          : `HTTP ${note.status || 0} · ok=${note.json?.ok} · sections=${hasSections} · gated=${gated}`
     })
   }
 
