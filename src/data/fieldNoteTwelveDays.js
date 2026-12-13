@@ -20,7 +20,9 @@ export const TWELVE_DAYS_NOTE = {
       paragraphs: [
         'On the first day of Christmas\nmy true love sent to me\na hundred TRX renders in a day.',
         'On the second day of Christmas\nmy true love sent to me\ntwo studio designs (with flythroughs) and a hundred TRX renders in a day.',
-        'On the third day of Christmas\nmy true love sent to me...',
+        'On the third day of Christmas\nmy true love sent to me\nthree standard graphics templates,\ntwo studio designs (with flythroughs) and a hundred TRX renders in a day.',
+        'On the fourth day of Christmas\nmy true love sent to me\nfour propellers risking,\nthree standard graphics templates,\ntwo studio designs (with flythroughs) and a hundred TRX renders in a day.',
+        'On the fifth day of Christmas\nmy true love sent to me',
         '<em>If you know, you know.</em>'
       ]
     }
