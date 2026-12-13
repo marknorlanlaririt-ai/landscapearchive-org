@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro'
+import SectionShareLinks from '../../components/SectionShareLinks.astro'
 import {
   FIELD_NOTES_NEXT_STEPS,
   formatArticleDate,
@@ -92,6 +93,7 @@ const articleJsonLd = {
           </div>
         )
       }
+      <SectionShareLinks pagePath={articlePath} title={article.title} />
     </div>
 
     <div class="essay__body">
@@ -134,6 +136,7 @@ const articleJsonLd = {
       }
     </div>
 
+    <SectionShareLinks pagePath={articlePath} anchorId="note-foot" title={article.title} />
     <footer class="essay__foot">
       <p>
         Open grammar (
@@ -218,6 +221,10 @@ const articleJsonLd = {
 
   .essay__body {
     margin-top: 1.4rem;
+  }
+
+  .essay__body .prose p {
+    white-space: pre-line;
   }
 
   .essay__foot {
