@@ -37,11 +37,12 @@
   --foundation-sticky-chrome-height: 6rem;
   --draft-banner-collapsed-max: 2.75rem;
 
-  /* Scrollbars — thin, fade into paper; stay usable (never fully hidden). */
+  /* Scrollbars — same 8px pill as the Archive sites, warm stone on cream. */
   --la-scrollbar-size: 8px;
-  --la-scrollbar-track: var(--paper);
-  --la-scrollbar-thumb: rgba(28, 31, 34, 0.16);
-  --la-scrollbar-thumb-hover: rgba(28, 31, 34, 0.28);
+  --la-scrollbar-track: transparent;
+  --la-scrollbar-thumb: rgba(45, 42, 36, 0.22);
+  --la-scrollbar-thumb-hover: rgba(45, 42, 36, 0.38);
+  --la-scrollbar-thumb-active: rgba(45, 42, 36, 0.5);
 
   color-scheme: light;
 }
@@ -79,17 +80,29 @@ html {
   height: var(--la-scrollbar-size);
 }
 
+::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
 ::-webkit-scrollbar-track {
-  background: var(--la-scrollbar-track);
+  background-color: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--la-scrollbar-thumb);
+  background-color: var(--la-scrollbar-thumb);
+  border: 2px solid transparent;
   border-radius: 999px;
+  background-clip: content-box;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--la-scrollbar-thumb-hover);
+  background-color: var(--la-scrollbar-thumb-hover);
+}
+
+::-webkit-scrollbar-thumb:active {
+  background-color: var(--la-scrollbar-thumb-active);
 }
 
 ::-webkit-scrollbar-corner {
