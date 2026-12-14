@@ -19,14 +19,14 @@ const forgotPasswordUrl = `${ARCHIVE_ORIGIN}/forgot-password`
 >
   <div class="page sign-in">
     <section class="sign-in__panel" aria-labelledby="sign-in-panel-title">
-      <button type="button" class="sign-in__back" data-org-sign-in-back hidden>Back</button>
+      <button type="button" class="sign-in__back" data-org-sign-in-back>‹ Back</button>
       <h1 id="sign-in-panel-title">Sign up or log in</h1>
       <p class="sign-in__lead">One account for the Archive.</p>
 
       <div class="sign-in__providers" data-org-sign-in-social>
         <a class="sign-in__provider sign-in__provider--primary" data-social="google" href={socialHandoffUrl}><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5c-.3 1.5-1.1 2.8-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.7z"/><path fill="#34A853" d="M12 24c3.2 0 5.9-1.1 7.9-2.9l-3.9-3c-1.1.7-2.4 1.2-4 1.2-3.1 0-5.7-2.1-6.6-4.9H1.4v3.1C3.4 21.3 7.4 24 12 24z"/><path fill="#FBBC05" d="M5.4 14.4c-.2-.7-.4-1.4-.4-2.4s.1-1.7.4-2.4V6.5H1.4C.5 8.3 0 10.1 0 12s.5 3.7 1.4 5.5l4-3.1z"/><path fill="#EA4335" d="M12 4.8c1.7 0 3.3.6 4.5 1.8l3.4-3.4C17.9 1.1 15.2 0 12 0 7.4 0 3.4 2.7 1.4 6.5l4 3.1C6.3 6.8 8.9 4.8 12 4.8z"/></svg><span>Continue with Google</span></a>
-        <a class="sign-in__provider" data-social="microsoft" href={socialHandoffUrl}><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 3h8.2v8.2H3V3Zm9.8 0H21v8.2h-8.2V3ZM3 12.8h8.2V21H3v-8.2Zm9.8 0H21V21h-8.2v-8.2Z"/></svg><span>Continue with Microsoft</span></a>
         <a class="sign-in__provider" data-social="apple" href={socialHandoffUrl}><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.7 12.6c0-2.2 1.8-3.3 1.9-3.4-1-1.5-2.6-1.7-3.2-1.7-1.4-.1-2.6.8-3.3.8s-1.7-.8-2.9-.8c-1.5 0-2.8.9-3.6 2.2-1.5 2.7-.4 6.6 1.1 8.8.7 1.1 1.6 2.3 2.7 2.2 1.1 0 1.5-.7 2.8-.7s1.7.7 2.9.7 1.9-1.1 2.6-2.2c.8-1.2 1.1-2.3 1.2-2.4-.1 0-2.2-.8-2.2-3.5Zm-2-6.4c.6-.7 1-1.7.9-2.7-0.9 0-1.9.6-2.5 1.3-.6.6-1.1 1.7-.9 2.6 1 .1 1.9-.5 2.5-1.2Z"/></svg><span>Continue with Apple</span></a>
+        <a class="sign-in__provider" data-social="microsoft" href={socialHandoffUrl}><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 3h8.2v8.2H3V3Zm9.8 0H21v8.2h-8.2V3ZM3 12.8h8.2V21H3v-8.2Zm9.8 0H21V21h-8.2v-8.2Z"/></svg><span>Continue with Microsoft</span></a>
         <a class="sign-in__provider" data-social="linkedin" href={socialHandoffUrl}><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.7 3.2A1.7 1.7 0 0 0 3 4.9v14.2a1.7 1.7 0 0 0 1.7 1.7h14.6a1.7 1.7 0 0 0 1.7-1.7V4.9a1.7 1.7 0 0 0-1.7-1.7H4.7Zm1.3 6.1h2.4v8.4H6V9.3Zm1.2-3.8a1.4 1.4 0 1 1 0 2.8 1.4 1.4 0 0 1 0-2.8ZM17.9 17.7h-2.4v-4.1c0-1 0-2.2-1.4-2.2s-1.6 1.1-1.6 2.1v4.2H10V9.3h2.3v1.1h.1c.3-.6 1.1-1.3 2.3-1.3 2.5 0 2.9 1.6 2.9 3.7v4.9Z"/></svg><span>Continue with LinkedIn</span></a>
         <button type="button" class="sign-in__provider" data-org-email-step><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M4 7.5h16v10H4z"/><path fill="none" stroke="currentColor" stroke-width="1.6" d="M4 8l8 6 8-6"/></svg><span>Continue with email</span></button>
       </div>
@@ -66,6 +66,7 @@ const forgotPasswordUrl = `${ARCHIVE_ORIGIN}/forgot-password`
         <p class="sign-in__message sign-in__message--error" data-org-sign-in-error hidden role="alert"></p>
         <p class="sign-in__message sign-in__message--success" data-org-sign-in-status hidden aria-live="polite"></p>
 
+        <div data-org-turnstile></div>
         <button class="sign-in__primary" type="submit" data-org-sign-in-submit>Sign in</button>
       </form>
 
@@ -75,14 +76,13 @@ const forgotPasswordUrl = `${ARCHIVE_ORIGIN}/forgot-password`
         </p>
 
         <label class="sign-in__field">
-          <span>Authenticator code</span>
+          <span data-org-two-factor-label>Authenticator code</span>
           <input
             type="text"
             name="code"
-            inputmode="numeric"
+            inputmode="text"
             autocomplete="one-time-code"
-            pattern="[0-9]{6}"
-            maxlength="6"
+            maxlength="12"
             required
             data-org-two-factor-code
           />
@@ -92,14 +92,16 @@ const forgotPasswordUrl = `${ARCHIVE_ORIGIN}/forgot-password`
 
         <div class="sign-in__actions">
           <button class="sign-in__primary" type="submit" data-org-two-factor-submit>Verify code</button>
-          <button class="sign-in__secondary" type="button" data-org-two-factor-cancel>Back</button>
+          <button class="sign-in__secondary" type="button" data-org-two-factor-recovery>Use a recovery code</button>
+          <button class="sign-in__secondary" type="button" data-org-two-factor-sms hidden>Text me a code</button>
+          <button class="sign-in__secondary" type="button" data-org-two-factor-cancel hidden>Back</button>
         </div>
       </form>
 
       <p class="sign-in__status" data-sign-in-status hidden aria-live="polite"></p>
-    </section>
       <p class="sign-in__lock">Your data is safe, secure and fully private.</p>
       <p class="sign-in__legal">By continuing, you agree to our <a href="/terms">Terms</a> and <a href="/privacy">Privacy</a>.</p>
+    </section>
   </div>
 </BaseLayout>
 
@@ -111,23 +113,51 @@ const forgotPasswordUrl = `${ARCHIVE_ORIGIN}/forgot-password`
   }}
 >
   (function () {
-    function readLiveReturn() {
-      var params = new URLSearchParams(window.location.search)
-      var raw = params.get('return') || params.get('redirect') || ''
-      if (!raw) return signInPagePath
-      if (raw.charAt(0) === '/' && raw.charAt(1) !== '/' && raw.indexOf('\\') < 0 && raw.indexOf('://') < 0) {
-        return raw
-      }
+    var returnHosts = {
+      'landscapearchive.com.au': 1,
+      'www.landscapearchive.com.au': 1,
+      'archivestudioplus.com': 1,
+      'www.archivestudioplus.com': 1,
+      'landscapearchive.org': 1,
+      'www.landscapearchive.org': 1
+    }
+    function safeReturn(raw) {
+      if (!raw || raw.indexOf('\\') >= 0 || raw.indexOf('//') === 0) return ''
       try {
         var url = new URL(raw, window.location.origin)
-        if (url.protocol !== 'https:') return signInPagePath
-        var host = url.hostname.toLowerCase()
-        if (host !== 'landscapearchive.org' && host !== 'www.landscapearchive.org') return signInPagePath
-        return (url.pathname.replace(/\/+$/, '') || '/') + url.search + url.hash
+        if (url.protocol !== 'https:' && url.origin !== window.location.origin) return ''
+        if (url.origin !== window.location.origin && !returnHosts[url.hostname.toLowerCase()]) return ''
+        if (/^\/(sign-in|auth|callback)(\/|$)/i.test(url.pathname)) return ''
+        return url.toString()
       } catch (error) {
-        return signInPagePath
+        return ''
       }
     }
+    function readLiveReturn() {
+      var params = new URLSearchParams(window.location.search)
+      return safeReturn(params.get('return_to') || params.get('next') || params.get('redirect') || params.get('return'))
+        || safeReturn(document.referrer)
+        || (window.location.origin + '/')
+    }
+
+    fetch('https://landscapearchive.com.au/api/auth/turnstile-gate', { headers: { accept: 'application/json' } })
+      .then(function (response) { return response.json() })
+      .then(function (config) {
+        if (!config || !config.enabled || !config.siteKey) return
+        var holder = document.querySelector('[data-org-turnstile]')
+        if (!holder) return
+        var script = document.createElement('script')
+        script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'
+        script.async = true
+        script.onload = function () {
+          if (!window.turnstile) return
+          window.turnstile.render(holder, {
+            sitekey: config.siteKey,
+            callback: function (token) { window.laTurnstileToken = token }
+          })
+        }
+        document.head.appendChild(script)
+      }).catch(function () {})
 
     var liveReturn = readLiveReturn()
     var orgReturn = new URL(liveReturn || '/', window.location.origin).toString()
@@ -167,19 +197,34 @@ const forgotPasswordUrl = `${ARCHIVE_ORIGIN}/forgot-password`
     function showEmailStep() {
       if (providers) providers.hidden = true
       signInForm.hidden = false
-      if (backStep) backStep.hidden = false
       if (emailInput) emailInput.focus()
     }
     function showProviderStep() {
       signInForm.hidden = true
       if (providers) providers.hidden = false
-      if (backStep) backStep.hidden = true
     }
     if (emailStep) emailStep.addEventListener('click', showEmailStep)
-    if (backStep) backStep.addEventListener('click', showProviderStep)
+    if (backStep) backStep.addEventListener('click', function () {
+      if (twoFactorForm && !twoFactorForm.hidden) {
+        twoFactorForm.hidden = true
+        showProviderStep()
+        return
+      }
+      if (signInForm && !signInForm.hidden) {
+        showProviderStep()
+        return
+      }
+      location.assign(readLiveReturn())
+    })
 
     var challengeToken = ''
     var rememberMe = true
+    var smsAvailable = false
+    var useRecovery = false
+    var smsMode = false
+    var twoFactorLabel = document.querySelector('[data-org-two-factor-label]')
+    var twoFactorRecovery = document.querySelector('[data-org-two-factor-recovery]')
+    var twoFactorSms = document.querySelector('[data-org-two-factor-sms]')
 
     function showError(el, message) {
       if (!el) {
@@ -239,7 +284,8 @@ const forgotPasswordUrl = `${ARCHIVE_ORIGIN}/forgot-password`
         password: passwordInput ? passwordInput.value : '',
         remember: rememberMe,
         path: liveReturn || signInPagePath,
-        return: liveReturn || signInPagePath
+        return: liveReturn || signInPagePath,
+        turnstileToken: window.laTurnstileToken || ''
       }
 
       if (extra && typeof extra === 'object') {
@@ -291,6 +337,8 @@ const forgotPasswordUrl = `${ARCHIVE_ORIGIN}/forgot-password`
         var body = result.body || {}
         if (body.requiresTwoFactor && body.challengeToken) {
           challengeToken = body.challengeToken
+          smsAvailable = Boolean(body.smsAvailable)
+          if (twoFactorSms) twoFactorSms.hidden = !smsAvailable
           showTwoFactorStep(body.message)
           return
         }
@@ -311,9 +359,12 @@ const forgotPasswordUrl = `${ARCHIVE_ORIGIN}/forgot-password`
       showError(twoFactorError, '')
       setSubmitting(twoFactorSubmit, true, 'Verify code', 'Verifying…')
 
+      var rawCode = twoFactorCode ? twoFactorCode.value.trim() : ''
+      var method = useRecovery || /[^0-9]/.test(rawCode) || rawCode.length > 6 ? 'recovery' : (smsMode ? 'sms' : 'totp')
       postSignIn(buildPayload({
         challengeToken: challengeToken,
-        code: twoFactorCode ? twoFactorCode.value.trim() : ''
+        code: rawCode,
+        method: method
       })).then(function (result) {
         var body = result.body || {}
 
@@ -329,6 +380,48 @@ const forgotPasswordUrl = `${ARCHIVE_ORIGIN}/forgot-password`
         setSubmitting(twoFactorSubmit, false, 'Verify code', 'Verifying…')
       })
     })
+
+    if (twoFactorRecovery) {
+      twoFactorRecovery.addEventListener('click', function () {
+        useRecovery = !useRecovery
+        if (twoFactorLabel) twoFactorLabel.textContent = useRecovery ? 'Recovery code' : 'Authenticator code'
+        if (twoFactorLead) {
+          twoFactorLead.textContent = useRecovery
+            ? 'Enter a recovery code.'
+            : 'Enter the code from your authenticator app, a recovery code, or an SMS code.'
+        }
+        if (twoFactorCode) {
+          twoFactorCode.value = ''
+          twoFactorCode.focus()
+        }
+      })
+    }
+    if (twoFactorSms) {
+      twoFactorSms.addEventListener('click', function () {
+        twoFactorSms.disabled = true
+        fetch('https://landscapearchive.com.au/api/auth/sign-in/two-factor/sms/send', {
+          method: 'POST',
+          credentials: 'include',
+          headers: { accept: 'application/json', 'content-type': 'application/json' },
+          body: JSON.stringify({ challengeToken: challengeToken })
+        }).then(function (response) {
+          return response.json().catch(function () { return {} }).then(function (body) {
+            if (!response.ok) {
+              showError(twoFactorError, body.message || body.error || 'Could not send an SMS code.')
+              return
+            }
+            useRecovery = false
+            smsMode = true
+            if (twoFactorLabel) twoFactorLabel.textContent = 'SMS code'
+            if (twoFactorLead) twoFactorLead.textContent = body.message || 'Enter the SMS code.'
+          })
+        }).catch(function () {
+          showError(twoFactorError, 'Could not send an SMS code.')
+        }).finally(function () {
+          twoFactorSms.disabled = false
+        })
+      })
+    }
 
     if (twoFactorCancel) {
       twoFactorCancel.addEventListener('click', function () {
@@ -574,15 +667,27 @@ const forgotPasswordUrl = `${ARCHIVE_ORIGIN}/forgot-password`
     height: 48px;
     margin: 0 auto 16px;
   }
+  body:has(.sign-in) .page.sign-in {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
   body:has(.sign-in) .sign-in__back {
-    position: absolute;
-    top: 14px;
+    position: fixed;
+    top: 18px;
     left: 16px;
-    min-height: 0 !important;
+    z-index: 5;
+    display: inline-flex;
+    align-items: center;
+    min-height: 0;
+    min-width: 0;
+    margin: 0;
     padding: 0;
     border: 0;
     background: none;
-    color: #d4d4d0;
+    color: rgba(26, 24, 20, 0.62);
     font: 400 13px/1 Poppins, sans-serif;
     cursor: pointer;
   }
@@ -631,8 +736,13 @@ const forgotPasswordUrl = `${ARCHIVE_ORIGIN}/forgot-password`
     cursor: pointer;
   }
   body:has(.sign-in) .sign-in__provider--primary {
-    background: #1a1814;
-    color: #f6f1e7;
+    background: #f7f7f5;
+    color: #111111;
+    border: 1px solid #d7d0c4;
+  }
+  body:has(.sign-in) .sign-in__provider--primary span {
+    color: #111111;
+    background: transparent;
   }
   body:has(.sign-in) .sign-in__row {
     display: flex;
@@ -665,11 +775,11 @@ const forgotPasswordUrl = `${ARCHIVE_ORIGIN}/forgot-password`
     text-decoration: none !important;
   }
   body:has(.sign-in) .sign-in__legal {
-    display: flex;
-    justify-content: center;
-    gap: 16px;
+    display: block;
     margin: 8px auto 28px;
-    font-size: 14px;
+    font-size: 12px;
+    text-align: center;
+    color: #6d6458;
   }
   body:has(.sign-in) .sign-in__legal a {
     color: #4a443f;

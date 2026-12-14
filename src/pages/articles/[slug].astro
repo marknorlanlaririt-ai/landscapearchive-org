@@ -9,10 +9,12 @@ import { SCHEMA_PORTAL_URL, SITE_ORIGIN } from '../../data/site.js'
 import { fieldNoteDekParagraphs } from '../../data/fieldNoteDek.js'
 
 export function getStaticPaths() {
-  return PUBLISHED_FIELD_NOTES.map((article) => ({
-    params: { slug: article.slug },
-    props: { article }
-  }))
+  return PUBLISHED_FIELD_NOTES
+    .filter((article) => !article.paidMembersOnly)
+    .map((article) => ({
+      params: { slug: article.slug },
+      props: { article }
+    }))
 }
 
 const { article } = Astro.props

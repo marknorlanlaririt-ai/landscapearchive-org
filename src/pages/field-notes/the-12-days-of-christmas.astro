@@ -2,7 +2,6 @@
 import BaseLayout from '../../layouts/BaseLayout.astro'
 import SectionShareLinks from '../../components/SectionShareLinks.astro'
 import {
-  FIELD_NOTES_NEXT_STEPS,
   formatArticleDate,
   getArticle
 } from '../../data/articles.js'
@@ -15,10 +14,6 @@ if (!article) {
 }
 
 const dekParagraphs = fieldNoteDekParagraphs(article)
-const sections = [
-  ...(Array.isArray(article.sections) ? article.sections : []),
-  ...(article.omitNextSteps ? [] : [article.nextSteps || FIELD_NOTES_NEXT_STEPS])
-].filter(Boolean)
 
 const articlePath = '/field-notes/the-12-days-of-christmas'
 const articleUrl = new URL(articlePath, Astro.site ?? SITE_ORIGIN).toString()
@@ -38,7 +33,7 @@ const articleJsonLd = {
   author: isPersonAuthor
     ? { '@type': 'Person', name: article.author }
     : { '@type': 'Organization', name: article.author },
-  isAccessibleForFree: true,
+  isAccessibleForFree: false,
   ...(Array.isArray(article.topics) && article.topics.length
     ? { articleSection: article.topics[0], keywords: article.topics.join(', ') }
     : {}),
@@ -58,6 +53,7 @@ const articleJsonLd = {
   description={article.dek || article.title}
   path={articlePath}
   ogType="article"
+  noindex={true}
   articlePublishedTime={article.date}
   articleAuthor={article.author}
 >
@@ -97,44 +93,67 @@ const articleJsonLd = {
     </div>
 
     <div class="essay__body">
-      {
-        article.legalNote && <p class="essay__legal-note">{article.legalNote}</p>
-      }
-      {
-        sections.map((section) => {
-          const actions = (section.actions || []).filter((action) => action?.href && action?.label)
-          return (
-            <section class="section-block" id={section.id || undefined}>
-              <div class="prose">
-                {section.heading ? <h2>{section.heading}</h2> : null}
-                {(section.paragraphs || []).map((paragraph) => <p set:html={paragraph} />)}
-                {section.bullets?.length ? (
-                  <ul class="bullet-list">
-                    {section.bullets.map((item) => <li set:html={item} />)}
-                  </ul>
-                ) : null}
-                {actions.length ? (
-                  <p>
-                    {actions.map((action, index) => (
-                      <>
-                        {index > 0 ? ' ' : null}
-                        <a
-                          href={action.href}
-                          target={action.external ? '_blank' : undefined}
-                          rel={action.external ? 'noopener noreferrer' : undefined}
-                        >
-                          {action.label}
-                        </a>
-                      </>
-                    ))}
-                  </p>
-                ) : null}
-              </div>
-            </section>
-          )
-        })
-      }
+      <div class="prose" data-paid-note-gate>
+        <p data-paid-note-message>This note is for paid members.</p>
+        <p data-paid-note-actions>
+          <a href="/sign-in?return=/field-notes/the-12-days-of-christmas">Sign in</a>
+          <span aria-hidden="true"> · </span>
+          <a href="https://landscapearchive.com.au/pricing">Membership</a>
+        </p>
+      </div>
+      <div class="prose" data-paid-note-body hidden></div>
     </div>
+    <script is:inline>
+      (function () {
+        var gate = document.querySelector('[data-paid-note-gate]')
+        var message = document.querySelector('[data-paid-note-message]')
+        var actions = document.querySelector('[data-paid-note-actions]')
+        var holder = document.querySelector('[data-paid-note-body]')
+        if (!gate || !holder) return
+
+        function paragraphNode(text) {
+          var p = document.createElement('p')
+          var source = String(text || '')
+          var emphasis = source.match(/^<em>([\s\S]*)<\/em>$/)
+          if (emphasis) {
+            var em = document.createElement('em')
+            em.textContent = emphasis[1]
+            p.appendChild(em)
+            return p
+          }
+          p.textContent = source
+          return p
+        }
+
+        fetch('/api/field-note?slug=the-12-days-of-christmas', {
+          credentials: 'same-origin',
+          cache: 'no-store',
+          headers: { accept: 'application/json' }
+        })
+          .then(function (response) {
+            return response.json().catch(function () { return {} }).then(function (body) {
+              return { ok: response.ok, body: body }
+            })
+          })
+          .then(function (result) {
+            var article = result.body && result.body.article
+            var sections = article && article.sections
+            if (!result.ok || !Array.isArray(sections) || !sections.length) {
+              if (message && result.body && result.body.error) message.textContent = result.body.error
+              if (actions && result.body && result.body.loggedIn) actions.hidden = true
+              return
+            }
+            sections.forEach(function (section) {
+              ;(section.paragraphs || []).forEach(function (paragraph) {
+                holder.appendChild(paragraphNode(paragraph))
+              })
+            })
+            gate.hidden = true
+            holder.hidden = false
+          })
+          .catch(function () {})
+      })()
+    </script>
 
     <SectionShareLinks pagePath={articlePath} anchorId="note-foot" title={article.title} />
     <footer class="essay__foot">
