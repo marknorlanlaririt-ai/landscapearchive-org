@@ -1,7 +1,7 @@
 ﻿## 2026-12-04 - Footer link to Archive Studio+
 
 **Scope:** foundation, footer
-**Status:** in-progress
+**Status:** done
 
 ### Did
 - Added a footer link to https://archivestudioplus.com in the Landscape Archive column.
@@ -13,7 +13,7 @@ The production brief asked for a clear public link from landscapearchive.org to 
 - `src/components/SiteFooter.astro`
 
 ### Follow-ups / blockers
-- Wrangler deploy to `landscapearchive-org` follows. Deployment id recorded after it lands.
+- Pages `landscapearchive-org` production deployment `618be02f` (`https://618be02f.landscapearchive-org.pages.dev`). Field Notes count on the live site is 28. The refused note is not in this upload.
 
 ### Links
 - https://archivestudioplus.com
