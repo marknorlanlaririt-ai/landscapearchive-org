@@ -1,0 +1,100 @@
+/*
+ * Shared hover, press, and focus motion.
+ * Durations stay between 150ms and 250ms. One easing curve.
+ * Touch devices keep the press state and do not leave a hover state stuck.
+ */
+
+:root {
+  --la-motion-duration: 180ms;
+  --la-motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --la-motion-lift: -1px;
+  --la-motion-press: 1px;
+  --la-motion-shadow: 0 8px 18px rgba(0, 0, 0, 0.16);
+  --la-focus-ring: rgba(255, 255, 255, 0.78);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --la-motion-duration: 0ms;
+    --la-motion-lift: 0px;
+    --la-motion-press: 0px;
+  }
+}
+
+:where(a, button, [role="button"], input, textarea, select, summary, .tile, .la-card-hover-scale) {
+  transition-property: color, background-color, border-color, box-shadow, filter, transform, opacity, text-decoration-color, background-size;
+  transition-duration: var(--la-motion-duration);
+  transition-timing-function: var(--la-motion-ease);
+}
+
+:where(a):hover {
+  text-decoration-color: currentColor;
+}
+
+:where(
+  button,
+  [role="button"],
+  input[type="submit"],
+  input[type="button"],
+  .submit-button,
+  .sign-in__primary
+):not(:disabled):hover {
+  filter: brightness(1.06);
+  box-shadow: var(--la-motion-shadow);
+  transform: translateY(var(--la-motion-lift));
+}
+
+:where(
+  button,
+  [role="button"],
+  input[type="submit"],
+  input[type="button"],
+  .submit-button,
+  .sign-in__primary
+):not(:disabled):active {
+  filter: brightness(0.96);
+  transform: translateY(var(--la-motion-press));
+  box-shadow: none;
+}
+
+:where(.tile, .la-card-hover-scale, .commerce-plan-card, .site-header__link):hover {
+  transform: translateY(var(--la-motion-lift));
+}
+
+:where(button, a, input, textarea, select, summary, [role="button"]):focus-visible {
+  outline: 2px solid var(--la-focus-ring);
+  outline-offset: 2px;
+}
+
+:where(button, a):hover svg {
+  transform: scale(1.04);
+}
+
+@media (hover: none) {
+  :where(
+    button,
+    [role="button"],
+    input[type="submit"],
+    input[type="button"],
+    .submit-button,
+    .tile,
+    .la-card-hover-scale
+  ):hover {
+    filter: none;
+    box-shadow: none;
+    transform: none;
+  }
+
+  :where(button, [role="button"], input[type="submit"], input[type="button"], .submit-button):active {
+    filter: brightness(0.96);
+    transform: translateY(var(--la-motion-press));
+  }
+}
+
+.guest-gate :where(button, a, .tile):hover,
+.loading-overlay :where(button, a):hover,
+[data-motion="off"]:hover {
+  filter: none;
+  transform: none;
+  box-shadow: none;
+}

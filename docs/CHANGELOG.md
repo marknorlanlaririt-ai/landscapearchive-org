@@ -1,4 +1,58 @@
-﻿## 2026-12-10 - The 12 days of Christmas
+## 2026-12-14 - Terms step, motion, and deploy checks
+
+**Scope:** auth, marketing, studio-plus-worker, foundation, deploy
+**Status:** done
+
+### Did
+- First visit to account, Studio+ projects, downloads, or checkout asks for Terms and Privacy acceptance. The acceptance is stored on the account record.
+- Shared hover and press motion is on all three sites.
+- The Studio+ footer no longer covers the assistant. The account panel on a phone has a close button, a tap-outside backdrop, and Esc.
+- Deploy scripts record the live id, smoke the sites, and roll back on failure. GitHub workflows are ready once the Cloudflare token secret is added.
+
+### Why
+- Acceptance has to live on the shared account so one site counts for the other two. The hidden footer was still receiving clicks.
+
+### Files touched
+- functions/api/auth/terms.js, src/pages/AcceptTerms.vue, src/styles/interaction.css
+- workers/studio-plus-apex-proxy/live-20261206/worker.js and la-account-chip.html
+- la-org-signin accept-terms page, terms API, account chip, interaction styles
+- scripts/deploy-site.mjs, DEPLOYING.md, .github/workflows
+
+### Follow-ups / blockers
+- GitHub deploys wait on CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID secrets.
+- This tree is still uncommitted, so the new deploy command will refuse until a commit.
+
+### Links
+- Archive Pages e0d1c2d9-a01d-4d16-9c2a-317b1115487f (rollback baf54aae-cbc6-4073-a1de-f98e2d18897d)
+- Studio+ worker e09aae73-2a5c-4bbe-9e86-a944337a6fea (rollback d630b0d2-c4c7-4421-b4fc-e1e046bc8607)
+- Foundation 6eb20841-3703-41e2-8326-6d18c18971e6 (rollback 60f6f65e-b2fd-49a9-84af-23e90f1661c1)
+
+## 2026-12-14 - Christmas field note for paid members
+
+**Scope:** foundation, auth
+**Status:** done
+
+### Did
+- The 12 days of Christmas field note no longer includes its verses in the public page, the article duplicate, or an anonymous API response.
+- The note loads after Archive confirms a paid membership. Founder accounts still pass that check.
+- Other field notes stay public.
+
+### Why
+- The verses were in the static HTML and in GET /api/field-note with no session. A signed-in cookie is not a paid membership.
+
+### Files touched
+- la-org-signin field note page, field-note API, articles path, field-notes.json
+- functions/api/auth/handoff/session.js
+
+### Follow-ups / blockers
+- None
+
+### Links
+- https://landscapearchive.org/field-notes/the-12-days-of-christmas/
+- Foundation 60f6f65e-b2fd-49a9-84af-23e90f1661c1 (rollback 43f72336-d11f-43f9-b00a-ef050ffc9b56)
+- Archive Pages 4216c591-734e-476b-a384-c5649df31c77 (rollback e21a2682-1d67-4182-b7db-a3607ef8f1c1)
+
+## 2026-12-10 - The 12 days of Christmas
 
 **Scope:** foundation, field-notes
 **Status:** done

@@ -51,9 +51,17 @@
   }
 
   function signInHref() {
-    if (onStudio()) return '/sign-in/?return=' + encodeURIComponent(sameSitePath())
+    var here = pageHref()
+    if (onStudio()) {
+      return '/sign-in/?return=' + encodeURIComponent(sameSitePath()) + '&return_to=' + encodeURIComponent(here)
+    }
+    var local = new URL('/sign-in', location.origin)
+    local.searchParams.set('return_to', here)
+    local.searchParams.set('return', here)
+    if (location.hostname.endsWith('landscapearchive.org')) return local.pathname + local.search
     var start = new URL('https://landscapearchive.com.au/auth/start')
-    start.searchParams.set('return', pageHref())
+    start.searchParams.set('return', here)
+    start.searchParams.set('return_to', here)
     return start.toString()
   }
 
@@ -97,7 +105,8 @@
     '.la-acct__group{margin:10px 0 0;color:#a8a8a4;font-size:12px}',
     '.la-acct__soon{display:flex;align-items:center;justify-content:space-between;min-height:44px;border-top:1px solid #2a2a2a;color:#6e6e6a}',
     '.la-acct__soon b{font-weight:500;color:#8d8d8a}',
-    '@media (max-width:719px){.la-acct__menu{position:fixed;left:0;right:0;bottom:0;top:auto;width:100%;max-height:80vh;overflow:auto;border-radius:12px 12px 0 0;padding:16px 16px 24px}}',
+    '.la-acct__close,.la-acct__backdrop{display:none}',
+    '@media (max-width:719px){.la-acct__menu{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:420;width:100%;max-height:80vh;overflow:auto;border-radius:12px 12px 0 0;padding:16px 16px 24px}.la-acct__close{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;margin:0 0 8px;border:0;border-radius:12px;background:#2a2a2a;color:#f2f2f0;font:500 14px/1 Poppins,sans-serif;cursor:pointer}.la-acct__backdrop{display:block;position:fixed;inset:0;z-index:410;border:0;padding:0;background:rgba(0,0,0,.45);cursor:pointer}}',
     '.account-panel,.account-panel-trigger,.marketing-masthead__sign-out,.marketing-masthead__auth-loading,.foundation-session-chrome{display:none !important}'
   ].join('')
   document.head.appendChild(style)
@@ -209,16 +218,46 @@
     out.textContent = 'Sign out'
     out.setAttribute('role', 'menuitem')
     menu.append(out)
+    var close = document.createElement('button')
+    close.type = 'button'
+    close.className = 'la-acct__close'
+    close.setAttribute('data-la-menu-close', '')
+    close.textContent = 'Close'
+    menu.insertBefore(close, menu.firstChild)
+    var backdrop = document.createElement('button')
+    backdrop.type = 'button'
+    backdrop.className = 'la-acct__backdrop'
+    backdrop.setAttribute('data-la-menu-backdrop', '')
+    backdrop.setAttribute('aria-label', 'Close account')
+    backdrop.hidden = true
+    function placeMenu(open) {
+      var mobile = window.matchMedia('(max-width:719px)').matches
+      menu.hidden = !open
+      backdrop.hidden = !open || !mobile
+      if (mobile && open) {
+        document.body.appendChild(backdrop)
+        document.body.appendChild(menu)
+      } else {
+        if (backdrop.parentElement) backdrop.remove()
+        if (menu.parentElement !== wrap) wrap.appendChild(menu)
+      }
+      button.setAttribute('aria-expanded', open ? 'true' : 'false')
+    }
     button.addEventListener('click', function (event) {
       event.stopPropagation()
-      menu.hidden = !menu.hidden
-      if (window.matchMedia('(max-width:719px)').matches) {
-        if (menu.hidden) wrap.appendChild(menu)
-        else document.body.appendChild(menu)
-      } else if (menu.parentElement !== wrap) {
-        wrap.appendChild(menu)
-      }
-      button.setAttribute('aria-expanded', menu.hidden ? 'false' : 'true')
+      placeMenu(menu.hidden)
+    })
+    close.addEventListener('click', function (event) {
+      event.stopPropagation()
+      placeMenu(false)
+    })
+    backdrop.addEventListener('click', function (event) {
+      event.stopPropagation()
+      placeMenu(false)
+    })
+    menu.addEventListener('click', function (event) {
+      var anchor = event.target && event.target.closest ? event.target.closest('a[href]') : null
+      if (anchor) placeMenu(false)
     })
     wrap.append(button, menu)
     return wrap
@@ -290,24 +329,10 @@
   }
 
   function maybeHop() {
-    if (state.signedIn) return
-    if (/\/auth\//.test(location.pathname) || /^\/sign-in\/?$/.test(location.pathname) || /^\/account\/?$/.test(location.pathname)) return
     var here = new URL(location.href)
-    if (here.searchParams.get('la_checked') === '1') {
-      here.searchParams.delete('la_checked')
-      history.replaceState({}, '', here.pathname + here.search + here.hash)
-      try { sessionStorage.setItem('la-hop', '1') } catch (error) {}
-      return
-    }
-    try {
-      if (sessionStorage.getItem('la-hop') === '1') return
-      sessionStorage.setItem('la-hop', '1')
-    } catch (error) {}
-    var start = new URL('https://landscapearchive.com.au/auth/start')
-    start.searchParams.set('silent', '1')
-    here.searchParams.set('la_checked', '1')
-    start.searchParams.set('return', here.toString())
-    location.assign(start.toString())
+    if (here.searchParams.get('la_checked') !== '1') return
+    here.searchParams.delete('la_checked')
+    history.replaceState({}, '', here.pathname + here.search + here.hash)
   }
 
   document.addEventListener('click', function (event) {
@@ -337,6 +362,13 @@
     var button = document.querySelector('[data-la-menu-button]')
     if (!menu || menu.hidden) return
     menu.hidden = true
+    var backdrop = document.querySelector('[data-la-menu-backdrop]')
+    if (backdrop) {
+      backdrop.hidden = true
+      if (backdrop.parentElement) backdrop.remove()
+    }
+    var wrap = document.querySelector('.la-acct')
+    if (wrap && menu.parentElement !== wrap) wrap.appendChild(menu)
     if (button) button.setAttribute('aria-expanded', 'false')
   })
 
@@ -360,6 +392,9 @@
     observer.observe(document.documentElement, { childList: true, subtree: true })
     window.setTimeout(function () { observer.disconnect() }, 4000)
     maybeHop()
+    document.querySelectorAll('a[href="/sign-in"], a[href="/sign-in/"]').forEach(function (link) {
+      link.href = signInHref()
+    })
   }
 
   fetch('/api/me', {
