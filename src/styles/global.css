@@ -4,6 +4,8 @@
  * generous reading measure. No framework CSS; tokens + primitives only.
  */
 
+@import './interaction.css';
+
 :root {
   /* Neutral paper surface */
   --paper: #f7f6f2;
@@ -27,6 +29,8 @@
   --measure: 42rem;
   --page-max: 72rem;
   --radius: 10px;
+  --la-focus-ring: var(--accent-strong);
+  --la-motion-shadow: 0 8px 18px rgba(28, 31, 34, 0.12);
   --radius-sm: 6px;
 
   /* Header brand lockup — shared sizing with schema.landscapearchive.org */

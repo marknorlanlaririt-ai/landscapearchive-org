@@ -1,0 +1,142 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+
+const returnPath = Astro.url.searchParams.get('return') || '/'
+const safeReturn = returnPath.startsWith('/') && !returnPath.startsWith('//') ? returnPath : '/'
+---
+
+<BaseLayout
+  title="Before you continue"
+  description="Accept the terms and privacy policy to use your Landscape Archive account."
+  path="/accept-terms"
+  noindex={true}
+  showDraftBanner={false}
+>
+  <article class="page terms-step">
+    <h1>Before you continue</h1>
+    <p class="terms-step__lead">Read the terms and privacy policy, then accept them to use your account.</p>
+    <p class="terms-step__links">
+      <a href="/terms">Terms</a>
+      <span aria-hidden="true"> · </span>
+      <a href="/privacy">Privacy</a>
+    </p>
+    <form class="terms-step__form" data-terms-form>
+      <label class="terms-step__check">
+        <input type="checkbox" required data-terms-check />
+        <span>I agree to the Terms and the Privacy policy.</span>
+      </label>
+      <p class="terms-step__error" data-terms-error hidden role="alert"></p>
+      <button type="submit" data-terms-submit>Accept</button>
+    </form>
+    <p class="terms-step__cancel"><a href="/auth/sign-out">Cancel and sign out</a></p>
+  </article>
+</BaseLayout>
+
+<script is:inline define:vars={{ safeReturn }}>
+  (function () {
+    var form = document.querySelector('[data-terms-form]')
+    var error = document.querySelector('[data-terms-error]')
+    var submit = document.querySelector('[data-terms-submit]')
+    if (!form) return
+
+    fetch('/api/terms-acceptance', { credentials: 'same-origin', cache: 'no-store', headers: { accept: 'application/json' } })
+      .then(function (response) { return response.json().catch(function () { return {} }).then(function (body) { return { ok: response.ok, status: response.status, body: body } }) })
+      .then(function (result) {
+        if (result.status === 401) {
+          window.location.replace('/sign-in?return=' + encodeURIComponent('/accept-terms?return=' + safeReturn))
+          return
+        }
+        if (result.body && result.body.accepted) {
+          window.location.replace(safeReturn || '/')
+        }
+      })
+      .catch(function () {})
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault()
+      if (submit) submit.disabled = true
+      if (error) error.hidden = true
+      fetch('/api/terms-acceptance', {
+        method: 'POST',
+        credentials: 'same-origin',
+        cache: 'no-store',
+        headers: { accept: 'application/json', 'content-type': 'application/json' },
+        body: JSON.stringify({ accept: true })
+      })
+        .then(function (response) { return response.json().catch(function () { return {} }).then(function (body) { return { ok: response.ok, body: body } }) })
+        .then(function (result) {
+          if (!result.ok || !result.body.accepted) {
+            if (error) {
+              error.hidden = false
+              error.textContent = (result.body && result.body.error) || 'The acceptance could not be saved.'
+            }
+            if (submit) submit.disabled = false
+            return
+          }
+          window.location.replace(safeReturn || '/')
+        })
+        .catch(function () {
+          if (error) {
+            error.hidden = false
+            error.textContent = 'The acceptance could not be saved.'
+          }
+          if (submit) submit.disabled = false
+        })
+    })
+  })()
+</script>
+
+<style>
+  .terms-step {
+    width: min(380px, calc(100% - 32px));
+    margin: 64px auto 80px;
+    color: var(--ink);
+  }
+
+  .terms-step h1,
+  .terms-step__lead {
+    text-align: center;
+    font-family: var(--font-serif);
+  }
+
+  .terms-step__lead {
+    color: var(--ink-soft);
+  }
+
+  .terms-step__links {
+    text-align: center;
+  }
+
+  .terms-step__links a,
+  .terms-step__cancel a {
+    color: var(--accent-strong);
+  }
+
+  .terms-step__check {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin: 16px 0;
+    line-height: 1.45;
+  }
+
+  .terms-step__form button {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--accent-strong);
+    color: var(--paper);
+    font: 500 15px/1 var(--font-sans);
+    cursor: pointer;
+  }
+
+  .terms-step__error {
+    color: #8a3b2a;
+  }
+
+  .terms-step__cancel {
+    text-align: center;
+  }
+</style>

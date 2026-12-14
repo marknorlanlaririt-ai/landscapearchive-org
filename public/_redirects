@@ -23,6 +23,8 @@
 
 # Twelve days is its own page. The trailing-slash URL serves it without a redirect.
 /field-notes/the-12-days-of-christmas/ /field-notes/the-12-days-of-christmas 200
+/articles/the-12-days-of-christmas /field-notes/the-12-days-of-christmas 301
+/articles/the-12-days-of-christmas/ /field-notes/the-12-days-of-christmas 301
 
 # Composition gap note moved from standards stub to Field Note
 /standards/composition /articles/above-the-record-and-the-plant 301

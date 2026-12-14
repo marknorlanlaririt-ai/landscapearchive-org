@@ -37,7 +37,7 @@ export function readFoundationSession(request) {
   }
 }
 
-export async function verifyFoundationSession(request) {
+export async function verifyFoundationSession(request, options = {}) {
   const token = readFoundationSession(request)
   if (!token) return { loggedIn: false, user: null }
 
@@ -45,11 +45,19 @@ export async function verifyFoundationSession(request) {
     const response = await fetch(ARCHIVE_SESSION, {
       method: 'POST',
       headers: { accept: 'application/json', 'content-type': 'application/json' },
-      body: JSON.stringify({ token, origin: publicOrigin(request) })
+      body: JSON.stringify({
+        token,
+        origin: publicOrigin(request),
+        includeMembership: Boolean(options.includeMembership)
+      })
     })
     const body = await response.json().catch(() => ({}))
     if (body && body.loggedIn) {
-      return { loggedIn: true, user: body.user || null }
+      return {
+        loggedIn: true,
+        hasPaidMembership: Boolean(body.hasPaidMembership),
+        user: body.user || null
+      }
     }
   } catch {
     // Fall through to signed out.

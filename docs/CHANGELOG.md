@@ -1,4 +1,29 @@
-﻿## 2026-12-10 - The 12 days of Christmas
+## 2026-12-14 - Christmas field note for paid members
+
+**Scope:** foundation, auth
+**Status:** done
+
+### Did
+- The 12 days of Christmas field note no longer includes its verses in the public page, the article duplicate, or an anonymous API response.
+- The note loads after Archive confirms a paid membership. Founder accounts still pass that check.
+- Other field notes stay public.
+
+### Why
+- The verses were in the static HTML and in GET /api/field-note with no session. A signed-in cookie is not a paid membership.
+
+### Files touched
+- la-org-signin field note page, field-note API, articles path, field-notes.json
+- functions/api/auth/handoff/session.js
+
+### Follow-ups / blockers
+- None
+
+### Links
+- https://landscapearchive.org/field-notes/the-12-days-of-christmas/
+- Foundation 60f6f65e-b2fd-49a9-84af-23e90f1661c1 (rollback 43f72336-d11f-43f9-b00a-ef050ffc9b56)
+- Archive Pages 4216c591-734e-476b-a384-c5649df31c77 (rollback e21a2682-1d67-4182-b7db-a3607ef8f1c1)
+
+## 2026-12-10 - The 12 days of Christmas
 
 **Scope:** foundation, field-notes
 **Status:** done

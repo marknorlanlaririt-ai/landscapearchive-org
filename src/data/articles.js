@@ -9,6 +9,7 @@ import { TLAVIS_DISPLAY_ID, TLAVIS_PATH } from './tlaVis.js'
 import { ALGORITHM_OF_PLANTS_NOTE } from './fieldNoteAlgorithmOfPlants.js'
 import { EVERMORE_NOTE } from './fieldNoteEvermore.js'
 import { TWELVE_DAYS_NOTE } from './fieldNoteTwelveDays.js'
+import { DECENTRALISED_NETWORKS_NOTE } from './fieldNoteDecentralisedNetworks.js'
 import { FEARLESS_NOTE } from './fieldNoteFearless.js'
 import { NATURE_VERSUS_NURTURE_NOTE } from './fieldNoteNatureVersusNurture.js'
 
@@ -77,6 +78,7 @@ export const FIELD_NOTES_NEXT_STEPS = Object.freeze({
       ]
 })
 export const FIELD_NOTES = Object.freeze([
+  DECENTRALISED_NETWORKS_NOTE,
   TWELVE_DAYS_NOTE,
   EVERMORE_NOTE,
   FEARLESS_NOTE,

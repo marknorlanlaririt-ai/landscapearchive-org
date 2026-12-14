@@ -27,8 +27,9 @@ function mapArticle(article) {
     path,
     url: `${SITE_ORIGIN}${path}`,
     archiveUrl: archiveFieldNoteUrl(article.slug),
-    membersOnly: false,
-    signInRequired: false
+    membersOnly: article.slug === 'the-12-days-of-christmas',
+    paidMembersOnly: article.slug === 'the-12-days-of-christmas',
+    signInRequired: article.slug === 'the-12-days-of-christmas'
   }
 }
 

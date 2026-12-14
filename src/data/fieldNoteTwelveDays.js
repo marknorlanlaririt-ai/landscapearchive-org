@@ -15,6 +15,7 @@ export const TWELVE_DAYS_NOTE = {
   readingTime: '1 min',
   topics: ['Culture'],
   omitNextSteps: true,
+  paidMembersOnly: true,
   sections: [
     {
       paragraphs: [

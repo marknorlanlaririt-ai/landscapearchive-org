@@ -66,6 +66,20 @@ import {
       })
       setSessionChrome(true, email || '')
       publishSession(true, email || '')
+      var path = normalizePath(window.location.pathname)
+      if (path === '/accept-terms' || MEMBER_ONLY_ORG_PATHS.indexOf(path) < 0) return
+      fetch('/api/terms-acceptance', {
+        credentials: 'same-origin',
+        cache: 'no-store',
+        headers: { accept: 'application/json' }
+      })
+        .then(function (response) { return response.json().catch(function () { return {} }) })
+        .then(function (body) {
+          if (body && body.signedIn && body.accepted === false) {
+            window.location.replace('/accept-terms?return=' + encodeURIComponent(path))
+          }
+        })
+        .catch(function () {})
     }
 
     function readStoredOrgAccess() {
