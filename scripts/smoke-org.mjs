@@ -284,9 +284,9 @@ async function main() {
     const pass =
       !feed.error
       && feed.status === 200
-      && count === 29
+      && count === 30
       && Array.isArray(articles)
-      && articles.length === 29
+      && articles.length === 30
       && hasTitles
       && !leaksEssay
       && !withdrawn

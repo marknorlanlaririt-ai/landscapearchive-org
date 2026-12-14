@@ -1,4 +1,68 @@
-﻿## 2026-12-10 - The 12 days of Christmas
+﻿## 2026-12-12 - The rise of the decentralised networks
+
+**Scope:** foundation, field-notes
+**Status:** done
+
+### Did
+- Published the Field Note “The rise of the decentralised networks”, dated 12 December 2026, from the draft Mark approved. No Next Steps close. The usual page footer stays.
+
+### Why
+The note is commentary on many holders of a landscape record. It says a local processor network is sought, and that it is not in place.
+
+### Files touched
+- `src/data/fieldNoteDecentralisedNetworks.js`
+- `src/data/articles.js`
+- `src/i18n/fieldNotesChrome.js`
+
+### Follow-ups / blockers
+- Public index now lists 30 notes. Smoke expects 30 on the next deploy. No DNS, Access, Stripe, or secret changes.
+
+### Links
+- https://landscapearchive.org/articles/the-rise-of-the-decentralised-networks/
+- https://a67a526c.landscapearchive-org.pages.dev
+
+## 2026-12-12 - Twelve days of Christmas, third verse
+
+**Scope:** foundation, field-notes
+**Status:** done
+
+### Did
+- Added the third verse to “The 12 days of Christmas”, and the italic line “If you know, you know.” The first two verses stay as they were.
+
+### Why
+Mark extended the note. The third day stops at the ellipsis.
+
+### Files touched
+- `src/data/fieldNoteTwelveDays.js`
+
+### Follow-ups / blockers
+- Production Pages `https://c7c9ef62.landscapearchive-org.pages.dev`. No DNS, Access, Stripe, or secret changes.
+
+### Links
+- https://landscapearchive.org/field-notes/the-12-days-of-christmas/
+
+## 2026-12-11 - Twelve days of Christmas, second verse
+
+**Scope:** foundation, field-notes
+**Status:** done
+
+### Did
+- Replaced the body of “The 12 days of Christmas” with the two verses Mark supplied. Title, date, and the rest of the page stay as they were.
+
+### Why
+The note now includes the second day. Line breaks stay inside the verse.
+
+### Files touched
+- `src/data/fieldNoteTwelveDays.js`
+- `src/pages/field-notes/the-12-days-of-christmas.astro`
+
+### Follow-ups / blockers
+- Production Pages `https://562ae8bb.landscapearchive-org.pages.dev`. No DNS, Access, Stripe, or secret changes.
+
+### Links
+- https://landscapearchive.org/field-notes/the-12-days-of-christmas/
+
+## 2026-12-10 - The 12 days of Christmas
 
 **Scope:** foundation, field-notes
 **Status:** done

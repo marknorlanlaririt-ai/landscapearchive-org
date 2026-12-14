@@ -2,7 +2,7 @@ import { FOUNDATION_AUTHOR_NAME } from './foundationWing.js'
 
 /**
  * Field Note. Title is italic.
- * No dek. No Next Steps close. Body is the one sentence below.
+ * No dek. No Next Steps close. Body is the verse below.
  */
 export const TWELVE_DAYS_NOTE = {
   slug: 'the-12-days-of-christmas',
@@ -18,7 +18,10 @@ export const TWELVE_DAYS_NOTE = {
   sections: [
     {
       paragraphs: [
-        'On the first day of Christmas my true love sent to me, 100 TRX renders in a day.'
+        'On the first day of Christmas\nmy true love sent to me\na hundred TRX renders in a day.',
+        'On the second day of Christmas\nmy true love sent to me\ntwo studio designs (with flythroughs) and a hundred TRX renders in a day.',
+        'On the third day of Christmas\nmy true love sent to me...',
+        '<em>If you know, you know.</em>'
       ]
     }
   ]
