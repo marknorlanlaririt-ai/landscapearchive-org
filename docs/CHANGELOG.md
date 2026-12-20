@@ -1,3 +1,60 @@
+## 2026-12-20 - Field note: untitled
+
+**Scope:** foundation, field-notes, deploy
+**Status:** done
+
+### Did
+- Published the Field Note *untitled*, dated 20 December 2026. Title is italic. The body is the outbound YouTube link. No Next Steps close.
+- Public index now lists 24 notes. Smoke expects 24.
+
+### Why
+Mark asked for a listed Field Note whose title is *untitled* and whose body is the official YouTube link.
+
+### Files touched
+- `src/data/fieldNoteUntitled.js`
+- `src/data/articles.js`
+- `src/i18n/fieldNotesChrome.js`
+- `scripts/smoke-org.mjs`
+
+### Follow-ups / blockers
+- Archive `/field-notes` still serves the 3 December snapshot. That mirror was not redeployed.
+
+### Links
+- https://landscapearchive.org/articles/untitled
+- Foundation deployment `8a7ba267-0496-49de-86e3-148a7a5c60dc`
+- Rollback `89a4f5b4-07ca-4228-bf51-6dae97ee3925`
+
+## 2026-12-20 - Foundation Field Notes listing cleanup
+
+**Scope:** foundation, field-notes, registry, deploy
+**Status:** done
+
+### Did
+- Removed seven founder-selected Field Notes from public listings, homepage updates, and the public index feed while retaining their direct article addresses.
+- Shortened the marked “What remains open” passage and added a restrained working-database note to the field registry.
+- Deployed the Foundation and passed the live smoke suite (68/68).
+
+### Why
+- The selected notes should no longer be promoted in public navigation. The registry is the appropriate public place to state how standard records are maintained without exposing implementation details.
+
+### Files touched
+- `src/data/articles.js`
+- `src/data/recentPublicUpdates.js`
+- `src/i18n/fieldNotesChrome.js`
+- `src/pages/articles.astro`
+- `src/pages/field-notes.json.js`
+- `src/pages/registry.astro`
+- `scripts/smoke-org.mjs`
+- `public/foundation-wing/tla185-fields.integrity.json`
+- `DEPLOY_LOG.md`
+
+### Follow-ups / blockers
+- None.
+
+### Links
+- Foundation deployment `89a4f5b4-07ca-4228-bf51-6dae97ee3925`
+- Rollback `6eb20841-3703-41e2-8326-6d18c18971e6`
+
 ## 2026-12-14 - Terms step, motion, and deploy checks
 
 **Scope:** auth, marketing, studio-plus-worker, foundation, deploy

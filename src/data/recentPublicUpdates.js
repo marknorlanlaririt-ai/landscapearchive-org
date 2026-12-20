@@ -1,7 +1,7 @@
 import {
   BUILT_ENVIRONMENT_EXPORTS_PORTAL_URL
 } from './builtEnvironmentExports.js'
-import { PUBLISHED_FIELD_NOTES } from './articles.js'
+import { LISTED_FIELD_NOTES } from './articles.js'
 
 /**
  * Homepage "What's new" items — interim public milestones, plus the latest
@@ -212,7 +212,7 @@ export const FIELD_NOTES_IN_UPDATES_LIMIT = 6
 export function fieldNotesAsPublicUpdates(limit = FIELD_NOTES_IN_UPDATES_LIMIT) {
   const cap = Number.isFinite(limit) ? limit : FIELD_NOTES_IN_UPDATES_LIMIT
   return Object.freeze(
-    [...PUBLISHED_FIELD_NOTES]
+    [...LISTED_FIELD_NOTES]
       .filter((note) => note && note.status === 'published' && note.slug && note.title && note.date)
       .map((note, index) => ({ note, index }))
       .sort((a, b) => {

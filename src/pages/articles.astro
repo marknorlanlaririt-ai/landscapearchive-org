@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro'
 import {
-  PUBLISHED_FIELD_NOTES,
+  LISTED_FIELD_NOTES,
   PLANNED_FIELD_NOTES,
   formatArticleDate
 } from '../data/articles.js'
@@ -14,7 +14,7 @@ function publishedNoteHref(article) {
 }
 
 /** Newest first, same date order as the homepage strip. Same day keeps source order. */
-const publishedNotes = [...PUBLISHED_FIELD_NOTES]
+const publishedNotes = [...LISTED_FIELD_NOTES]
   .map((article, index) => ({ article, index }))
   .sort((a, b) => {
     const byDate = String(b.article.date).localeCompare(String(a.article.date))

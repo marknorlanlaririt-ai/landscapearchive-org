@@ -1,4 +1,4 @@
-import { PUBLISHED_FIELD_NOTES } from '../data/articles.js'
+import { LISTED_FIELD_NOTES } from '../data/articles.js'
 import { SITE_ORIGIN } from '../data/site.js'
 import {
   archiveFieldNoteUrl,
@@ -34,7 +34,7 @@ function mapArticle(article) {
 }
 
 export async function GET() {
-  const articles = PUBLISHED_FIELD_NOTES.map(mapArticle)
+  const articles = LISTED_FIELD_NOTES.map(mapArticle)
   const body = {
     version: 3,
     generatedAt: new Date().toISOString(),

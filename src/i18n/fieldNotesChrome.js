@@ -5,31 +5,17 @@
 
 const NOTES = [
   {
+    slug: 'untitled',
+    en: {
+      title: 'untitled',
+      dek: ''
+    }
+  },
+  {
     slug: 'the-rise-of-the-decentralised-networks',
     en: {
       title: 'The rise of the decentralised networks',
       dek: 'A professional record is leaving the single office, the single vendor, and the single institute. The networks that keep more than one copy are already ordinary in other fields. In landscape practice they are only beginning.'
-    }
-  },
-  {
-    slug: 'the-12-days-of-christmas',
-    en: {
-      title: 'The 12 days of Christmas',
-      dek: ''
-    }
-  },
-  {
-    slug: 'secrets-and-variables-part-two',
-    en: {
-      title: 'Secrets and variables, part two',
-      dek: ''
-    }
-  },
-  {
-    slug: 'secrets-and-variables',
-    en: {
-      title: 'Secrets and variables',
-      dek: ''
     }
   },
   {

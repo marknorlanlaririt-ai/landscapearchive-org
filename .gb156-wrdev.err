@@ -1,0 +1,18 @@
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mNo compatibility_date was specified. Using today's date: 2026-12-20.[0m
+
+  ❯❯ Add one to your Wrangler configuration file: compatibility_date = "2026-12-20", or
+  ❯❯ Pass it in your terminal: wrangler pages dev [<DIRECTORY>] --compatibility-date=2026-12-20
+  
+  See [4mhttps://developers.cloudflare.com/workers/platform/compatibility-dates/[0m for more information.
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mservice core:user:98c00c76-4210-420a-b6a5-ea42cfc90b7d: This Worker requires compatibility date "2026-12-20", but the newest date supported by this server binary is "2026-07-08".[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mThe Workers runtime failed to start. There was likely a problem with the workerd binary or your configuration.[0m
+
+  Runtime stderr:
+  {"timestamp":"1797769319181","level":"error","source":"src/workerd/server/json-logger.c++:127","message":"service core:user:98c00c76-4210-420a-b6a5-ea42cfc90b7d: This Worker requires compatibility date \"2026-12-20\", but the newest date supported by this server binary is \"2026-07-08\".","context_depth":0}
+
+
+🪵  Logs were written to "C:\Users\larir\.wrangler\logs\wrangler-2026-12-20_12-21-57_461.log"

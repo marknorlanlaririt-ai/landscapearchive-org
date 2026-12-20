@@ -267,7 +267,69 @@ export const foundationTopicPages = Object.freeze({
       }
     ]
   },
-  volunteers: {
+  stewardship: {
+    slug: 'stewardship',
+    title: 'Stewardship',
+    lead: 'Draft governance under interim stewardship. The Landscape Archive Foundation is stewarded and powered by The Landscape Vault Pty Ltd until an independent Foundation entity is established.',
+    placeholder: false,
+    sections: [
+      {
+        id: 'interim-stewardship',
+        heading: 'Interim stewardship',
+        paragraphs: [
+          'The Foundation name reflects intended stewardship once an independent entity exists. In the interim it is stewarded and powered by The Landscape Vault Pty Ltd, which holds copyright in the public specification pending assignment. Commercial operations: The Landscape Archive Pty Ltd.',
+          'TLA-185 and related Archive work are authored by The Landscape Archive. They are not the property of any professional institute, association, or working group.',
+          'These pages describe draft governance and licence terms for discussion only. Seek qualified legal advice before relying on them.'
+        ],
+        actions: [
+          { label: 'Interim stewardship on Governance', href: `${GOVERNANCE_PATH}#interim-stewardship` }
+        ]
+      },
+      {
+        id: 'three-entities',
+        heading: 'Three-entity structure',
+        paragraphs: [
+          'A separation of roles keeps the public specification clean of commercial control. The commercial and IP layers exist today; the Foundation layer is proposed and not yet an independent entity.'
+        ],
+        bullets: [
+          'The Landscape Vault Pty Ltd (IP custodian, today) holds proprietary IP and interim copyright in the public specification, pending assignment. It stewards and powers the Foundation until it incorporates.',
+          'The Landscape Archive Pty Ltd (commercial operator, today) runs SaaS, Library, Hub, the Data API, Revit / BIM integrations, subscriptions, contracts and support.',
+          'The Landscape Archive Foundation (standards steward, proposed) is the intended independent steward for public specification stewardship, the open RFC / registry process, and First Nations advisory review (proposed). It is not yet incorporated.'
+        ],
+        actions: [
+          { label: 'Three-entity structure on Governance', href: `${GOVERNANCE_PATH}#three-entity-structure` }
+        ]
+      },
+      {
+        id: 'what-is-stewarded',
+        heading: 'What is stewarded',
+        paragraphs: [
+          'Until the Foundation incorporates, the open specification remains published here under interim stewardship by The Landscape Vault Pty Ltd, with commercial operations through The Landscape Archive Pty Ltd.'
+        ],
+        bullets: [
+          'TLA-185 / TLA-169 specification under CC BY-NC-ND 4.0',
+          'TLA-VIS vocabulary and specification under CC BY 4.0; name and conformance mark retained',
+          'Species values, automation, the plant engine, and commercial assets excluded from the open layer'
+        ],
+        actions: [
+          { label: 'Licence', href: '/licence' },
+          { label: 'Registry', href: REGISTRY_PATH }
+        ]
+      },
+      {
+        id: 'succession-and-incorporation',
+        heading: 'Succession and incorporation',
+        paragraphs: [
+          'Formal wills, assignments, and succession instruments remain matters for counsel and entity formation. Governance pages state the public intention while incorporation is prepared.',
+          'Copyright in the public specification is intended for assignment to the Foundation when a suitable independent entity is established.'
+        ],
+        actions: [
+          { label: 'Founding charter', href: '/founding-charter' },
+          { label: 'Governance', href: GOVERNANCE_PATH }
+        ]
+      }
+    ]
+  },  volunteers: {
     slug: 'volunteers',
     title: 'Volunteers',
     lead: `Practical ways to help steward the open ${TLA185_DISPLAY_ID} specification — documentation, schema review, crosswalks, and community outreach — while the Foundation operates under interim draft governance.`,

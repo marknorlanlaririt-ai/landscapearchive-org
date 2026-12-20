@@ -281,15 +281,26 @@ async function main() {
     const withdrawn = Boolean(
       articles?.some((article) => article?.slug === 'oops-i-did-it-again' || article?.slug === 'father-and-son')
     )
+    const unlistedSlugs = new Set([
+      'the-12-days-of-christmas',
+      'secrets-and-variables-part-two',
+      'evermore',
+      'fearless',
+      'the-impossible-dream',
+      'the-prayer',
+      'secrets-and-variables'
+    ])
+    const hasUnlisted = Boolean(articles?.some((article) => unlistedSlugs.has(article?.slug)))
     const pass =
       !feed.error
       && feed.status === 200
-      && count === 30
+      && count === 24
       && Array.isArray(articles)
-      && articles.length === 30
+      && articles.length === 24
       && hasTitles
       && !leaksEssay
       && !withdrawn
+      && !hasUnlisted
     checks.push({
       id: 'field-notes-json-public',
       label: 'GET /field-notes.json lists titles without essay bodies',
@@ -298,7 +309,7 @@ async function main() {
         ? feed.error
         : pass
           ? `HTTP 200 · count ${count}`
-          : `HTTP ${feed.status || 0} · count=${count} · articles=${articles ? articles.length : 'missing'} · titles=${hasTitles} · leak=${leaksEssay} · withdrawn=${withdrawn}`
+          : `HTTP ${feed.status || 0} · count=${count} · articles=${articles ? articles.length : 'missing'} · titles=${hasTitles} · leak=${leaksEssay} · withdrawn=${withdrawn} · unlisted=${hasUnlisted}`
     })
   }
 

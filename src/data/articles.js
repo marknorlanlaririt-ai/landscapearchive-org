@@ -10,6 +10,7 @@ import { ALGORITHM_OF_PLANTS_NOTE } from './fieldNoteAlgorithmOfPlants.js'
 import { EVERMORE_NOTE } from './fieldNoteEvermore.js'
 import { TWELVE_DAYS_NOTE } from './fieldNoteTwelveDays.js'
 import { DECENTRALISED_NETWORKS_NOTE } from './fieldNoteDecentralisedNetworks.js'
+import { UNTITLED_NOTE } from './fieldNoteUntitled.js'
 import { FEARLESS_NOTE } from './fieldNoteFearless.js'
 import { NATURE_VERSUS_NURTURE_NOTE } from './fieldNoteNatureVersusNurture.js'
 
@@ -78,6 +79,7 @@ export const FIELD_NOTES_NEXT_STEPS = Object.freeze({
       ]
 })
 export const FIELD_NOTES = Object.freeze([
+  UNTITLED_NOTE,
   DECENTRALISED_NETWORKS_NOTE,
   TWELVE_DAYS_NOTE,
   EVERMORE_NOTE,
@@ -368,7 +370,7 @@ export const FIELD_NOTES = Object.freeze([
         heading: 'What remains open',
         paragraphs: [
           'If the future of practice does stem from years and from contribution, it will be because the studios live that way, not because a Field Note said so. Directorship will still be a decision made by people who can be asked, later, what they saw.',
-          'The hesitation stays in the record. To name an order is not to command it. The profession’s future is not this page.'
+          'The hesitation stays in the record.'
         ],
         actions: [
           {
@@ -2030,6 +2032,19 @@ export const FIELD_NOTES = Object.freeze([
 ])
 
 export const PUBLISHED_FIELD_NOTES = FIELD_NOTES.filter((a) => a.status === 'published')
+export const UNLISTED_FIELD_NOTE_SLUGS = Object.freeze([
+  'the-12-days-of-christmas',
+  'secrets-and-variables-part-two',
+  'evermore',
+  'fearless',
+  'the-impossible-dream',
+  'the-prayer',
+  'secrets-and-variables'
+])
+const UNLISTED_FIELD_NOTE_SLUG_SET = new Set(UNLISTED_FIELD_NOTE_SLUGS)
+export const LISTED_FIELD_NOTES = PUBLISHED_FIELD_NOTES.filter(
+  (article) => !UNLISTED_FIELD_NOTE_SLUG_SET.has(article.slug)
+)
 export const PLANNED_FIELD_NOTES = FIELD_NOTES.filter((a) => a.status === 'planned')
 
 export function getArticle(slug) {
