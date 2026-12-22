@@ -270,66 +270,45 @@ export const foundationTopicPages = Object.freeze({
   stewardship: {
     slug: 'stewardship',
     title: 'Stewardship',
-    lead: 'Draft governance under interim stewardship. The Landscape Archive Foundation is stewarded and powered by The Landscape Vault Pty Ltd until an independent Foundation entity is established.',
+    lead: 'The Archive is looked after so that the record of the world\u2019s plants, and the open standards around it, can continue beyond any one person who maintains it.',
     placeholder: false,
     sections: [
       {
-        id: 'interim-stewardship',
-        heading: 'Interim stewardship',
+        id: 'the-steward',
+        heading: 'The Steward',
         paragraphs: [
-          'The Foundation name reflects intended stewardship once an independent entity exists. In the interim it is stewarded and powered by The Landscape Vault Pty Ltd, which holds copyright in the public specification pending assignment. Commercial operations: The Landscape Archive Pty Ltd.',
-          'TLA-185 and related Archive work are authored by The Landscape Archive. They are not the property of any professional institute, association, or working group.',
-          'These pages describe draft governance and licence terms for discussion only. Seek qualified legal advice before relying on them.'
-        ],
-        actions: [
-          { label: 'Interim stewardship on Governance', href: `${GOVERNANCE_PATH}#interim-stewardship` }
+          'The Archive is maintained by a named Steward, currently Mark Norlan Laririt.',
+          'The Steward is responsible for the integrity of the data, the quality of the pipeline and scheduled jobs, the public face of the three sites, the security of keys and credentials, the accuracy of the public specification and its registry, and the Field Notes, which are the Archive\u2019s public voice.',
+          'This statement follows the Archive charter. The charter is still a draft and has not been signed.'
         ]
       },
       {
-        id: 'three-entities',
-        heading: 'Three-entity structure',
+        id: 'succession',
+        heading: 'Succession',
         paragraphs: [
-          'A separation of roles keeps the public specification clean of commercial control. The commercial and IP layers exist today; the Foundation layer is proposed and not yet an independent entity.'
+          'If the Steward is unable to continue, succession follows this order.'
         ],
         bullets: [
-          'The Landscape Vault Pty Ltd (IP custodian, today) holds proprietary IP and interim copyright in the public specification, pending assignment. It stewards and powers the Foundation until it incorporates.',
-          'The Landscape Archive Pty Ltd (commercial operator, today) runs SaaS, Library, Hub, the Data API, Revit / BIM integrations, subscriptions, contracts and support.',
-          'The Landscape Archive Foundation (standards steward, proposed) is the intended independent steward for public specification stewardship, the open RFC / registry process, and First Nations advisory review (proposed). It is not yet incorporated.'
-        ],
-        actions: [
-          { label: 'Three-entity structure on Governance', href: `${GOVERNANCE_PATH}#three-entity-structure` }
+          'A named successor, recorded in the charter. A successor has not yet been named.',
+          'Keys, credentials and documentation transfer to the successor.',
+          'Object storage and the cloud database are transferred to the successor\u2019s accounts.',
+          'The automation library and scheduled tasks are handed over with the stewardship manual.',
+          'Copyright in the public specification is assigned according to the entity structure: to the Foundation when it is incorporated, or to The Landscape Vault Pty Ltd in the interim.'
         ]
       },
       {
-        id: 'what-is-stewarded',
-        heading: 'What is stewarded',
+        id: 'continuity',
+        heading: 'The Archive continues',
         paragraphs: [
-          'Until the Foundation incorporates, the open specification remains published here under interim stewardship by The Landscape Vault Pty Ltd, with commercial operations through The Landscape Archive Pty Ltd.'
-        ],
-        bullets: [
-          'TLA-185 / TLA-169 specification under CC BY-NC-ND 4.0',
-          'TLA-VIS vocabulary and specification under CC BY 4.0; name and conformance mark retained',
-          'Species values, automation, the plant engine, and commercial assets excluded from the open layer'
-        ],
-        actions: [
-          { label: 'Licence', href: '/licence' },
-          { label: 'Registry', href: REGISTRY_PATH }
-        ]
-      },
-      {
-        id: 'succession-and-incorporation',
-        heading: 'Succession and incorporation',
-        paragraphs: [
-          'Formal wills, assignments, and succession instruments remain matters for counsel and entity formation. Governance pages state the public intention while incorporation is prepared.',
-          'Copyright in the public specification is intended for assignment to the Foundation when a suitable independent entity is established.'
-        ],
-        actions: [
-          { label: 'Founding charter', href: '/founding-charter' },
-          { label: 'Governance', href: GOVERNANCE_PATH }
+          'The Archive does not end when the Steward can no longer continue. It is a record of the world\u2019s plants and a set of open standards for landscape architecture, not a personal project.',
+          'The structured data is held in a cloud database, and the models, textures, renders and receipts are held in object storage. Both sit outside the Steward\u2019s physical control.',
+          'A secondary backup of the structured data is intended to be kept at an independent institution, such as a university herbarium, a government botanic garden, or a national library, by agreement with the Steward. That backup is for continuity, not for publication. It is read-only and access-controlled.',
+          'The source of truth is the private object storage. Local files on the working machines are working copies.'
         ]
       }
     ]
-  },  volunteers: {
+  },
+  volunteers: {
     slug: 'volunteers',
     title: 'Volunteers',
     lead: `Practical ways to help steward the open ${TLA185_DISPLAY_ID} specification — documentation, schema review, crosswalks, and community outreach — while the Foundation operates under interim draft governance.`,

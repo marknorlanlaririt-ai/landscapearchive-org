@@ -80,6 +80,7 @@ export const SITE_NAV_LINKS = Object.freeze([
   { id: 'adopt', label: 'Adopt', href: '/adopt', inHeader: true, inFooter: true },
   { id: 'registry', label: 'Registry', href: '/registry', inHeader: true, inFooter: true },
   { id: 'governance', label: 'Governance', href: '/governance', inHeader: true, inFooter: true },
+  { id: 'stewardship', label: 'Stewardship', href: '/stewardship', inHeader: false, inFooter: true },
   { id: 'industry-practice', label: 'Practice', href: '/industry-practice', inHeader: true, inFooter: true },
   { id: 'licence', label: 'Licence', href: '/licence', inHeader: true, inFooter: true },
   { id: 'articles', label: 'Field Notes', href: '/articles', inHeader: true, inFooter: true },
