@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>TLA-185 + TLA-VIS â€” Landscape Archive (portrait)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1080px;
+      height: 1350px;
+      overflow: hidden;
+      background: #1a1e22;
+      font-family: Poppins, "Segoe UI", Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: geometricPrecision;
+    }
+    .poster {
+      width: 1080px;
+      height: 1350px;
+      display: grid;
+      grid-template-rows: 1fr 80px;
+    }
+    .fields {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+    }
+    .fields::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      margin-left: -1px;
+      background: #F4F0E8;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 72px 52px 56px;
+      color: #F4F0E8;
+    }
+    .field--185 {
+      background-color: #2C4258;
+      background-image: linear-gradient(160deg, #5a7a96 0%, #2C4258 52%, #121c28 100%);
+      box-shadow: inset 0 140px 180px -40px rgba(122, 158, 186, 0.55), inset 0 -160px 200px -30px rgba(8, 14, 22, 0.72);
+    }
+    .field--vis {
+      background-color: #C4884F;
+      background-image: linear-gradient(160deg, #e8b86a 0%, #C4884F 52%, #8f5424 100%);
+      box-shadow: inset 0 140px 180px -40px rgba(255, 214, 140, 0.5), inset 0 -160px 200px -30px rgba(92, 42, 12, 0.55);
+    }
+    .kicker {
+      font-size: 17px;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+    .name {
+      margin-top: 28px;
+      font-size: 96px;
+      font-weight: 600;
+      letter-spacing: -0.045em;
+      line-height: 0.9;
+    }
+    .verbs {
+      margin-top: 48px;
+      font-size: 42px;
+      font-weight: 300;
+      letter-spacing: -0.03em;
+      line-height: 1.14;
+    }
+    .stat { margin-top: auto; padding-top: 36px; }
+    .stat-num {
+      display: block;
+      font-size: 176px;
+      font-weight: 600;
+      letter-spacing: -0.05em;
+      line-height: 0.88;
+    }
+    .stat-label {
+      display: block;
+      margin-top: 10px;
+      font-size: 38px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .stat-label--fields {
+      font-size: 36px;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      text-transform: none;
+    }
+    .licence {
+      margin-top: 32px;
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.88;
+    }
+    .foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 52px;
+      background: #F4F0E8;
+      color: #1A1E22;
+    }
+    .foot-brand {
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+    }
+    .foot-url {
+      font-size: 13px;
+      font-weight: 400;
+    }
+  </style>
+</head>
+<body>
+  <article class="poster" aria-label="TLA-185 and TLA-VIS sibling standards">
+    <div class="fields">
+      <section class="field field--185">
+        <div>
+          <p class="kicker">Foundation</p>
+          <h1 class="name">TLA-185</h1>
+          <p class="verbs">identify<br>name<br>record</p>
+        </div>
+        <div class="stat">
+          <span class="stat-num">185</span>
+          <span class="stat-label stat-label--fields">fields</span>
+          <p class="licence">CC BY-NC-ND 4.0</p>
+        </div>
+      </section>
+      <section class="field field--vis">
+        <div>
+          <p class="kicker">Grammar</p>
+          <h2 class="name">TLA-VIS</h2>
+        </div>
+        <div class="stat">
+          <span class="stat-num">330</span>
+          <span class="stat-label stat-label--fields">terms</span>
+          <p class="verbs" style="margin-top: 28px;">visualise<br>condition</p>
+          <p class="licence">CC BY 4.0</p>
+        </div>
+      </section>
+    </div>
+    <footer class="foot">
+      <span class="foot-brand">LANDSCAPE ARCHIVE</span>
+      <span class="foot-url">landscapearchive.org</span>
+    </footer>
+  </article>
+</body>
+</html>
+
+

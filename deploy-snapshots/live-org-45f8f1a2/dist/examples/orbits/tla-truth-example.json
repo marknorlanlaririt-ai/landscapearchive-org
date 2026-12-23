@@ -1,0 +1,20 @@
+{
+  "schema_id": "la.archive.site-truth.v1",
+  "schema_version": 1,
+  "pack_id": "truth-ex-001",
+  "created_at": "2026-07-26T00:00:00.000Z",
+  "verification": {
+    "status": "conformance_checked",
+    "method_ref": "veritas-run-2026-07-001",
+    "evid_pack_ref": "evid-ex-001",
+    "note": "Verification status over evidence pack only. Does not assert continuous absolute ground truth."
+  },
+  "claim_scope": {
+    "topic": "site_survey",
+    "statement": "Contour and existing-tree survey aligned to design base"
+  },
+  "tla185_refs": {
+    "record_id": null,
+    "field_paths": ["site.survey_ref"]
+  }
+}

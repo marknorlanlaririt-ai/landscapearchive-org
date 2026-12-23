@@ -1,0 +1,23 @@
+{
+  "title": "Workbench LOD 100 teaching massing — Lomandra longifolia",
+  "speciesKey": "lomandra-longifolia",
+  "scientificName": "Lomandra longifolia",
+  "presetId": "grassLomandra",
+  "lod": "LOD 100",
+  "representation": "symbolic-planning-geometry",
+  "nature_class": "synthetic",
+  "generation": {
+    "method": "procedural",
+    "tool": "workbench"
+  },
+  "honesty": [
+    "This is schematic massing, not a detailed mesh and not a survey.",
+    "TLA-SYN marks the asset synthetic so it cannot inherit survey authority.",
+    "Companion schedule row r3 remains candidate-not-specified.",
+    "Commercial Workbench / Hub geometry is not shipped in this Foundation folder."
+  ],
+  "operatorPath": "Commercial Admin LOD 100 packs stay on the Archive product path — not shipped in this Foundation folder.",
+  "synHref": "./tla-syn-workbench-lod100.json",
+  "lodHref": "./tla-lod-concept-gate.json",
+  "scheduleHref": "/examples/before-after-conformance/"
+}

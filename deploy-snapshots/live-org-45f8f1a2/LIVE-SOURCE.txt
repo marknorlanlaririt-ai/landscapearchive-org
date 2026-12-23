@@ -1,0 +1,24 @@
+Live landscapearchive.org snapshot - Cloudflare Pages project landscapearchive-org
+Deployment: 45f8f1a2-0afb-4e17-95d5-823163065522 (production, https://45f8f1a2.landscapearchive-org.pages.dev)
+Created:    21 Dec 2026, 11:50 PM (UTC+11)  [2026-12-21T12:50:13Z]
+Message:    A2 gradient Studio+ plus in footer
+Still the production deployment of landscapearchive-org when this snapshot was made (23 Dec 2026).
+landscapearchive.org itself is served through the la-org-apex-proxy Worker, which fronts this project.
+
+Contents
+- dist/       the deployed static files: all 266 files in the deployment's asset manifest match
+              Cloudflare's own content hashes (blake3 of base64 content + extension), plus the
+              deployed _headers and _redirects.
+- functions/  the Pages Functions source compiled into this deployment's Functions bundle.
+- src/        the src/data and src/i18n files the Functions import, from the same deploy folder
+              (/workspace/gb177-org-recover/stage on the build box).
+
+Verification
+- Manifest: 266/266 deployed assets identical.
+- Live: /, /sign-in, /contact, /articles/evermore, _astro CSS and security.txt fetched from
+  45f8f1a2.landscapearchive-org.pages.dev and landscapearchive.org are byte-identical to dist/.
+- Live response headers match dist/_headers, and /vault redirects to vault.landscapearchive.org
+  as dist/_redirects says.
+
+Notes
+- This is a snapshot of the deployed output, kept apart from the working source tree.

@@ -1,0 +1,29 @@
+{
+  "packId": "sg",
+  "country": "SG",
+  "label": "Singapore",
+  "status": "starter",
+  "subnational": {
+    "fieldKey": "jurisdiction.stateOrTerritory",
+    "label": "Planning region",
+    "codes": [
+      { "code": "SG", "label": "Singapore (city-state)" }
+    ]
+  },
+  "datasetBindings": [
+    {
+      "slot": "climate",
+      "label": "MSS / regional climate layers (indicative)",
+      "href": "http://www.weather.gov.sg/climate-climate-of-singapore/",
+      "note": "Indicative climate pointer."
+    },
+    {
+      "slot": "projections",
+      "label": "Singapore climate projections (indicative)",
+      "href": "https://www.nccs.gov.sg/",
+      "note": "Illustrative projection slot for TLA-185 scenario fields — screening only."
+    }
+  ],
+  "crosswalks": [],
+  "honesty": "Starter jurisdiction pack for Singapore. Does not open a Singapore Archive hub, SGD checkout, or trademark claims. Planned domain placeholders are not ownership claims."
+}

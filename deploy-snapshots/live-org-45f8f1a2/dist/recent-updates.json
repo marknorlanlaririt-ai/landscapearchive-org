@@ -1,0 +1,189 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-20T14:09:01.016Z",
+  "source": "https://landscapearchive.org",
+  "count": 29,
+  "updates": [
+    {
+      "date": "2026-12-20",
+      "title": "untitled",
+      "summary": "",
+      "href": "https://landscapearchive.org/articles/untitled",
+      "kind": "field-note"
+    },
+    {
+      "date": "2026-12-12",
+      "title": "The rise of the decentralised networks",
+      "summary": "A professional record is leaving the single office, the single vendor, and the single institute. The networks that keep more than one copy are already ordinary in other fields. In landscape practice they are only beginning.",
+      "href": "https://landscapearchive.org/articles/the-rise-of-the-decentralised-networks",
+      "kind": "field-note"
+    },
+    {
+      "date": "2026-11-26",
+      "title": "Nature versus nurture: The dichotomy and grand theft of the architected landscape",
+      "summary": "On designing what already grows, self-knowledge, and a new frontier in leadership.",
+      "href": "https://landscapearchive.org/articles/nature-versus-nurture-the-dichotomy-and-grand-theft-of-the-architected-landscape",
+      "kind": "field-note"
+    },
+    {
+      "date": "2026-11-17",
+      "title": "The algorithm of plants: After the fire",
+      "summary": "On Lindenmayer systems, architectural models, and a licensed picture that still has to carry the record.",
+      "href": "https://landscapearchive.org/articles/the-algorithm-of-plants-after-the-fire",
+      "kind": "field-note"
+    },
+    {
+      "date": "2026-10-19",
+      "title": "Equity and progression in Landscape Practice",
+      "summary": "Let the years speak, and let contribution name the director. If the rooms of the profession were founded again, what would they ask of a year, and of a life spent with the ground.",
+      "href": "https://landscapearchive.org/articles/equity-and-progression-in-landscape-practice",
+      "kind": "field-note"
+    },
+    {
+      "date": "2026-09-25",
+      "title": "Further holdings",
+      "summary": "The Archive record today is the plant. The same shape could hold a material, a medium, or a fitting. None of that is published, and none of it is a Foundation standard.",
+      "href": "https://landscapearchive.org/articles/further-holdings",
+      "kind": "field-note"
+    },
+    {
+      "date": "2026-09-07",
+      "title": "TLA-VIS published",
+      "summary": "The Foundation publishes TLA-VIS, a plant visualisation grammar: 330 terms across eight modules. Sibling to TLA-185. Vocabulary and specification under CC BY 4.0.",
+      "href": "https://landscapearchive.org/standards/tla-vis"
+    },
+    {
+      "date": "2026-07-30",
+      "title": "Creative Commons inheritance",
+      "summary": "The Foundation heralds Creative Commons for the future of landscape architecture: keeping the open metadata grammar public so practitioners seventy years from now can still cite and check honest project records. Stewardship succession.",
+      "href": "https://landscapearchive.org/governance#creative-commons-inheritance"
+    },
+    {
+      "date": "2026-07-30",
+      "title": "Foundation mission and digital twin potential",
+      "summary": "The Landscape Archive Foundation centres labour, liability, visibility, and dignity — and explores the potential that, once incorporated, it could help steward a digital twin commons for landscape architecture. EBDA and ELDX remain two distinct institutional instruments.",
+      "href": "https://landscapearchive.org/governance#digital-twin-foundation"
+    },
+    {
+      "date": "2026-07-30",
+      "title": "Landscape-native software initiative",
+      "summary": "Foundation programme under consultation: innovative in-studio coding knowledge and landscape architectural native software for the future of the industry, with open grammar so records stay citable across practices.",
+      "href": "https://landscapearchive.org/governance#platform-adoption"
+    },
+    {
+      "date": "2026-07-26",
+      "title": "TLA-185 registry integrity (SHA-256)",
+      "summary": "Public integrity registry for the open field-dictionary JSON: published SHA-256 digests so anyone can confirm they have the authentic snapshot.",
+      "href": "https://landscapearchive.org/registry-integrity"
+    },
+    {
+      "date": "2026-07-24",
+      "title": "Institutional asks: EBDA and ELDX",
+      "summary": "The Foundation asks for two proposed instruments beside TLA-185: EBDA (ecological & built-environment data stewardship gravity) and ELDX (cross-border land/landscape interchange).",
+      "href": "https://landscapearchive.org/governance#institutional-asks"
+    },
+    {
+      "date": "2026-07-23",
+      "title": "Draft orbit pages (SYN / EVID / ML)",
+      "summary": "Public draft HTML for TLA-SYN, TLA-EVID, and TLA-ML with golden JSON examples.",
+      "href": "https://landscapearchive.org/standards"
+    },
+    {
+      "date": "2026-07-23",
+      "title": "Evidence Checker wired to TLA-EVID (upload paused)",
+      "summary": "Evidence Checker recognises Draft TLA-EVID audit-pack JSON. Upload remains unavailable while stewardship arrangements are clarified; the open specification remains under CC BY-NC-ND 4.0.",
+      "href": "https://landscapearchive.org/evidence-checker"
+    },
+    {
+      "date": "2026-07-23",
+      "title": "Foundation Approved vs Archive Seal",
+      "summary": "Counsel-ready distinction page: open-spec conformance (when criteria publish) is not a commercial Seal. Draft posture stated honestly.",
+      "href": "https://landscapearchive.org/foundation-approved"
+    },
+    {
+      "date": "2026-07-23",
+      "title": "Standards constellation (draft orbits)",
+      "summary": "TLA-185 remains the published spine. Draft orbits TLA-SYN, TLA-EVID, and TLA-ML are named for consultation.",
+      "href": "https://landscapearchive.org/governance#standards-constellation"
+    },
+    {
+      "date": "2026-07-13",
+      "title": "Dictionary & schema in plain language",
+      "summary": "Short Foundation explainer for practices, students, and procurement: what a term, the field dictionary, and the schema pack are.",
+      "href": "https://landscapearchive.org/industry-practice#in-plain-language"
+    },
+    {
+      "date": "2026-07-13",
+      "title": "Dictionary term proposals (no GitHub required)",
+      "summary": "Form for TLA-185 dictionary changes: structured rationale and evidence links, steward review only — nothing auto-merges into the field registry.",
+      "href": "https://landscapearchive.org/propose-term"
+    },
+    {
+      "date": "2026-07-13",
+      "title": "Draft consultation — request a review pack",
+      "summary": "Critique invite for the open TLA-185 schema pack: governance and awards CTAs, on-site review-pack form, and Evidence Checker.",
+      "href": "https://landscapearchive.org/governance#draft-consultation"
+    },
+    {
+      "date": "2026-07-13",
+      "title": "Industry & practice education path",
+      "summary": "Clear path: open field dictionary → Studio Pilot → Evidence Checker → draft consultation, with thin learning modules for studios and practices.",
+      "href": "https://landscapearchive.org/industry-practice"
+    },
+    {
+      "date": "2026-07-13",
+      "title": "Procurement / RFQ checklist",
+      "summary": "Printable one-pager for RFQs and studio briefs citing the open TLA-185 grammar — Evidence Checker, validator, and published procurement sentence.",
+      "href": "https://landscapearchive.org/industry-practice#rfq-checklist"
+    },
+    {
+      "date": "2026-07-13",
+      "title": "Studio Pilot Kit",
+      "summary": "Practice citation loop on the adoption guide: open field dictionary, validator, Evidence Checker, and procurement sentence.",
+      "href": "https://landscapearchive.org/adopt#studio-pilot"
+    },
+    {
+      "date": "2026-07-13",
+      "title": "Studio Pilot outreach pack",
+      "summary": "Copy-paste cohort tracker (3–5 studios) plus invite email for one mandated TLA-185 deliverable.",
+      "href": "https://landscapearchive.org/adopt#studio-pilot-outreach"
+    },
+    {
+      "date": "2026-07-13",
+      "title": "Technical reviewers & registry contributors",
+      "summary": "Curated volunteer intake to stress-test field-dictionary corners. Email and pack review welcome while GitHub access remains limited.",
+      "href": "https://landscapearchive.org/volunteers#technical-reviewers"
+    },
+    {
+      "date": "2026-07-11",
+      "title": "Foundation downloads & Evidence Checker",
+      "summary": "Open artefacts index and a browser inspector for TLA-185 JSON and Archive Audit Packs (.tlaa). Commercial Landscape Archive Packages (.tla) and encrypted .lapkg are out of scope for Foundation tooling.",
+      "href": "https://landscapearchive.org/evidence-checker"
+    },
+    {
+      "date": "2026-07-08",
+      "title": "Founding charter consultation",
+      "summary": "Draft constitution for The Landscape Archive Foundation (proposed CLG). Consultation draft for founding-alliance review.",
+      "href": "https://landscapearchive.org/founding-charter"
+    },
+    {
+      "date": "2026-07-08",
+      "title": "Open standard adoption guide",
+      "summary": "Reference adoption path: download the open pack, cite the registry, and add the procurement sentence to one deliverable (self-serve validators paused). Documents why a mandated pilot deliverable precedes governance outreach.",
+      "href": "https://landscapearchive.org/adopt"
+    },
+    {
+      "date": "2026-07-07",
+      "title": "Awards and the data architecture",
+      "summary": "Category rubrics now describe how peer assessment references the field registry and published interchange profiles across architectural, civic, and engineering delivery streams.",
+      "href": "https://landscapearchive.org/awards#data-architecture-alignment"
+    },
+    {
+      "date": "2026-07-07",
+      "title": "Built environment export profiles",
+      "summary": "Interchange bindings for IFC property sets, GeoJSON civic registries, USD metadata sidecars, and spreadsheet crosswalks — JSON schemas and worked examples on the schema portal.",
+      "href": "https://schema.landscapearchive.org/examples/built-environment/manifest.json",
+      "external": true
+    }
+  ]
+}

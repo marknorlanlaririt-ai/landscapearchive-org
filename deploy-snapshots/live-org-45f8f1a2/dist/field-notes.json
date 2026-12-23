@@ -1,0 +1,467 @@
+{
+  "version": 3,
+  "generatedAt": "2026-12-20T14:09:00.863Z",
+  "source": "https://landscapearchive.org",
+  "membersOnly": false,
+  "signInRequired": false,
+  "count": 24,
+  "articles": [
+    {
+      "slug": "untitled",
+      "title": "untitled",
+      "dek": "",
+      "author": "The Landscape Archive",
+      "date": "2026-12-20",
+      "readingTime": "1 min",
+      "topics": [
+        "Culture"
+      ],
+      "path": "/articles/untitled",
+      "url": "https://landscapearchive.org/articles/untitled",
+      "archiveUrl": "https://app.landscapearchive.com.au/field-notes/untitled",
+      "membersOnly": false,
+      "paidMembersOnly": false,
+      "signInRequired": false
+    },
+    {
+      "slug": "the-rise-of-the-decentralised-networks",
+      "title": "The rise of the decentralised networks",
+      "dek": "A professional record is leaving the single office, the single vendor, and the single institute. The networks that keep more than one copy are already ordinary in other fields. In landscape practice they are only beginning.",
+      "author": "The Landscape Archive",
+      "date": "2026-12-12",
+      "readingTime": "3 min",
+      "topics": [
+        "Culture",
+        "Open infrastructure"
+      ],
+      "path": "/articles/the-rise-of-the-decentralised-networks",
+      "url": "https://landscapearchive.org/articles/the-rise-of-the-decentralised-networks",
+      "archiveUrl": "https://app.landscapearchive.com.au/field-notes/the-rise-of-the-decentralised-networks",
+      "membersOnly": false,
+      "paidMembersOnly": false,
+      "signInRequired": false
+    },
+    {
+      "slug": "nature-versus-nurture-the-dichotomy-and-grand-theft-of-the-architected-landscape",
+      "title": "Nature versus nurture: The dichotomy and grand theft of the architected landscape",
+      "dek": "On designing what already grows, self-knowledge, and a new frontier in leadership.",
+      "author": "The Landscape Archive",
+      "date": "2026-11-26",
+      "readingTime": "5 min",
+      "topics": [
+        "Professional practice",
+        "Culture"
+      ],
+      "path": "/articles/nature-versus-nurture-the-dichotomy-and-grand-theft-of-the-architected-landscape",
+      "url": "https://landscapearchive.org/articles/nature-versus-nurture-the-dichotomy-and-grand-theft-of-the-architected-landscape",
+      "archiveUrl": "https://app.landscapearchive.com.au/field-notes/nature-versus-nurture-the-dichotomy-and-grand-theft-of-the-architected-landscape",
+      "membersOnly": false,
+      "paidMembersOnly": false,
+      "signInRequired": false
+    },
+    {
+      "slug": "the-algorithm-of-plants-after-the-fire",
+      "title": "The algorithm of plants: After the fire",
+      "dek": "On Lindenmayer systems, architectural models, and a licensed picture that still has to carry the record.",
+      "author": "The Landscape Archive",
+      "date": "2026-11-17",
+      "readingTime": "7 min",
+      "topics": [
+        "Modelling",
+        "Records"
+      ],
+      "path": "/articles/the-algorithm-of-plants-after-the-fire",
+      "url": "https://landscapearchive.org/articles/the-algorithm-of-plants-after-the-fire",
+      "archiveUrl": "https://app.landscapearchive.com.au/field-notes/the-algorithm-of-plants-after-the-fire",
+      "membersOnly": false,
+      "paidMembersOnly": false,
+      "signInRequired": false
+    },
+    {
+      "slug": "equity-and-progression-in-landscape-practice",
+      "title": "Equity and progression in Landscape Practice",
+      "dek": "Let the years speak, and let contribution name the director. If the rooms of the profession were founded again, what would they ask of a year, and of a life spent with the ground.",
+      "author": "The Landscape Archive",
+      "date": "2026-10-19",
+      "readingTime": "8 min",
+      "topics": [
+        "Professional practice",
+        "Culture",
+        "Institutions"
+      ],
+      "path": "/articles/equity-and-progression-in-landscape-practice",
+      "url": "https://landscapearchive.org/articles/equity-and-progression-in-landscape-practice",
+      "archiveUrl": "https://app.landscapearchive.com.au/field-notes/equity-and-progression-in-landscape-practice",
+      "membersOnly": false,
+      "paidMembersOnly": false,
+      "signInRequired": false
+    },
+    {
+      "slug": "further-holdings",
+      "title": "Further holdings",
+      "dek": "The Archive record today is the plant. The same shape could hold a material, a medium, or a fitting. None of that is published, and none of it is a Foundation standard.",
+      "author": "The Landscape Archive",
+      "date": "2026-09-25",
+      "readingTime": "4 min",
+      "topics": [
+        "Open infrastructure",
+        "Professional practice"
+      ],
+      "path": "/articles/further-holdings",
+      "url": "https://landscapearchive.org/articles/further-holdings",
+      "archiveUrl": "https://app.landscapearchive.com.au/field-notes/further-holdings",
+      "membersOnly": false,
+      "paidMembersOnly": false,
+      "signInRequired": false
+    },
+    {
+      "slug": "ethics-of-landscape-practice",
+      "title": "Ethics of Landscape Practice",
+      "dek": "The institutions that formed this profession were made by groups of founders who would not leave a reality as it stood. An ethical founder now has a further task: to hold a sequence that an older generation still experiences as its own belief.",
+      "author": "The Landscape Archive",
+      "date": "2026-09-23",
+      "readingTime": "6 min",
+      "topics": [
+        "Culture",
+        "Institutions",
+        "Professional practice"
+      ],
+      "path": "/articles/ethics-of-landscape-practice",
+      "url": "https://landscapearchive.org/articles/ethics-of-landscape-practice",
+      "archiveUrl": "https://app.landscapearchive.com.au/field-notes/ethics-of-landscape-practice",
+      "membersOnly": false,
+      "paidMembersOnly": false,
+      "signInRequired": false
+    },
+    {
+      "slug": "above-the-record-and-the-plant",
+      "title": "Above the record and the plant",
+      "dek": "TLA-185 describes what is true about a taxon. TLA-VIS describes how one plant looks when drawn. A rendered planting (many instances on a site) sits above both. That composition layer is a product gap, not more species fields.",
+      "author": "The Landscape Archive",
+      "date": "2026-09-23",
+      "readingTime": "6 min",
+      "topics": [
+        "Open infrastructure",
+        "Vocabulary",
+        "Digital twin",
+        "Professional practice"
+      ],
+      "path": "/articles/above-the-record-and-the-plant",
+      "url": "https://landscapearchive.org/articles/above-the-record-and-the-plant",
+      "archiveUrl": "https://app.landscapearchive.com.au/field-notes/above-the-record-and-the-plant",
+      "membersOnly": false,
+      "paidMembersOnly": false,
+      "signInRequired": false
+    },
+    {
+      "slug": "just-the-tip-of-the-iceberg",
+      "title": "Just the tip of the iceberg.",
+      "dek": "A long change is gathering in how landscape work is made, examined, and kept. Technology, artificial intelligence, infrastructure, psychology, and what society expects of a professional record are meeting in the same years. The meeting was not planned. A different way of working is already forming inside it.",
+      "author": "The Landscape Archive",
+      "date": "2026-09-19",
+      "readingTime": "8 min",
+      "topics": [
+        "Culture",
+        "Institutions",
+        "Professional practice",
+        "Open infrastructure"
+      ],
+      "path": "/articles/just-the-tip-of-the-iceberg",
+      "url": "https://landscapearchive.org/articles/just-the-tip-of-the-iceberg",
+      "archiveUrl": "https://app.landscapearchive.com.au/field-notes/just-the-tip-of-the-iceberg",
+      "membersOnly": false,
+      "paidMembersOnly": false,
+      "signInRequired": false
+    },
+    {
+      "slug": "dark-a-world-tour",
+      "title": "Dark: A world tour.",
+      "dek": "Dark is an honest word and a dishonest one. Honest, because it names the hours when you cannot see the path and still have to walk. Dishonest, because institutions borrow it as weather: a season they claim to shepherd you through, while they take inventory of your labour.",
+      "author": "The Landscape Archive",
+      "date": "2026-09-03",
+      "readingTime": "4 min",
+      "topics": [
+        "Culture",
+        "Institutions",
+        "Professional practice"
+      ],
+      "path": "/articles/dark-a-world-tour",
+      "url": "https://landscapearchive.org/articles/dark-a-world-tour",
+      "archiveUrl": "https://app.landscapearchive.com.au/field-notes/dark-a-world-tour",
+      "membersOnly": false,
+      "paidMembersOnly": false,
+      "signInRequired": false
+    },
+    {
+      "slug": "tailored-swiftly-end-game-vault-version",
+      "title": "Tailored swiftly: End-game Vault Version",
+      "dek": "Re-recording a catalogue is not nostalgia. It is custody with teeth: craft over capture, fans over folklore, and a vault that remembers who wrote the song when the masters were held elsewhere. Landscape Archive’s planting vault is learning the same lesson under quieter lights.",
+      "author": "The Landscape Archive",
+      "date": "2026-09-01",
+      "readingTime": "9 min",
+      "topics": [
+        "Culture",
+        "Institutions",
+        "Professional practice",
+        "Vault",
+        "Soft-launch"
+      ],
+      "path": "/articles/tailored-swiftly-end-game-vault-version",
+      "url": "https://landscapearchive.org/articles/tailored-swiftly-end-game-vault-version",
+      "archiveUrl": "https://app.landscapearchive.com.au/field-notes/tailored-swiftly-end-game-vault-version",
+      "membersOnly": false,
+      "paidMembersOnly": false,
+      "signInRequired": false
+    },
+    {
+      "slug": "save-me-and-save-yourself-and-your-company",
+      "title": "Save me and save yourself and your company",
+      "dek": "The work of building an honest institution is not a side project to the institution. It is the institution. Reality does not negotiate with planning decks, and the current collapse of trust in professional life is what happens when depth is traded for posture.",
+      "author": "The Landscape Archive",
+      "date": "2026-08-27",
+      "readingTime": "10 min",
+      "topics": [
+        "Leadership",
+        "Institutions",
+        "Professional practice",
+        "Governance",
+        "Founders"
+      ],
+      "path": "/articles/save-me-and-save-yourself-and-your-company",
+      "url": "https://landscapearchive.org/articles/save-me-and-save-yourself-and-your-company",
+      "archiveUrl": "https://app.landscapearchive.com.au/field-notes/save-me-and-save-yourself-and-your-company",
+      "membersOnly": false,
+      "paidMembersOnly": false,
+      "signInRequired": false
+    },
+    {
+      "slug": "autopilot-death-by-a-thousand-automated-cuts",
+      "title": "Autopilot: Death by a thousand automated cuts",
+      "dek": "Small automated loops are not replacing landscape architects. They are removing the thousand invisible cuts that kept judgment buried under busywork, and that shift is starting to define the next era of practice.",
+      "author": "The Landscape Archive",
+      "date": "2026-08-26",
+      "readingTime": "8 min",
+      "topics": [
+        "Professional practice",
+        "Automation",
+        "Open infrastructure",
+        "Landscape technology"
+      ],
+      "path": "/articles/autopilot-death-by-a-thousand-automated-cuts",
+      "url": "https://landscapearchive.org/articles/autopilot-death-by-a-thousand-automated-cuts",
+      "archiveUrl": "https://app.landscapearchive.com.au/field-notes/autopilot-death-by-a-thousand-automated-cuts",
+      "membersOnly": false,
+      "paidMembersOnly": false,
+      "signInRequired": false
+    },
+    {
+      "slug": "from-analogue-to-digital-centre-twice-removed",
+      "title": "From analogue to digital: collaboration, validation, and the centre twice removed",
+      "dek": "Digital work does not replace contact with living plants. It lengthens the chain of custody for meaning. Between the walk and the viewport sits an interpretive middle, twice removed, where belief is made and too easily mistaken for observation.",
+      "author": "The Landscape Archive",
+      "date": "2026-08-04",
+      "readingTime": "9 min",
+      "topics": [
+        "Culture",
+        "Digital nature",
+        "Professional practice",
+        "Soft-launch"
+      ],
+      "path": "/articles/from-analogue-to-digital-centre-twice-removed",
+      "url": "https://landscapearchive.org/articles/from-analogue-to-digital-centre-twice-removed",
+      "archiveUrl": "https://app.landscapearchive.com.au/field-notes/from-analogue-to-digital-centre-twice-removed",
+      "membersOnly": false,
+      "paidMembersOnly": false,
+      "signInRequired": false
+    },
+    {
+      "slug": "outsourcing-truths-nail-and-agent",
+      "title": "Outsourcing truths: the nail and the agent",
+      "dek": "A nail extends the hand. Agentic software proposes what the hand should mean. Landscape practice is learning that difference under pressure from tools, budgets, labour, politics, and time, and under a harder question still: where living nature ends and digital nature begins.",
+      "author": "The Landscape Archive",
+      "date": "2026-07-31",
+      "readingTime": "10 min",
+      "topics": [
+        "Culture",
+        "Automation",
+        "Professional practice",
+        "Digital nature"
+      ],
+      "path": "/articles/outsourcing-truths-nail-and-agent",
+      "url": "https://landscapearchive.org/articles/outsourcing-truths-nail-and-agent",
+      "archiveUrl": "https://app.landscapearchive.com.au/field-notes/outsourcing-truths-nail-and-agent",
+      "membersOnly": false,
+      "paidMembersOnly": false,
+      "signInRequired": false
+    },
+    {
+      "slug": "what-automation-replaces-and-cannot-sign-for",
+      "title": "What automation replaces in landscape practice",
+      "dek": "AI absorbs repetitive hygiene and generic drafting so the profession keeps judgment liability and the open systems that make records trustworthy.",
+      "author": "The Landscape Archive",
+      "date": "2026-07-28",
+      "readingTime": "7 min",
+      "topics": [
+        "Culture",
+        "Open infrastructure",
+        "Professional practice",
+        "Automation"
+      ],
+      "path": "/articles/what-automation-replaces-and-cannot-sign-for",
+      "url": "https://landscapearchive.org/articles/what-automation-replaces-and-cannot-sign-for",
+      "archiveUrl": "https://app.landscapearchive.com.au/field-notes/what-automation-replaces-and-cannot-sign-for",
+      "membersOnly": false,
+      "paidMembersOnly": false,
+      "signInRequired": false
+    },
+    {
+      "slug": "consequential-data-time-and-infrastructure",
+      "title": "Consequential data, time, and the infrastructure we cannot postpone",
+      "dek": "Landscape records do not become consequential because they are digital. They become consequential when time, infrastructure, and professional obligation meet, and that meeting is no longer optional.",
+      "author": "The Landscape Archive",
+      "date": "2026-07-27",
+      "readingTime": "8 min",
+      "topics": [
+        "Culture",
+        "Open infrastructure",
+        "Professional practice"
+      ],
+      "path": "/articles/consequential-data-time-and-infrastructure",
+      "url": "https://landscapearchive.org/articles/consequential-data-time-and-infrastructure",
+      "archiveUrl": "https://app.landscapearchive.com.au/field-notes/consequential-data-time-and-infrastructure",
+      "membersOnly": false,
+      "paidMembersOnly": false,
+      "signInRequired": false
+    },
+    {
+      "slug": "meaning-between-data-and-computation",
+      "title": "Meaning between data and computation",
+      "dek": "Raw records and generative models face opposite directions on the same coin; neither yields consequence without interpretive work. A note on art, overclaim, labour, and the profession landscape architecture must become, not merely automate.",
+      "author": "The Landscape Archive",
+      "date": "2026-07-21",
+      "readingTime": "10 min",
+      "topics": [
+        "Culture",
+        "Automation",
+        "Professional practice"
+      ],
+      "path": "/articles/meaning-between-data-and-computation",
+      "url": "https://landscapearchive.org/articles/meaning-between-data-and-computation",
+      "archiveUrl": "https://app.landscapearchive.com.au/field-notes/meaning-between-data-and-computation",
+      "membersOnly": false,
+      "paidMembersOnly": false,
+      "signInRequired": false
+    },
+    {
+      "slug": "four-things-land-art-technology-data",
+      "title": "Four things: land, art, technology, data",
+      "dek": "A short note on the Foundation’s cultural frame — why land, art, technology, and data hold together.",
+      "author": "The Landscape Archive",
+      "date": "2026-07-11",
+      "readingTime": "5 min",
+      "topics": [
+        "Governance",
+        "Culture",
+        "Foundation"
+      ],
+      "path": "/articles/four-things-land-art-technology-data",
+      "url": "https://landscapearchive.org/articles/four-things-land-art-technology-data",
+      "archiveUrl": "https://app.landscapearchive.com.au/field-notes/four-things-land-art-technology-data",
+      "membersOnly": false,
+      "paidMembersOnly": false,
+      "signInRequired": false
+    },
+    {
+      "slug": "institutions-standards-and-the-infrastructure-gap",
+      "title": "Institutions, standards, and the infrastructure gap",
+      "dek": "Peak bodies and professional institutes excel at governance, education, and endorsement. Sustained product engineering — botanical pipelines, trait engines, and BIM-ready asset libraries — is a different kind of work. Where automation lowers the marginal cost of clear records, institutes and open infrastructure can reinforce each other.",
+      "author": "The Landscape Archive",
+      "date": "2026-07-08",
+      "readingTime": "8 min",
+      "topics": [
+        "Governance",
+        "Industry standards",
+        "Open infrastructure"
+      ],
+      "path": "/articles/institutions-standards-and-the-infrastructure-gap",
+      "url": "https://landscapearchive.org/articles/institutions-standards-and-the-infrastructure-gap",
+      "archiveUrl": "https://app.landscapearchive.com.au/field-notes/institutions-standards-and-the-infrastructure-gap",
+      "membersOnly": false,
+      "paidMembersOnly": false,
+      "signInRequired": false
+    },
+    {
+      "slug": "a-shared-vocabulary",
+      "title": "A shared vocabulary for the profession",
+      "dek": "Landscape architecture is spread across studios, universities, councils, and agencies that each name the same things differently. An open data dictionary is the quiet infrastructure that lets them speak — and disagree — precisely.",
+      "author": "The Landscape Archive",
+      "date": "2026-07-05",
+      "readingTime": "7 min",
+      "topics": [
+        "Advocacy",
+        "Vocabulary",
+        "Governance"
+      ],
+      "path": "/articles/a-shared-vocabulary",
+      "url": "https://landscapearchive.org/articles/a-shared-vocabulary",
+      "archiveUrl": "https://app.landscapearchive.com.au/field-notes/a-shared-vocabulary",
+      "membersOnly": false,
+      "paidMembersOnly": false,
+      "signInRequired": false
+    },
+    {
+      "slug": "guidelines-for-honest-records",
+      "title": "Guidelines for honest project records",
+      "dek": "Practical guidance for practices and institutions on evidencing claims, handling cultural sensitivity, and attributing synthetic assets in exchange bundles — written for international teams, not only Australian procurement.",
+      "author": "The Landscape Archive",
+      "date": "2026-07-07",
+      "readingTime": "9 min",
+      "topics": [
+        "Guidelines",
+        "Truth-telling"
+      ],
+      "path": "/articles/guidelines-for-honest-records",
+      "url": "https://landscapearchive.org/articles/guidelines-for-honest-records",
+      "archiveUrl": "https://app.landscapearchive.com.au/field-notes/guidelines-for-honest-records",
+      "membersOnly": false,
+      "paidMembersOnly": false,
+      "signInRequired": false
+    },
+    {
+      "slug": "who-owns-the-words",
+      "title": "Who owns the words? The economics of data and the future of landscape architecture",
+      "dek": "When the field dictionary lives inside products, the profession rents its own language. What an open standard changes about the economics of practice — in any market where BIM, climate disclosure, and digital twins are becoming procurement requirements.",
+      "author": "The Landscape Archive",
+      "date": "2026-07-06",
+      "readingTime": "8 min",
+      "topics": [
+        "Economics",
+        "Open infrastructure"
+      ],
+      "path": "/articles/who-owns-the-words",
+      "url": "https://landscapearchive.org/articles/who-owns-the-words",
+      "archiveUrl": "https://app.landscapearchive.com.au/field-notes/who-owns-the-words",
+      "membersOnly": false,
+      "paidMembersOnly": false,
+      "signInRequired": false
+    },
+    {
+      "slug": "reading-the-landscape-as-data",
+      "title": "Reading the landscape as data",
+      "dek": "Synonyms, definitions, and meaning as design material — teaching landscape practice through the lens of data, art, and technology, for studios and researchers working across borders.",
+      "author": "The Landscape Archive",
+      "date": "2026-07-06",
+      "readingTime": "8 min",
+      "topics": [
+        "Education",
+        "Data as art"
+      ],
+      "path": "/articles/reading-the-landscape-as-data",
+      "url": "https://landscapearchive.org/articles/reading-the-landscape-as-data",
+      "archiveUrl": "https://app.landscapearchive.com.au/field-notes/reading-the-landscape-as-data",
+      "membersOnly": false,
+      "paidMembersOnly": false,
+      "signInRequired": false
+    }
+  ]
+}
