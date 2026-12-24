@@ -1,0 +1,43 @@
+{
+  "packId": "uk",
+  "country": "GB",
+  "label": "United Kingdom",
+  "status": "starter",
+  "subnational": {
+    "fieldKey": "jurisdiction.stateOrTerritory",
+    "label": "Nation",
+    "codes": [
+      { "code": "ENG", "label": "England" },
+      { "code": "SCT", "label": "Scotland" },
+      { "code": "WLS", "label": "Wales" },
+      { "code": "NIR", "label": "Northern Ireland" }
+    ]
+  },
+  "datasetBindings": [
+    {
+      "slot": "climate",
+      "label": "UK Met Office / UKCP18 (indicative)",
+      "href": "https://www.metoffice.gov.uk/research/approach/collaboration/ukcp",
+      "note": "Indicative climate pointer. Bind via the published climate crosswalk."
+    },
+    {
+      "slot": "projections",
+      "label": "UKCP18 climate projections (indicative)",
+      "href": "https://www.metoffice.gov.uk/research/approach/collaboration/ukcp/index",
+      "note": "Illustrative projection slot for TLA-185 scenario fields — screening only."
+    },
+    {
+      "slot": "flood",
+      "label": "Environment Agency flood risk (indicative)",
+      "href": "https://www.gov.uk/check-long-term-flood-risk",
+      "note": "Planning-grade flood pointer. Method note required."
+    }
+  ],
+  "crosswalks": [
+    {
+      "label": "UK IFRS S2 climate disclosure crosswalk",
+      "href": "/crosswalk/uk-ifrs-s2"
+    }
+  ],
+  "honesty": "Starter jurisdiction pack. Enables GB country + nation codes on TLA-185 project.jurisdiction. Does not open a UK Archive hub, GBP checkout, or UK trademark claims."
+}

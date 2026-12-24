@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://landscapearchive.org/schemas/orbits/tla-life.required.schema.json",
+  "title": "TLA-Life required-keys smoke (Draft — not normative)",
+  "description": "Required-key + enum smoke for la.archive.lifecycle-states.v1 golden examples. Not a full normative schema; not Archive Seal.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "schema_id",
+    "schema_version",
+    "pack_id",
+    "created_at",
+    "instance",
+    "lifecycle",
+    "tla185_refs"
+  ],
+  "properties": {
+    "schema_id": { "const": "la.archive.lifecycle-states.v1" },
+    "schema_version": { "type": "integer", "const": 1 },
+    "pack_id": { "type": "string", "minLength": 1 },
+    "created_at": { "type": "string", "minLength": 1 },
+    "instance": {
+      "type": "object",
+      "required": ["instance_id"],
+      "properties": {
+        "instance_id": { "type": "string", "minLength": 1 }
+      }
+    },
+    "lifecycle": {
+      "type": "object",
+      "required": ["state", "as_of"],
+      "properties": {
+        "state": {
+          "type": "string",
+          "enum": ["intent", "installed", "established", "removed", "unknown"]
+        },
+        "as_of": { "type": "string", "minLength": 1 }
+      }
+    },
+    "tla185_refs": { "type": "object" }
+  }
+}

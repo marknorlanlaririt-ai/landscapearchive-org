@@ -1,0 +1,102 @@
+{
+  "standardId": "TLA-185",
+  "federationSchemaVersion": "1.0.0",
+  "generatedAt": "2026-08-13T00:00:00.000Z",
+  "disclaimer": "Teaching remap only. Fictional schedule. Not a real client record, not Foundation Approved, not Archive Seal, not a statutory certificate.",
+  "honesty": {
+    "rule": "automate-hygiene-never-outsource-truth",
+    "emptyFieldsAreHonest": true,
+    "inventedTaxonIds": false,
+    "sloganWordsCopiedIntoClaims": false
+  },
+  "project": {
+    "title": "Coastal precinct pocket park — illustrative handover bundle",
+    "projectCode": "EX-DEMO-2026-01",
+    "phase": "concept",
+    "updatedAt": "2026-08-13T00:00:00.000Z",
+    "jurisdictionNote": "Fictional coastal AU site context for teaching interchange shape only."
+  },
+  "culturalContext": {
+    "sensitivityClass": "open",
+    "culturalEngagementLevel": "none",
+    "note": "Teaching default (185-104 open). Not a cultural assessment."
+  },
+  "sustainability": {
+    "climatePositiveClaim": null,
+    "note": "185-095 left null. “sustainable” in the source schedule is not a claim."
+  },
+  "botanicalAssets": [
+    {
+      "assetId": "ex:asset:r1",
+      "speciesKey": null,
+      "taxonID": null,
+      "scientificName": null,
+      "preferredCommonName": null,
+      "growthForms": [],
+      "quantity": null,
+      "quantityAsWritten": "~lots",
+      "quantityState": "unparsed",
+      "specificationState": "unresolved",
+      "sourceCell": "Native grass mix (TBC)",
+      "evidenceNote": "No stable taxon in “Native grass mix (TBC)”. Mixes, hedges, and TBC rows stay empty rather than filled."
+    },
+    {
+      "assetId": "ex:asset:r2",
+      "speciesKey": null,
+      "taxonID": null,
+      "scientificName": null,
+      "preferredCommonName": null,
+      "growthForms": [],
+      "quantity": null,
+      "quantityAsWritten": "20?",
+      "quantityState": "unparsed",
+      "specificationState": "common-name-only",
+      "sourceCell": "Wattle — yellow",
+      "evidenceNote": "“Wattle — yellow” is a common-name fragment. No binomial, no speciesKey, no taxonID. “local?” is not nativeStatus."
+    },
+    {
+      "assetId": "ex:asset:r3",
+      "speciesKey": "lomandra-longifolia",
+      "taxonID": null,
+      "scientificName": "Lomandra longifolia",
+      "preferredCommonName": "Spiny-headed mat-rush",
+      "growthForms": [
+        "graminoid"
+      ],
+      "quantity": null,
+      "quantityAsWritten": "150-200",
+      "quantityState": "unparsed",
+      "specificationState": "candidate-not-specified",
+      "sourceCell": "Mat rush / lomandra",
+      "evidenceNote": "Schedule said “mat rush / lomandra”. Mapped to Archive speciesKey lomandra-longifolia as a candidate only. Confirm nursery list before CD. taxonID (185-002) left empty — do not invent a GBIF id."
+    },
+    {
+      "assetId": "ex:asset:r4",
+      "speciesKey": null,
+      "taxonID": null,
+      "scientificName": null,
+      "preferredCommonName": null,
+      "growthForms": [],
+      "quantity": 6,
+      "quantityAsWritten": "6",
+      "quantityState": "exact",
+      "specificationState": "genus-only",
+      "sourceCell": "Banksia spp.",
+      "evidenceNote": "“Banksia spp.” is a genus, not a taxon. Left 185-001 / 185-002 empty. Do not promote a slogan (“resilient / coastal”) into native or climate fields."
+    },
+    {
+      "assetId": "ex:asset:r5",
+      "speciesKey": null,
+      "taxonID": null,
+      "scientificName": null,
+      "preferredCommonName": null,
+      "growthForms": [],
+      "quantity": null,
+      "quantityAsWritten": "TBD",
+      "quantityState": "unparsed",
+      "specificationState": "unresolved",
+      "sourceCell": "Screen hedge",
+      "evidenceNote": "No stable taxon in “Screen hedge”. Mixes, hedges, and TBC rows stay empty rather than filled."
+    }
+  ]
+}

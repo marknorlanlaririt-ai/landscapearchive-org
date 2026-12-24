@@ -1,0 +1,5 @@
+Live landscapearchive.org Pages snapshot - Cloudflare Pages project landscapearchive-org
+Live Deployment: 5030eb41-6960-4b22-9903-2dcb81608eeb (24 Dec 2026, GB-287 legal pages update)
+
+dist/ is the deployed output; functions/ and src/ are the Pages Functions and source they import,
+as deployed by GB-287.

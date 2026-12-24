@@ -1,0 +1,48 @@
+{
+  "schema_id": "la.archive.synthetic-nature.v1",
+  "schema_version": 1,
+  "pack_id": "syn-ex-lod100-lomandra-longifolia-2026-08",
+  "created_at": "2026-08-13T00:00:00.000Z",
+  "asset": {
+    "asset_id": "lod100:lomandra-longifolia:workbench-procedural",
+    "file": "teaching-placeholder — no commercial .glb in this Foundation pack"
+  },
+  "nature_class": "synthetic",
+  "generation": {
+    "method": "procedural",
+    "tool": "workbench",
+    "model_or_pipeline": "Workbench LOD100 / grassLomandra preset",
+    "human_authored": true
+  },
+  "lineage": {
+    "parents": [],
+    "derived_from": "Archive speciesKey lomandra-longifolia (candidate schedule row r3)",
+    "revision": 1
+  },
+  "attribution": {
+    "creator": "The Landscape Archive — teaching fixture",
+    "organisation": "The Landscape Archive Foundation (interim stewardship)",
+    "licence_note": "Open provenance shape under CC BY-NC-ND 4.0. Workbench geometry remains a commercial Archive product."
+  },
+  "disclosure": {
+    "marked_synthetic": true,
+    "viewer_facing_label": "Synthetic / generated LOD 100 massing — not a surveyed plant",
+    "notes": "Concept / DA illustration only. Must not travel into construction documentation as if it were a surveyed taxon. Confirm nursery list before specification."
+  },
+  "tla185_refs": {
+    "record_id": "lomandra-longifolia",
+    "field_paths": [
+      "botanicalAssets[].speciesKey",
+      "metadata.lod"
+    ]
+  },
+  "lod": {
+    "gate": "concept",
+    "value": "LOD 100",
+    "field_id": "185-170"
+  },
+  "travel_rule": {
+    "allowed": ["concept", "DA illustration", "teaching"],
+    "forbidden": ["construction issue as surveyed taxon", "Archive Seal by proximity", "Foundation Approved"]
+  }
+}

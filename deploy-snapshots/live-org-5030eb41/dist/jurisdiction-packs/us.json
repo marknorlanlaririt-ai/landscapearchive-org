@@ -1,0 +1,96 @@
+{
+  "packId": "us",
+  "country": "US",
+  "label": "United States",
+  "status": "starter",
+  "subnational": {
+    "fieldKey": "jurisdiction.stateOrTerritory",
+    "label": "State or district",
+    "codes": [
+      { "code": "AL", "label": "Alabama" },
+      { "code": "AK", "label": "Alaska" },
+      { "code": "AZ", "label": "Arizona" },
+      { "code": "AR", "label": "Arkansas" },
+      { "code": "CA", "label": "California" },
+      { "code": "CO", "label": "Colorado" },
+      { "code": "CT", "label": "Connecticut" },
+      { "code": "DE", "label": "Delaware" },
+      { "code": "DC", "label": "District of Columbia" },
+      { "code": "FL", "label": "Florida" },
+      { "code": "GA", "label": "Georgia" },
+      { "code": "HI", "label": "Hawaii" },
+      { "code": "ID", "label": "Idaho" },
+      { "code": "IL", "label": "Illinois" },
+      { "code": "IN", "label": "Indiana" },
+      { "code": "IA", "label": "Iowa" },
+      { "code": "KS", "label": "Kansas" },
+      { "code": "KY", "label": "Kentucky" },
+      { "code": "LA", "label": "Louisiana" },
+      { "code": "ME", "label": "Maine" },
+      { "code": "MD", "label": "Maryland" },
+      { "code": "MA", "label": "Massachusetts" },
+      { "code": "MI", "label": "Michigan" },
+      { "code": "MN", "label": "Minnesota" },
+      { "code": "MS", "label": "Mississippi" },
+      { "code": "MO", "label": "Missouri" },
+      { "code": "MT", "label": "Montana" },
+      { "code": "NE", "label": "Nebraska" },
+      { "code": "NV", "label": "Nevada" },
+      { "code": "NH", "label": "New Hampshire" },
+      { "code": "NJ", "label": "New Jersey" },
+      { "code": "NM", "label": "New Mexico" },
+      { "code": "NY", "label": "New York" },
+      { "code": "NC", "label": "North Carolina" },
+      { "code": "ND", "label": "North Dakota" },
+      { "code": "OH", "label": "Ohio" },
+      { "code": "OK", "label": "Oklahoma" },
+      { "code": "OR", "label": "Oregon" },
+      { "code": "PA", "label": "Pennsylvania" },
+      { "code": "RI", "label": "Rhode Island" },
+      { "code": "SC", "label": "South Carolina" },
+      { "code": "SD", "label": "South Dakota" },
+      { "code": "TN", "label": "Tennessee" },
+      { "code": "TX", "label": "Texas" },
+      { "code": "UT", "label": "Utah" },
+      { "code": "VT", "label": "Vermont" },
+      { "code": "VA", "label": "Virginia" },
+      { "code": "WA", "label": "Washington" },
+      { "code": "WV", "label": "West Virginia" },
+      { "code": "WI", "label": "Wisconsin" },
+      { "code": "WY", "label": "Wyoming" }
+    ]
+  },
+  "datasetBindings": [
+    {
+      "slot": "climate",
+      "label": "NOAA / NCEI climate normals (indicative)",
+      "href": "https://www.ncei.noaa.gov/products/land-based-station/us-climate-normals",
+      "note": "Indicative climate pointer. Bind via the published climate crosswalk. landscapearchive.com is not claimed as an Archive domain."
+    },
+    {
+      "slot": "projections",
+      "label": "NEX-GDDP / CMIP6 projections (indicative)",
+      "href": "https://www.nccs.nasa.gov/services/data-collections/land-based-products/nex-gddp-cmip6",
+      "note": "Illustrative projection slot for TLA-185 scenario fields — screening only."
+    },
+    {
+      "slot": "wildfire",
+      "label": "USFS Wildfire Hazard Potential (indicative)",
+      "href": "https://www.firelab.org/project/wildfire-hazard-potential",
+      "note": "Planning-grade wildfire pointer."
+    },
+    {
+      "slot": "flood",
+      "label": "FEMA National Flood Hazard Layer (indicative)",
+      "href": "https://www.fema.gov/flood-maps",
+      "note": "Planning-grade flood pointer. Method note required."
+    }
+  ],
+  "crosswalks": [
+    {
+      "label": "US SEC climate disclosure crosswalk",
+      "href": "/crosswalk/us-sec-climate"
+    }
+  ],
+  "honesty": "Starter jurisdiction pack. Enables US country + state/DC codes on TLA-185 project.jurisdiction. Does not open a US Archive hub, USD checkout, or US trademark claims."
+}
